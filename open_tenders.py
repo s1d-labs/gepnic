@@ -13,6 +13,10 @@ Documents: on the portals checked on 2026-11-13 the NIT link and "Download as zi
 (BOQ, bid document) have no public link. This task never answers a captcha. It asks for the NIT once per process: a PDF is stored
 (and the next tenders' NITs too); a captcha page sets documents to status "captcha" for the rest of the run and counts doc_captcha_wall.
 
+New front end (seen 2026-12-10, GePNIC 1.09.24): the portal pages are an app over a JSON API (nggepnic_home_service), and every tender
+list, "Tenders by Organisation" included, needs a captcha. On such a portal this task stops with PortalChanged before it reads a list
+(docs/NEW-FRONT-END.md).
+
     PORTAL=uktenders.gov.in python open_tenders.py [--max-items N]
     PORTAL=uktenders.gov.in python open_tenders.py --local   # one poll of one organisation and its first road tender, no hub, nothing stored
 """
@@ -39,7 +43,24 @@ USER_AGENT = "Mozilla/5.0 (X11; Linux x86_64; rv:128.0) Gecko/20100101 Firefox/1
 ROAD = re.compile(r"\b(road|roads|marg|highway|flyover|fly over|bridge|footpath|pavement|resurfac\w*|re-?carpet\w*|pothole|nh-?\d+|sh-?\d+|"
                   r"bypass|culvert|interlocking|bituminous|black ?top\w*|cc road|wbm|kharanja|sadak|rasta|path)\b", re.I)
 CAPTCHA_MARKS = (b"Please fill the Captcha", b'id="captchaText"', b"frmCaptcha")
+NEW_FRONT_END = b"nggepnic_home_service"    # the JSON service of the new front end; the classic home page does not call it
+EXPIRED = (b"session in the client area has expired", b"stale session")   # the portal's two wordings
 stop = False
+
+
+class PortalChanged(RuntimeError):
+    """The portal runs the new GePNIC front end: its tender lists need a captcha, so this task cannot read them."""
+
+
+def check_page(content):
+    """Stop on pages that hold no data. On the new front end the old list addresses give the 'session expired' page, which has no
+    rows: read as a list, a poll would store an empty day as a success."""
+    low = (content or b"")[:200000].lower()
+    if NEW_FRONT_END in low:
+        raise PortalChanged(f"{portal.NAME} runs the new GePNIC front end (nggepnic_home_service): every tender list needs a captcha; "
+                            "see docs/NEW-FRONT-END.md")
+    if any(m in low for m in EXPIRED):
+        raise RuntimeError("the portal answered 'session expired' to a public page")
 
 
 def on_signal(*_):
@@ -145,7 +166,7 @@ class Portal:
         self.s = requests.Session()
         self.s.headers.update({"User-Agent": USER_AGENT, "Accept-Language": "en-US,en;q=0.5"})
         portal.cookie(self.s)
-        self.get(portal.APP)
+        check_page(self.get(portal.APP).content)
 
     def metric(self, name, n=1):
         if self.hub:
@@ -179,12 +200,16 @@ class Portal:
 
 def run_poll(hub, P, item, seed, project):
     """List every organisation's active tenders and queue the road-like ones. Returns (active, road, newly queued)."""
-    orgs = org_links(P.get(portal.app_url("page=FrontEndTendersByOrganisation&service=page")).text)
+    page = P.get(portal.app_url("page=FrontEndTendersByOrganisation&service=page"))
+    check_page(page.content)
+    orgs = org_links(page.text)
     active, road, items = 0, 0, {}
     for o in orgs:
         if stop:
             raise RuntimeError("stopped by signal")
-        rows = tender_rows(P.get(o["url"]).text)
+        page = P.get(o["url"])
+        check_page(page.content)
+        rows = tender_rows(page.text)
         active += len(rows)
         for r in rows:
             if is_road(r):
@@ -273,9 +298,9 @@ def main():
     hub = HubClient(PROJECT, a.job_index, a.total_jobs, note="open tenders")
     signal.signal(signal.SIGINT, on_signal)
     signal.signal(signal.SIGTERM, on_signal)
-    P = Portal(hub, max(1.0, hub.settings.get("delay_ms", 2000) / 1000))
     done = 0
     try:
+        P = Portal(hub, max(1.0, hub.settings.get("delay_ms", 2000) / 1000))   # inside: a PortalChanged closes the run with its reason
         while time.time() < deadline and not stop and not (a.max_items and done >= a.max_items):
             if hub.settings.get("paused"):
                 time.sleep(30)
@@ -296,6 +321,8 @@ def main():
                 hub.complete([item["key"]], "failed", error=f"{type(e).__name__}: {e}"[:200])
                 try:
                     P.fresh()
+                except PortalChanged:
+                    raise               # every next item would fail the same way: end the run
                 except Exception:
                     pass
             done += 1
