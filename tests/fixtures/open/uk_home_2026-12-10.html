@@ -1,0 +1,1101 @@
+<script language="javascript" src="includes/evaluator.js?version=v1.09.07"></script>
+<script type="text/javascript" src="includes/CsrfdeleteBlock.js"></script>
+<script language="javascript" src="includes/MessageDigest.js"></script>
+<script language="javascript" src="includes/Sha512.js"></script>
+<script language="JavaScript" type="text/JavaScript">
+	
+function formSubmit() {
+	var F = document.getElementById("WebRightMenuLogin");
+	var atpos=F.UserName.value.indexOf("@");
+	var dotpos=F.UserName.value.lastIndexOf(".");
+	
+	var bname;
+	if (F.UserName.value == "" && F.Password.value == "" && F.CaptchaText.value == "") {
+		alert("Please enter all the fields");
+		document.getElementById('captcha').click() 
+		return false;
+	}
+	if (F.CaptchaText.value == "") {
+		alert("Please enter the captcha");
+		document.getElementById('captcha').click() 
+		F.CaptchaText.value = "";
+		F.UserName.value = "";
+		F.Password.value = "";
+		return false;
+	}
+	if(F.CaptchaText.value.length != 6) {
+		alert("Please enter valid captcha");
+		document.getElementById('captcha').click() 
+		F.CaptchaText.value = "";
+		F.Password.value = "";
+		F.UserName.value = "";
+		F.CaptchaText.focus();
+		return false; 
+	}
+	if(F.UserName.value == "") {
+		alert("Login ID cannot be blank.");
+		document.getElementById('captcha').click() 
+		F.Password.value = "";
+		return false; 
+	}
+	if (F.Password.value == "") {
+		alert("Please enter the Password");
+		document.getElementById('captcha').click() 
+		F.Password.value = "";
+		F.UserName.value = "";
+		return false;
+	}
+	
+	if(F.UserName.value != "" && F.Password.value != "") {
+		
+		if (atpos<1 || dotpos<atpos+2 || dotpos+2>=F.UserName.value.length)
+			 {
+				document.getElementById('captcha').click() 
+	 			F.UserName.value = "";
+	 			F.Password.value = ""; 		 			
+				return false; 					
+			 }
+			 else{ 			 		
+				 var strEncPwd = encryptShaPwd(F.Password.value, F.hdnText.value);			
+			if(!isEmpty(strEncPwd)) {
+				F.Password.value = strEncPwd;
+					if ((navigator.userAgent).indexOf("Opera")!=-1)
+				{
+					bname="Opera"
+				}
+			else if (navigator.appName=="Netscape")
+				{
+					bname="Netscape Navigator"
+				}
+			else if ((navigator.appName).indexOf("Microsoft")!=-1)
+				{
+					bname="Internet Explorer"
+				}
+				F.browserType.value = bname;
+				F.hdnText.value = "";
+				return true;				
+			}
+		}
+		return false;
+	}	
+}
+	
+	function formSubmitNew() {
+		var F = document.getElementById("WebRightMenuLogin");
+		var atpos=F.UserName.value.indexOf("@");
+		var dotpos=F.UserName.value.lastIndexOf(".");
+		
+	
+	if(F.UserName.value != "" && F.Password.value != "") {
+		if (atpos<1 || dotpos<atpos+2 || dotpos+2>=F.UserName.value.length)
+			 {
+	 			alert("Please enter valid credentials");
+	 			F.UserName.value = "";
+	 			F.Password.value = ""; 		 			
+				return false; 					
+			 }
+			 else{ 			 		
+				 var strEncPwd = encryptShaPwd(F.Password.value, F.hdnText.value);			
+			if(!isEmpty(strEncPwd)) {
+				F.Password.value = '';//strEncPwd;
+					if ((navigator.userAgent).indexOf("Opera")!=-1)
+				{
+					bname="Opera"
+				}
+			else if (navigator.appName=="Netscape")
+				{
+					bname="Netscape Navigator"
+				}
+			else if ((navigator.appName).indexOf("Microsoft")!=-1)
+				{
+					bname="Internet Explorer"
+				}
+				F.browserType.value = bname;
+				F.hdnText.value = "";
+				return true;				
+			}
+		}
+		return false;
+	}
+	}
+	
+//Disable Right click
+document.addEventListener('contextmenu', function(event) {
+            // Modern browsers
+            if (event.preventDefault) {
+                event.preventDefault();
+            }
+
+            // Older versions of IE (IE8 and below)
+            if (event.returnValue !== undefined) {
+                event.returnValue = false;
+            }
+
+            return false; // for some older browsers
+        });
+
+ window.addEventListener('keydown', function(event) {
+	// Prevent the default action (refresh or view source or undo or redo)
+	if (event.keyCode === 116 || (event.ctrlKey && event.keyCode === 85) || 
+			((event.ctrlKey && (event.key === 'z' || event.key === 'Z'))|| (event.ctrlKey && (event.key === 'y' || event.key === 'Y')))) {
+		if (event.preventDefault) {
+			event.preventDefault(); // Modern browsers
+		}
+		if (event.returnValue !== undefined) {
+			event.returnValue = false; // Older versions of IE
+		}
+		return false; // Additional fallback for older browsers
+	}
+});
+
+
+var ipAddress = window.location.host;
+var uiWarName = "";
+var protocol = "https:" == document.location.protocol ? "https://" : "http://";
+var warName = "nggepnic_home_service/";
+var domainName = protocol +ipAddress + '/'+warName;
+function getUIWarName(){
+	let xhr = new XMLHttpRequest();
+	xhr.responseType = 'json';
+	let url = domainName+'home/get-home-page-content-by-portal-url';
+	xhr.open('GET', url, true); // Method, URL, Asynchronous (true)
+	xhr.onreadystatechange = function() {
+		if (xhr.readyState === 4 && xhr.status === 200) {
+			var response = xhr.response;
+			uiWarName = response.subDomainName ? response.subDomainName+'/' : '';
+		}
+	};
+	xhr.send();
+}
+function gotoHome(pageUrl){
+	window.location.href = protocol +ipAddress + '/' + uiWarName+'#'+pageUrl;
+}
+getUIWarName();
+</script>
+<link rel="stylesheet" href="includes/dialog/nicgep_color_theme.css"> 
+<link rel="stylesheet" href="includes/dialog/nicgep_style.css">
+
+<noscript> 
+<meta http-equiv="refresh" content="0.01; URL='/nicgep/app?page=ErrorNotice&service=page'" />
+</noscript>
+<head>
+	<base target="_self">
+	<title>eProcurement System Government of Uttarakhand</title>
+</head>
+<!-- BEGIN: HEADER -->
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<!-- Application: null -->
+<!-- Page: Home -->
+<!-- Generated: Thu Dec 10 22:00:59 IST 2026 -->
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html;charset=UTF-8" />
+<title>eProcurement System</title>
+<script type="text/javascript">djConfig = {"baseRelativePath":"/nicgep/app?service=asset&path=%2Fdojo-0.4.3-custom-4.1.6%2F","preventBackButtonFix":false,"parseWidgets":false} </script>
+
+<script type="text/javascript" src="/nicgep/app?service=asset&path=%2Fdojo-0.4.3-custom-4.1.6%2Fdojo.js"></script><script type="text/javascript" src="/nicgep/app?service=asset&path=%2Fdojo-0.4.3-custom-4.1.6%2Fdojo2.js"></script>
+<script type="text/javascript">
+dojo.registerModulePath("tapestry", "/nicgep/app?service=asset&path=%2Ftapestry-4.1.6%2F");
+</script>
+<script type="text/javascript" src="/nicgep/app?service=asset&path=%2Ftapestry-4.1.6%2Fcore.js"></script>
+<script type="text/javascript">
+dojo.require("tapestry.namespace");
+tapestry.requestEncoding='UTF-8';
+</script>
+<link rel="stylesheet" type="text/css" href="/nicgep/css/nicgep_web_style.css" />
+</head>
+<head>
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="no-cache">
+<meta http-equiv="Expires" content="-1">
+<meta http-equiv="Cache-Control" content="no-cache">
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<noscript>
+	<meta http-equiv="Refresh" content="2;url=https://uktenders.gov.in/nicgep/app?page=ErrorNotice&amp;service=page" id="Any"></meta> 
+</noscript>
+<link href="includes/dialog/dialog_box.css" rel="stylesheet" type="text/css">
+<link rel="shortcut icon" href="images/nation.ico" ></link>
+<link href="includes/dialog/nicgep_color_theme.css" rel="stylesheet" type="text/css">
+
+
+
+<!-- Javascript -->
+<script language="JavaScript" type="text/JavaScript" src="includes/evaluator.js"></script>
+<script language="javascript" src="includes/MessageDigest.js" ></script>
+<script language="JavaScript" type="text/JavaScript" src="includes/dialog/dialog_box.js"></script>
+<!-- End -->
+<script language="JavaScript" type="text/JavaScript">
+<!--
+	function MM_swapImgRestore() { //v3.0
+	  var i,x,a=document.MM_sr; for(i=0;a&&i<a.length&&(x=a[i])&&x.oSrc;i++) x.src=x.oSrc;
+	}
+	
+	function MM_preloadImages() { //v3.0
+	  var d=document; if(d.images){ if(!d.MM_p) d.MM_p=new Array();
+	    var i,j=d.MM_p.length,a=MM_preloadImages.arguments; for(i=0; i<a.length; i++)
+	    if (a[i].indexOf("#")!=0){ d.MM_p[j]=new Image; d.MM_p[j++].src=a[i];}}
+	}
+	
+	function MM_findObj(n, d) { //v4.01
+	  var p,i,x;  if(!d) d=document; if((p=n.indexOf("?"))>0&&parent.frames.length) {
+	    d=parent.frames[n.substring(p+1)].document; n=n.substring(0,p);}
+	  if(!(x=d[n])&&d.all) x=d.all[n]; for (i=0;!x&&i<d.forms.length;i++) x=d.forms[i][n];
+	  for(i=0;!x&&d.layers&&i<d.layers.length;i++) x=MM_findObj(n,d.layers[i].document);
+	  if(!x && d.getElementById) x=d.getElementById(n); return x;
+	}
+	
+	function MM_swapImage() { //v3.0
+	  var i,j=0,x,a=MM_swapImage.arguments; document.MM_sr=new Array; for(i=0;i<(a.length-2);i+=3)
+	   if ((x=MM_findObj(a[i]))!=null){document.MM_sr[j++]=x; if(!x.oSrc) x.oSrc=x.src; x.src=a[i+2];}
+	}
+//-->
+</script>
+
+</head>
+
+
+<body onunload="" onLoad="MM_preloadImages('images/homeb.png','images/contactb.png','images/sitemapb.png')" onpageshow="if (event.persisted) noBack();" ondragstart="return false;" id="Body">
+<script type="text/javascript"><!--
+dojo.require("tapestry.event");
+// --></script>
+	
+	<script type="text/javascript">
+
+	if(navigator.appName == 'Microsoft Internet Explorer')
+	{
+	document.onkeydown = fnCheckKeysMIE;
+	}
+	else if(navigator.appName == 'Netscape')
+	{
+	document.onkeydown = fnCheckKeysNMF;
+	}
+	
+	function fnCheckKeysNMF(event)
+	{
+	
+	var e=event? event : window.event;
+	var event_element=e.target? e.target : e.srcElement;
+	
+	if (event.ctrlKey && (event.keyCode==78 || event.keyCode==84 || event.which==78 || event.which==84))
+	{
+	return false;
+	}
+	
+	if (event.altKey && (event.keyCode==37 || event.which==37))
+	{
+	return false;
+	}
+	
+	if (event.keyCode==8 && (event_element.tagName != 'INPUT' && event_element.tagName != 'TEXTAREA'))
+	{
+	return false;
+	}
+	
+	}
+	
+	function fnCheckKeysMIE()
+	{
+	
+	var e=event? event : window.event;
+	var event_element=e.target? e.target : e.srcElement;
+	
+	if (event.ctrlKey && (event.keyCode==78 || event.keyCode==84 || event.which==78 || event.which==84))
+	{
+	return false;
+	}
+	
+	if (event.altKey && (event.keyCode==37 || event.which==37))
+	{
+	return false;
+	}
+	
+	if (event.keyCode==8 && (event_element.tagName != 'INPUT' && event_element.tagName != 'TEXTAREA'))
+	{
+	return false;
+	}
+	
+	}
+
+	window.history.forward();
+	function noBack(){ window.history.forward(); }
+	
+	</script>
+		
+	<div id="content">
+		<table width="100%" height="100%" border="0" align="center" cellpadding="0" cellspacing="0" bgcolor="#FFFFFF">
+			<tr>
+				<td valign="top" height="40">
+					<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>HeaderView</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="includes/dialog/nicgep_color_theme.css"> 
+	<link rel="stylesheet" href="includes/dialog/nicgep_style.css">
+    
+</head>
+<body>
+<header>
+    <div class="header-row bg-primary-gradient">
+        <div class="logo-col">
+            <a onclick="gotoPageTop('/')" class="header-logo" style="text-decoration:none">
+                <img src="" alt="Portal Logo" id="portal-logo-id">
+                <div class="titles">
+                    <span class="main-title" id="main-title"></span>
+                    <span class="sub-title" id="sub-title"></span>
+                </div>
+            </a>
+            <div class="mobile-menu">
+                  <nav-bar id="menu-list-mobile">
+				  
+                    <!-- <button class="menu-btn" onclick="gotoPage('/Home')">Home</button> -->
+                    <!-- <button class="login-btn" onclick="window.location='#'">Login</button> -->
+                </nav-bar>
+                <button class="mobile-menu-toggle" aria-label="Main Site Navigation" onclick="openNav()">&#9776;</button>
+            </div>
+             <div id="mySidenav" class="sidenav"> 
+<!--                <span><a onclick="gotoPageTop('/')">Home0000000000000</a></span>
+ -->			       <!-- <span><a href="javascript:viod(0)" onclick="gotoPage('/Home')">Home</a></span> -->
+               <!-- <span><a onclick="gotoPageTop('/DocmentsDownloads')">Downloads</a></span> 
+			   
+			  <span><a onclick="gotoPageTop('/BidderEnrollment')">Bidder Enrollment</a></span>  -->
+            </div>
+        </div>
+        <div class="nav-col">
+            <div class="top-bar d-flex align-center" style="padding:0px 6px !important">
+                <div class="top-bar-row d-flex justify-space-between align-center">
+                    <!-- Email Dropdown -->
+                    <div class="dropdown helpDrpDown">
+                        <button class="dropdown-toggle headingText" aria-haspopup="true" aria-expanded="false" onclick="gotoPageTop('/HelpAndSupport')"  title="Help & Support" style="cursor:pointer" >
+                            <span class="icon">&#9742;</span>Help & Support
+					</button>
+
+                        <!-- <div class="dropdown-menu">
+                           <a class="dropdown-item" href="javascript:void(0)" onclick="gotoPageTop('/ContactUs')"><span id="support-email"></span></a>
+                        </div> -->
+                    </div>
+                    <!-- Screen Reader Access -->
+                    <span class="screenReader headingText" onclick="gotoPageTop('/ScreenReaderAccess')" style="cursor:pointer;">Screen Reader Access</span>
+                </div>
+            </div>
+            <nav-bar id="menu-list">
+				 
+                <!-- <button class="menu-btn" onclick="window.location='#'">Home</button>
+                <button class="login-btn" onclick="window.location='#'">Login</button> -->
+            </nav-bar>
+        </div>
+    </div>
+    <div class="announcement-row">
+        <div class="announcement-div bg-secondary-gradient">
+            <div style="font-size:14px;">
+                <span style="margin-bottom:10px;padding-right:25px;" id="server-date"></span>
+            </div>
+            <!-- <div class="announcement-bar">
+                <img src="images/announcement.png" alt="announcement" name="announcement" width="22" height="auto" style="z-index: 1" />
+                <marquee direction="left">
+                   <span id="announcement-list"></span>
+                </marquee>
+                <button class="view-all-btn" onclick="gotoPageTop('/Announcements')" >View All</button>
+            </div> -->
+			<div class="announcement-bar">
+				<div style="position:absolute">
+					<img src="images/announcement.png" alt="announcement" name="announcement" width="22" height="auto" style="z-index: 1" />
+					<span class="zap zap-1"></span>
+					<span class="zap zap-2"></span>
+					<span class="zap zap-3"></span>
+				</div>
+				<marquee direction="left">
+                   <span id="announcement-list"></span>
+                </marquee>
+				 <button class="view-all-btn" id="showViewBtn" onclick="gotoPageTop('/Announcements')" >View All</button>
+			</div>
+        </div>
+    </div>
+</header>
+<script>
+    // var websiteURl = '';
+    var ipAddress = window.location.host;  
+    var warName = "nggepnic_home_service/";
+    var uiWarName = '';
+    var protocol = "https:" == document.location.protocol ? "https://" : "http://";
+    var domainName = protocol +ipAddress + '/'+warName;
+    var lastUpdate = performance.now();
+	var serverTime = '';
+	function gotoPageTop(pageUrl,isExternal='',name=''){
+		if(isExternal){
+			const a = document.createElement('a');
+			a.href = pageUrl;
+			a.target = (name == 'Bidder Enrollment' || name == 'Login') ? '_self' : '_blank';
+			a.rel = 'noopener noreferrer';
+			a.click();
+		}else{
+		   window.location.href = protocol +ipAddress + '/' + uiWarName+'#'+pageUrl;
+		}
+	}
+	function getSubDomain(){
+		let xhr = new XMLHttpRequest();
+    xhr.responseType = 'json';
+    let url = domainName+'home/get-home-page-content-by-portal-url';
+	xhr.open('GET', url, true); // Method, URL, Asynchronous (true)
+    xhr.onreadystatechange = function() {
+        if (xhr.readyState === 4 && xhr.status === 200) {
+            var response = xhr.response;
+            uiWarName = response.subDomainName ? response.subDomainName+'/' : '';
+        }
+    };
+	xhr.send();
+	
+	}
+function announcementCall(){
+
+    let xhr = new XMLHttpRequest();
+    xhr.responseType = 'json';
+    let url = domainName+'home/get-home-page-header-content';
+	xhr.open('POST', url, true); // Method, URL, Asynchronous (true)
+    xhr.onreadystatechange = function() {
+        if (xhr.readyState === 4 && xhr.status === 200) {
+            var response = xhr.response;
+            var announcementText = response.announcement.announcement;
+			var announcementArray = response.announcement.announcementList;
+			const list = document.getElementById('announcement-list');
+		    list.textContent = announcementArray.length ? announcementArray.map(item => item.short).join(" || ") : announcementText;
+			const viewBtn = document.getElementById('showViewBtn');
+		    if(viewBtn){
+				viewBtn.style.display = announcementArray.length ? 'block' : 'none'; 
+		    }
+		  
+        }
+    };
+	xhr.send();
+}
+		
+     function updateTime() {
+	 		const now = performance.now();
+			const elapsed = now - lastUpdate;
+			lastUpdate = now;
+			// Add actual elapsed milliseconds (not just 1000)
+			serverTime += elapsed; elapsed;
+            var offset = +5.5; // India Time Zone + 05:30
+
+            var week = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
+            var months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+            //serverTime +=  1000;
+            var serverDate = new Date(serverTime);
+            var utcFormat = serverDate.getTime() + (serverDate.getTimezoneOffset() * 60000); 
+            var   dates = new Date(utcFormat + (3600000 * offset)); 
+            var hour = dates.getHours();
+			let currentTime = zeroPadding(hour, 2) + ':' + zeroPadding(dates.getMinutes(), 2) + ':' + zeroPadding(dates.getSeconds(), 2); 
+            document.getElementById('server-date').innerHTML = week[dates.getDay()] + ' ' + zeroPadding(dates.getDate(), 2) + '-' + months[dates.getMonth()] + '-' + zeroPadding(dates.getFullYear(), 4) + ' <span>'+currentTime+'</span>';
+        }
+		
+    function getCurrentDateTime(){
+        let xhr = new XMLHttpRequest();
+		xhr.responseType = 'json';
+        let url = domainName+'home/get-current-date-time-in-millis';
+        xhr.open('GET', url, true); // Method, URL, Asynchronous (true)
+
+        xhr.onreadystatechange = function() {
+            if (xhr.readyState === 4 && xhr.status === 200) {
+                var response = xhr.response;
+				serverTime = response
+			    updateTime()
+                
+			}
+        };
+
+        xhr.send();
+    }
+function headerCall() {
+        
+	    let xhr = new XMLHttpRequest();
+		xhr.responseType = 'json';
+        let url = domainName+'home/get-home-page-header-content';
+        xhr.open('POST', url, true); // Method, URL, Asynchronous (true)
+
+        xhr.onreadystatechange = function() {
+            if (xhr.readyState === 4 && xhr.status === 200) {
+                var response = xhr.response;
+			    const hrefEle = document.getElementById('portal-logo-id');
+			    hrefEle.src = domainName+response.logo;
+                document.getElementById('sub-title').innerHTML = response.portalSubTitle;
+                document.getElementById('main-title').innerHTML = response.portalTitle;
+                //document.getElementById('support-email').innerHTML = response.email;				
+				var spanIds = ["menu-list","mySidenav"];				
+                var topMenu = response.listofmenu.hasOwnProperty('Top') ? (response.listofmenu.Top.menus.length ? response.listofmenu.Top.menus : []) : [];
+				var centerMenu = response.listofmenu.hasOwnProperty('Center') ? (response.listofmenu.Center.menus.length ? response.listofmenu.Center.menus : []) : [];
+                if(topMenu.length){
+					for (var i = 0; i < spanIds.length; i++) {
+						var topMenuId = document.getElementById(spanIds[i]); 
+					var test = spanIds[i]
+
+						const desktopIcons = {
+							"Home": "images/homeIcon.png",
+							"Downloads": "images/downloadIcon.png",							
+							"Bidder Enrollment": "images/BidderIcon.png",
+							"Quick Access":"images/downArrowIcon.png"
+						};	
+						const mobileIcons  = {
+							"Home": "images/homeBlackIcon.png",
+							"Downloads": "images/downloadBlackIcon.png",							
+							"Bidder Enrollment": "images/bidderBlackIcon.png",
+							"Quick Access":"images/downarrowBlackIcon.png"
+						};							
+						topMenu.splice(2, 0, {name: "Quick Access"});
+						var quickAccessMobile = 0;
+						for(var j=0;j<topMenu.length;j++){
+						    
+							let newBtn = document.createElement('button');
+							if(topMenu[j].name != 'Login'){
+								newBtn.textContent = topMenu[j].name;										
+								let path = topMenu[j].path
+								let isExternal = topMenu[j].isExternal;
+								let nameUrl = topMenu[j].name;
+								
+							// Quick Access Dropdown	
+								var deviceCheck = (spanIds[i] === "menu-list") ? "menu-btn" : "mobileMenu";						
+								if (topMenu[j].name == 'Quick Access') {
+									let dropdown = document.createElement("div");
+									dropdown.className = "dropdownMenu";
+									if(quickAccessMobile == 0){
+									quickAccessMobile += 1;
+									let dropBtn = document.createElement("button");
+									dropBtn.className = deviceCheck ;
+									const icons = {
+										'menu-list': 'images/downArrowIcon.png',
+										'mySidenav': 'images/downarrowBlackIcon.png'
+									};
+									if (icons[spanIds[i]]) {
+										dropBtn.innerHTML =
+											`<img src="${icons[spanIds[i]]}" 
+										   width="15" 
+										   height="15" 
+										   style="margin-bottom:-2px; margin-right:4px;" />
+									  <span>Quick Access</span>`;
+}										dropdown.appendChild(dropBtn);
+									}
+										if(centerMenu.length){
+											let dropContent = document.createElement("div");
+											dropContent.className = "dropdown-content";											
+											for(var k=0;k<centerMenu.length;k++){
+												let link = document.createElement("a");
+												link.href = "#";
+												let subicon = desktopIcons[topMenu[j].name] || '';
+												link.innerHTML = '<img src="images/subIcon.png" alt="" width="8" height="8"> ' + centerMenu[k].name;
+												//link.textContent = centerMenu[k].name;
+												let quickPath = centerMenu[k].path
+												let quickName = centerMenu[k].name
+												link.addEventListener("click", function(e) {
+													e.preventDefault();
+													gotoPageTop(quickPath, false, quickName);
+												});
+
+												dropContent.appendChild(link);
+											}
+											dropdown.appendChild(dropContent);										
+											topMenuId.appendChild(dropdown);
+									
+										}
+								continue; 
+								}
+								// Normal Menu Button
+								newBtn.className = deviceCheck;									
+								var iconPath = desktopIcons[topMenu[j].name] || '';
+								var iconPathmobile = mobileIcons[topMenu[j].name] || ''
+								if (spanIds[i] === "menu-list") {
+									newBtn.innerHTML =(iconPath ? '<img src="' + iconPath + '" alt="' + topMenu[j].name + '" width="15" height="15" style="margin-bottom:-2px;margin-right:4px;">': '') +'<span>' + topMenu[j].name + '</span>';
+								}
+
+								if (spanIds[i] === "mySidenav" && iconPathmobile) {
+									newBtn.innerHTML =(iconPathmobile ? '<img src="' + iconPathmobile + '" alt="' + topMenu[j].name + '" width="15" height="15" style="margin-bottom:-2px;margin-right:4px;">': '') +'<span>' + topMenu[j].name + '</span>';
+								}
+								if (path) {
+									newBtn.addEventListener('click', function() {
+										gotoPageTop(path, isExternal, nameUrl);
+									});
+								}
+
+								topMenuId.appendChild(newBtn);
+								
+								//newBtn.addEventListener('click', function() {
+								  //gotoPageTop(path,isExternal,nameUrl);
+								//});
+								//newBtn.addEventListener = () => gotoPage(topMenu[j].path);
+								
+							}	
+						}
+					}
+                }
+			}
+        };
+
+        xhr.send();
+    } 
+    
+    function zeroPadding(num, digit) {
+            var zero = '';
+            for (var i = 0; i < digit; i++) {
+                zero += '0';
+            }
+            return (zero + num).slice(-digit);
+        }
+getSubDomain();
+headerCall();
+announcementCall();
+getCurrentDateTime()
+setInterval(updateTime, 1000);
+</script>
+				</td>
+			</tr>
+			<tr>
+				<td valign="top">
+					<table width="100%" height="100%" cellspacing="0" cellpadding="0" border="0">
+						<tr>
+
+							<!--<td width="214" class="navigation"><span jwcid="@WebLeftMenu">Left Menu</span></td>-->
+							<td class="page_content" valign="top">
+							<!-- Page content starts here -->
+								
+	<form method="post" action="/nicgep/app" id="WebRightMenuLogin" autocomplete="off">
+<div style="display:none;" id="WebRightMenuLoginhidden"><input type="hidden" name="formids" value="tokenSecret,If_0,UserName,Password,captcha,CaptchaText,browserType,submitSHA,hdnText" />
+<input type="hidden" name="seedids" value="ZH4sIAAAAAAAAAFvzloG1fArDJJ3i1KKyzORUFQOdgsR0EJWcn1uQn5eaVwJm55UkZualFgHZxanFxZn5eSBWAZAIT01yyi9KAUt55gFNAakPzkjNyQHSjnmVQNIpP6USojIkv8ApMQ9iTlBqHlAXQi4oMz2jxDc1r9QnPz0TaDwAMt6r2ZoAAAA=" />
+<input type="hidden" name="component" value="WebRightMenuLogin" />
+<input type="hidden" name="page" value="Home" />
+<input type="hidden" name="service" value="direct" />
+<input type="hidden" name="session" value="T" />
+<input type="hidden" name="submitmode" value="" />
+<input type="hidden" name="submitname" value="" />
+<input type="hidden" name="tokenSecret" id="tokenSecret" value="REMOVED" />
+<input type="hidden" name="If_0" value="F" />
+<input type="hidden" name="browserType" id="browserType" value="X" />
+<input type="hidden" name="hdnText" id="hdnText" value="SA04ky1CUtvbM0sTv" />
+</div>
+	  
+		
+			<!-- Page links -->
+
+    <div class="main-content">
+        <div class="login">
+		
+		  	
+				
+				
+            <div class="trapezoid">
+                <p class="headingText">
+                    <span class="searchIcon">&#x1F50D;</span> User login
+                </p>
+            </div>
+            <div class="trapezoid-box">
+										
+                <div class="box">
+                    <div class="d-flex flex-1 blockIn991 content-pad">
+						<div class="d-flex jc-center align-center">
+							<div class="d-flex leftNotes">
+								<span class="tooltipText">&#8505;</span>
+								<div>
+									<h5 class="mt-0 mb-3">Notes</h5>
+									<ul class="lists">
+										<li>Please enter your Login ID and Password to proceed to the second-level authentication.</li>
+										<li>More than five invalid attempts will redirect you to the Generate OTP page.</li>
+									</ul>
+								</div>
+							</div>
+						</div>
+                        <div class="rightBox">
+							<div class="inputbox">
+                            <div>
+                                <span class="label">Login ID <span class="red">*</span></span>
+                               <!--  <div class="tooltip">
+                                    <span class="tooltipText">&#8505;</span>
+                                    <p>sdfsfd sdfsd fsdfsdf sdfsdf</p>
+                                </div> -->
+                            </div>
+                            <input type="text" name="UserName" value="" id="UserName" onpaste="return false;" maxlength="128" autocomplete="off" onDrop="return false" placeholder="Enter Login ID" onDrag="return false" onCopy="return false" onCut="return false" class="d-block custum-input" />
+                        </div>
+                       <div class="inputbox">
+                            <span class="label">Password <span class="red">*</span> </span>
+                            <input type="password" name="Password" value="" id="Password" maxlength="128" autocomplete="new-password" onDrag="return false" onCopy="return false" onCut="return false" onpaste="return false;" onDrop="return false" placeholder="Enter password" class="d-block custum-input" />
+                           <!-- <a class="Clickhere pt-1" jwcid="@GenericLink" href="ognl:generateForgorPasswordPageServiceUrl"  onClick="return openPopUp(this, 'location=no, scrollbars=yes, toolbar=no, width=700, height=550, directories=no, menubar=no, resizable=yes, status=no, titlebar=yes');" title="Generate / Forgot Password">Generate / Forgot password</a> --> 
+						   <a class="Clickhere pt-1" style="color:blue;cursor:pointer;" onClick="gotoHome('/GenerateForgotPassword')" title="Generate / Forgot Password">Generate / Forgot password</a>
+ 							<noscript><span  class="Clickhere"  title="Generate / Forgot Password" style="color: #a03901;" >Generate / Forgot Password?</span></noscript>	                       
+                        </div>
+                  
+                        <div class="inputbox">
+                    
+							
+						 <div class="inputGroup d-flex custum-input p-0">
+                               <div><img width="100px" name="captchaImage" id="captchaImage" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIsAAAAeCAYAAAAcsu0PAAABjUlEQVR42u2bQRLCIAxFe3xP5bnc
+fRfOOOrY0oSf8AvJTDa2pBAeJGlx20pKSkpK5AR4qaq9yb3/oavAgm8tWCaFpTXxYW1K7E4bvm2j
+ocmwxPoDTk2E4sgB72vWfjHGQfATWm3A85V7zlNg2bvXaM/kgCxYwIMFMNgfsUGkrryj39k7VSYs
+eysfRBg3sp/YtmIMTgZLdtK6JCxHcXlVWM7cV7AQ4/NVYYEfFnflQxt7dM2/AizevhQsJzvZWyGB
+pKzKYjSArGpIBpaOjsrDgnlg2d/BogZsCT+ZYSji7Wmg/zCgsmqHu5GwZOcJkYsD14cl32D0pwS1
+asj6jCqdO/KJgmVxWCKfe3VYVGy5Fu2Ar8tdsV75pRyjzVKwGDJveVgQDHzBItCGnUw78y7zsQTj
+M5qlrtwRBbXqJqJUbtjcmzTqASUJWMgxW+LUevI519Qx9x7nVJqY+ouDICwlpHDi3CmGLYpVYUl3
+eMHyRx73Gz41uNNwhiBVWOaSXxgy4PidYAIsqmFoLiCstp5VpHJ9fYo4zAAAAABJRU5ErkJggg==" class="captchaimg"></img></div>
+                               
+							   <button type="button" name="captcha" id="captcha" onClick="return formSubmitNew();" class="refresh"><img src="images/refresh_new.png" border="0" /></button>
+								
+								<input type="text" name="CaptchaText" value="" id="CaptchaText" autocomplete="off" maxlength="6" onDrag="return false" onCopy="return false" onCut="return false" size="5" onpaste="return false;" onDrop="return false" placeholder="Enter captcha" class="d-block no-border br-10" />
+                            </div> 
+							
+							
+							
+                        </div>
+                        <div class="centerInTab my-3">
+                            <a id="link1" name="link1" style="margin-Right: 20px;" title="Cancel" class="button-btn btn-clear" value="Cancel" href="/nicgep/app?service=restart">Clear</a>                             
+							
+                            <input type="submit" name="submitSHA" id="submitSHA" onClick="return formSubmit();" title="Proceed" class="button-btn btn-submit" value="Proceed" clientValidationEnabled="true" />
+							<!-- <script>  document.getElementById("submitSHA").style.display='block'; </script>									 -->
+							<noscript> 
+								  <input  type="button" class="customButton" value="Proceed" title="Proceed" />
+							</noscript>										
+                        </div>
+						
+						</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+		
+	</form>
+
+							<!-- Page content ends here -->	
+							</td>				
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<td valign="bottom" height="40">
+					<footer class="footer" id="footer">
+    <div class="footer-container">
+        <div class="footer-row">
+            <div class="footer-col footer-brand">
+				<div class="footer-qrcode-row" style="align-items: flex-start !important; gap:30px !important">
+                     <!-- <img src="images/qrcode.png" width="100" alt="QR Code" /> -->
+					<div class="footer-logos" style="flex-direction: column;justify-content: flex-start;align-items: flex-start;gap:0px">
+						<img src="images/Gepnic-Logo-White.png" width="120" alt="Gepnic Logo" />
+						<p class="footer-copyright" id="copyright-content"></p>
+					</div>
+				</div>
+<!--                 <div class="footer-logos">
+                    <img src="images/Gepnic-Logo-White.png" width="120" alt="Gepnic Logo" />
+                    <img src="images/nic_logo.png" width="100" alt="NIC Logo" />
+                </div>
+                <div class="footer-qrcode-row">
+                    <img src="images/qrcode.png" width="70" alt="QR Code" />
+                    <p class="footer-copyright" id="copyright-content">
+                        
+                    </p>
+                </div> -->
+            </div>
+            <div class="footer-v-divider"></div>
+            <div class="footer-col footer-cert">
+                <h3 class="footer-title"><span class="footer-title-underline">Certifying Agency</span></h3>
+                <img src="images/Certificate_2.png" width="100" alt="Certificate" onclick="downloadFile()" class="footer-cert-img" />
+            </div>
+            <div class="footer-v-divider lg-none"></div>
+            <div class="footer-h-divider"></div>
+            <div class="footer-col footer-resource">
+                <h3 class="footer-title"><span class="footer-title-underline">Resource</span></h3>
+                <div style="display: flex; gap: 24px; margin-top: 20px;">
+                    <ul class="footer-list" id="footer-list-left">
+                      
+                    </ul>
+                    <ul class="footer-list" id="footer-list-right">
+                        
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-v-divider"></div>
+            <div class="footer-col footer-contact">
+                <div class="footer-contact-header">
+                    <h4 class="footer-title"><span class="footer-title-underline">Powered By</span></h4>
+                </div>
+                <ul class="footer-contact-list">
+				<li>
+                    <img src="images/nic_logo.png" width="100" alt="NIC Logo" />
+                </li>
+                <li>
+	
+                    <span style="font-size:14px; margin-top:10px" id="power-txt"></span>
+                </li>
+                    <!-- <li>
+                        <span class="footer-icon">&#9743;</span>
+                        <span style="font-size:14px;" id="contact-email-phone"></span>
+                    </li>
+                    <li>
+                        <span class="footer-icon">&#9993;</span>
+                        <span style="font-size:14px;" id="contact-email-id"></span>
+                    </li> -->
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom-row">
+            <div class="footer-bottom-col left" id="copyright-text">
+                
+            </div>
+            <div class="footer-bottom-col center" id="version-txt">
+                
+            </div>
+            <div class="footer-bottom-col right">
+                <span class="footer-policy-link" tabindex="0" onclick="gotoPage('/PortalPolicies')">Portal Policies</span>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script>
+	var ipAddress =window.location.host; 
+	var warName = "nggepnic_home_service/";
+	var uiWarName = "";
+	var protocol = "https:" == document.location.protocol ? "https://" : "http://";
+	var domainName = protocol +ipAddress + '/'+warName;
+    function gotoPage(pageUrl,isExternal){
+		if(isExternal){
+			const a = document.createElement('a');
+			a.href = pageUrl;
+			a.target = '_blank';
+			a.rel = 'noopener noreferrer';
+			a.click();
+		}else{
+			window.location.href = protocol +ipAddress + '/' + uiWarName+'#'+pageUrl;
+		}
+    }
+	function getSubDomain(){
+		let xhr = new XMLHttpRequest();
+    xhr.responseType = 'json';
+    let url = domainName+'home/get-home-page-content-by-portal-url';
+	xhr.open('GET', url, true); // Method, URL, Asynchronous (true)
+    xhr.onreadystatechange = function() {
+        if (xhr.readyState === 4 && xhr.status === 200) {
+            var response = xhr.response;
+            uiWarName = response.subDomainName ? response.subDomainName+'/' : '';
+        }
+    };
+	xhr.send();
+	
+	}
+	function loadFooterMenu(){
+    	
+        
+		let xhr = new XMLHttpRequest();
+		xhr.responseType = 'json';
+        let url = domainName+'home/get-home-page-footer-content'; // Replace with your API endpoint
+
+        xhr.open('POST', url, true);
+		 xhr.onreadystatechange = function() {
+            if (xhr.readyState === 4 && xhr.status === 200) {
+                var response = xhr.response;
+                /** Footer Menu */
+                var footerMenuList = [];
+				footerMenuList = response.listofmenu.hasOwnProperty('Footer') ? (response.listofmenu.Footer.menus.length ? response.listofmenu.Footer.menus : []) : []; // Process the response		
+				if(footerMenuList.length){
+                    let middle = Math.ceil(footerMenuList.length / 2);
+                    let leftMenuList = footerMenuList.slice(0, middle);
+                    let righMenuList = footerMenuList.slice(middle);
+                    const leftCol = document.getElementById('footer-list-left'); 
+                    const rightCol = document.getElementById('footer-list-right'); 
+                    leftMenuList.forEach(itemText => {
+                        let newLi = document.createElement('li');
+                       // newLi.appendChild(document.createTextNode(itemText.name));
+                        newLi.textContent = itemText.name;
+                        newLi.className = '';
+						let path = itemText.path
+						let isExternal = itemText.isExternal;
+                        newLi.onclick = () => gotoPage(path,isExternal);
+                        leftCol.appendChild(newLi);
+				    });
+                    righMenuList.forEach(itemText => {
+                        let newLi = document.createElement('li');
+                       // newLi.appendChild(document.createTextNode(itemText.name));
+                        newLi.textContent = itemText.name;
+                        newLi.className = '';
+						let path = itemText.path
+						let isExternal = itemText.isExternal;
+                        newLi.onclick = () => gotoPage(path,isExternal);
+                        rightCol.appendChild(newLi);
+				    });
+                }
+                /** Footer Menu End*/
+				
+			}
+        };
+
+        xhr.send();
+	}
+    function makeAjaxCallXHR() {
+	    
+        let xhr = new XMLHttpRequest();
+		xhr.responseType = 'json';
+        let url = domainName+'home/get-home-page-footer-content'; // Replace with your API endpoint
+
+        xhr.open('POST', url, true); // Method, URL, Asynchronous (true)
+
+        xhr.onreadystatechange = function() {
+            if (xhr.readyState === 4 && xhr.status === 200) {
+                var response = xhr.response;              
+				/** Footer Contact*/
+				//var footerContactList = response.contactUs.contactList[0];
+				//document.getElementById('contact-email-id').innerHTML  = footerContactList.contactemail
+				//document.getElementById('contact-email-phone').innerHTML = footerContactList.phone
+				/** Footer Contact End*/
+				/** Footer Copyright*/
+                var footerCopyright = response.copyright;
+                document.getElementById('copyright-content').innerHTML = footerCopyright.copyrightContent
+                document.getElementById('copyright-text').innerHTML = footerCopyright.copyrightText
+				/** Footer Copyright End*/
+               document.getElementById('version-txt').innerHTML = response.Version
+			   document.getElementById('power-txt').innerHTML = response.poweredBy
+			}
+        };
+
+        xhr.send();
+    }
+
+    function splitObject(obj) {
+        // Get the middle index
+let middle = Math.ceil(object1.length / 2);
+
+// Split into two halves
+let leftArray = object1.slice(0, middle);
+let rightArray = object1.slice(middle); 
+    }
+    let overlay = document.createElement("div");
+    function closeNav() {
+        // document.getElementById("mySidenav").style.width = "0";
+        document.getElementById("mySidenav").style.left = "-250px";
+        document.body.removeChild(overlay);
+        document.removeEventListener("mousedown", handleOutsideClick);
+    }
+
+    function handleOutsideClick(event) {
+        const sidenav = document.getElementById("mySidenav");
+        if (sidenav.style.width !== "0" && !sidenav.contains(event.target)) {
+            closeNav();
+        }
+    }
+    function openNav() {
+        document.getElementById("mySidenav").style.left = "0";
+        // Create overlay
+        overlay.id = "sidenav-overlay";
+        overlay.style.position = "fixed";
+        overlay.style.top = "0";
+        overlay.style.left = "0";
+        overlay.style.width = "100vw";
+        overlay.style.height = "100vh";
+        overlay.style.background = "rgba(0,0,0,0.4)";
+        overlay.style.zIndex = "0";
+        overlay.onclick = closeNav;
+        document.body.appendChild(overlay);
+        setTimeout(() => {
+            document.addEventListener("mousedown", handleOutsideClick);
+        }, 0);
+    }
+
+    function formatTimestamp(timestamp) {
+        const date = new Date(timestamp);
+
+        const days = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
+        const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+                        'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+        const dayName = days[date.getDay()];
+        const day = String(date.getDate()).padStart(2, '0');
+        const month = months[date.getMonth()];
+        const year = date.getFullYear();
+        const hours = String(date.getHours()).padStart(2, '0');
+        const minutes = String(date.getMinutes()).padStart(2, '0');
+        const seconds = String(date.getSeconds()).padStart(2, '0');
+
+        return `${dayName} ${day}-${month}-${year} ${hours}:${minutes}:${seconds}`;
+    }
+
+    function updateDateTime() {
+        const timestamp = Date.now(); // current timestamp in ms
+        const formattedDate = formatTimestamp(timestamp);
+        document.getElementById("dateTime").textContent = `${formattedDate}`;
+    }
+	var lastDownloadTime = 0;
+	var COOLDOWN_MS = 30000;
+	function downloadFile() {
+	const now = Date.now();
+	 if (now - lastDownloadTime < COOLDOWN_MS) {
+        alert('Please try downloading the file again after some time.')
+        return;
+    }
+	lastDownloadTime = now;
+
+		const link = document.createElement('a');
+		link.href = domainName+'download/certifying-agency-download';
+		link.download = 'Security_Audit_Report.pdf'; // Desired download file name
+		document.body.appendChild(link);
+		link.click();
+		document.body.removeChild(link);
+	}
+	// Initial call
+	getSubDomain();
+	makeAjaxCallXHR();
+	loadFooterMenu();
+
+</script>
+				</td>
+			</tr>
+			<tr>
+			    <td>
+			        <form method="post" action="/nicgep/app" id="WebBorder_0">
+<div style="display:none;" id="WebBorder_0hidden"><input type="hidden" name="formids" value="domainUrl" />
+<input type="hidden" name="seedids" value="ZH4sIAAAAAAAAAEWOQQ6CMBBFceEljEuXLPQIYGIkUWME47rACA0w07RFxTN5Ne/gjJi4mf+b+X3zX+9g+gyCyXwyCx3Ymy5gsQyNqkQK6gwhoP969EojWPYOnNOE4gyPC+Qx2ZJXqzBBpkg+raFtWSMceMZUDmMyIxMrHDknQP713510Vfs9YL+jSgveUwOYQmFBkMmVD5yZf1Cd1Dsq5+58WNop44taJd2v+Phktx5dBg8htBqbFWtu6c6cbDCSdn3eaZ9uI/Z1ib8s99kQeSn6ATcBukUlAQAA" />
+<input type="hidden" name="component" value="$WebBorder.WebBorder" />
+<input type="hidden" name="page" value="Home" />
+<input type="hidden" name="service" value="direct" />
+<input type="hidden" name="session" value="T" />
+<input type="hidden" name="submitmode" value="" />
+<input type="hidden" name="submitname" value="" />
+<input type="hidden" name="domainUrl" id="domainUrl" value="Shttps://uktenders.gov.in/nicgep/app" />
+</div>
+				       
+				   </form>
+			    </td>
+			</tr>
+		</table>
+	</div>
+<script type="text/javascript"><!--
+tapestry.addOnLoad(function(e) {
+dojo.require("tapestry.form");tapestry.form.registerForm("WebRightMenuLogin");
+
+tapestry.cleanConnect("captcha", "onclick", "formEvent1029183500");
+                tapestry.formEvent1029183500=function(e){
+                    var content={beventname:"onclick", bcomponentidpath:"Home/captcha", bcomponentid:"captcha"};
+                    tapestry.event.buildEventProperties(e, content, arguments);
+                    if (!content["beventtarget.id"]){
+                    	content["beventtarget.id"]="captcha";
+                    }
+                    
+                   var validateState=tapestry.form.forms["WebRightMenuLogin"].validateForm;
+                   var validateForm=false;
+                   tapestry.form.setFormValidating("WebRightMenuLogin", validateForm);
+                   
+                    
+                    tapestry.form.submitAsync("WebRightMenuLogin", content);
+                    
+                    
+                    
+                    tapestry.form.setFormValidating("WebRightMenuLogin", validateState);
+                    
+                };
+                tapestry.connect("captcha", "onclick", "formEvent1029183500");
+tapestry.form.registerForm("WebBorder_0");
+
+tapestry.form.focusField('UserName');});
+// --></script></body>
+</html>
+<!-- Render time: ~ 2 ms -->
+
+<script> 
+		var all = document.getElementsByClassName("Clickhere");
+		for (var i = 0; i < all.length; i++) {
+			all[i].style.display = 'block';
+		} 
+</script>

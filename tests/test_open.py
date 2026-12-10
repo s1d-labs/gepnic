@@ -133,3 +133,36 @@ def test_tender_item_stores_the_page_and_stops_asking_for_documents_after_a_capt
     ot.run_tender(hub, P, {"key": "t-2026_URRDA_102208_1", "payload": {**row, "org": "URRDA", "seen": "2026-11-13"}})
     assert len(P.urls) == n + 1
     ot.Docs.state = None
+
+
+# ---- the new front end (uktenders.gov.in, 2026-12-10, GePNIC 1.09.24)
+
+def raw(name):
+    return open(os.path.join(FIX, name), "rb").read()
+
+
+def test_new_front_end_home_page_stops_the_task():
+    with pytest.raises(ot.PortalChanged):
+        ot.check_page(raw("uk_home_2026-12-10.html"))
+
+
+def test_session_expired_page_is_not_read_as_an_empty_list():
+    page = raw("uk_by_organisation_expired_2026-12-10.html")
+    assert ot.org_links(page.decode("utf-8", "ignore")) == []      # without the check, a poll would store 0 tenders as a success
+    with pytest.raises(RuntimeError) as e:
+        ot.check_page(page)
+    assert not isinstance(e.value, ot.PortalChanged)
+
+
+def test_classic_pages_pass_the_check():
+    for name in ("uk_by_organisation.html", "uk_org_tenders.html", "uk_tender_2026_URRDA_102208_1.html"):
+        ot.check_page(raw(name))
+
+
+def test_portal_session_stops_on_the_new_front_end(monkeypatch):
+    class Page:
+        content = raw("uk_home_2026-12-10.html")
+        status_code = 200
+    monkeypatch.setattr(ot.requests.Session, "get", lambda self, url, **kw: Page())
+    with pytest.raises(ot.PortalChanged):
+        ot.Portal(None, gap=0)
