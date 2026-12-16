@@ -1,0 +1,183 @@
+{
+  "tenderDetailListDTO": {
+    "id": "Aznn0rAjCDNzqvpulWIQew",
+    "tenderId": "2026_WBSRD_149621_1",
+    "tenderRefNo": "35 /SRDA/N-3/2026-27/01 3rd Call",
+    "tenderTitle": "WB01544",
+    "orgChain": "WBSRDA||PMGSY WB",
+    "tenderBasicId": "2WzmQPOi0WETAphZ05D7eQ",
+    "tenderStage": "AOC",
+    "formOfContract": "Percentage",
+    "packetNumber": 2,
+    "boTypeId": 4,
+    "tenderStatus": "Expired",
+    "enableTemplateDetail": "Yes",
+    "twoStageTender": false
+  },
+  "tenderProcessList": {
+    "process_1": [
+      {
+        "objectOne": "Technical Opening",
+        "objectTwo": "Completed"
+      },
+      {
+        "objectOne": "Technical Evaluation",
+        "objectTwo": "Completed"
+      }
+    ],
+    "process_2": [
+      {
+        "objectOne": "Financial Opening",
+        "objectTwo": "Completed"
+      },
+      {
+        "objectOne": "Financial Evaluation",
+        "objectTwo": "Completed"
+      },
+      {
+        "objectOne": "AOC",
+        "objectTwo": "Completed"
+      }
+    ],
+    "process_3": []
+  },
+  "isSingleCover": false,
+  "isEnableDocuments": true,
+  "tenderSummaryOtherDetails": {
+    "tenderRevocationSummaryList": [],
+    "bidsList": [
+      {
+        "sno": 1,
+        "id": "12e705ZSzrk4wXTBpMW0Hw",
+        "bidderNumber": 668434,
+        "bidderName": "MS KUNDU ENGINEERING AND CONSTRUCTION",
+        "bidStatus": "Accepted-AOC",
+        "bidReason": "L1 BIDDER IS ACCEPTED",
+        "bidSubmittedDate": "12-Oct-2026 04:54 PM",
+        "bidUpdatedDate": "09-Dec-2026 11:13 AM",
+        "firstString": "12-Oct-2026 04:54 PM",
+        "secondString": "09-Dec-2026 11:13 AM"
+      }
+    ],
+    "tenderCancellationMsg": null,
+    "technicalOpeningSummary": {
+      "opener": "MANIDIP SEN",
+      "summary": "TECHNICAL BID OPENED AND TECHNICAL EVALUATION IS UNDER PROCESS.",
+      "summaryType": "Technical",
+      "summaryDoc": "technical_235892.pdf",
+      "updatedDate": "14-Oct-2026 12:31 PM",
+      "docCode": "T18XZG8nE2YKBB5LMoCP9g",
+      "signedDate": "14-Oct-2026 12:31 PM",
+      "signedBy": "MANIDIP SEN"
+    },
+    "technicalEvalSummary": {
+      "bidOpeningDate": "09-Nov-2026 11:00 AM",
+      "fileName": "techsummary_235892.pdf",
+      "fileSize": 535.3,
+      "uploadedBy": "PULAK SAHA",
+      "uploadedDate": "02-Nov-2026 02:37 PM",
+      "evaluationType": "Technical",
+      "isTwoStageBidding": false,
+      "chairpersonType": "Internal",
+      "chairpersonName": "Superintending Engineer, Presidency Circle-I, Panchayats and Rural Development Department",
+      "fileMimetype": "pdf",
+      "docCode": "JniTxqkiktyx5EcjTAjBUA",
+      "signedDate": "02-Nov-2026 02:37 PM",
+      "signedBy": "PULAK SAHA",
+      "technicalChairpersonType": "Internal",
+      "technicalCommitteeMember": "Superintending Engineer, Presidency Circle-I, Panchayats and Rural Development Department",
+      "technicalUploadedFileName": "techsummary_235892.pdf",
+      "technicalUploadedDate": "02-Nov-2026 02:37 PM",
+      "financialBidOpeningDate": "09-Nov-2026 11:00 AM",
+      "technicalUploadedFileSize": "535.30",
+      "technicalTodaysDate": "16-Dec-2026 11:59 PM",
+      "technicalUploadedBy": "PULAK SAHA"
+    },
+    "financialOpeningSummary": {
+      "opener": "PULAK SAHA",
+      "summary": "FINANCIAL BID OPENED AND FINANCIAL EVALUATION IS UNDER PROCESS.",
+      "summaryType": "Finance",
+      "summaryDoc": "finance_235892.pdf",
+      "updatedDate": "13-Nov-2026 11:09 AM",
+      "docCode": "T18XZG8nE2YKBB5LMoCP9g",
+      "viewBoq": true,
+      "viewQCBSBoq": false,
+      "signedDate": "13-Nov-2026 11:09 AM",
+      "signedBy": "PULAK SAHA",
+      "showTenderConclude": false,
+      "showFixedTender": false,
+      "concludeReason": "NA",
+      "boqFileName": "boqcomparativechart.xlsx",
+      "boqDocCode": "s3GbB2p2zo6QRv6OJ31ZBA",
+      "fixedTender": "No"
+    },
+    "finEvalBidsList": [
+      {
+        "id": "12e705ZSzrk4wXTBpMW0Hw",
+        "bidNumber": 668434,
+        "bidRank": "L1",
+        "tendererName": "MS KUNDU ENGINEERING AND CONSTRUCTION",
+        "placeDate": "12-Oct-2026 04:54 PM",
+        "status": "Accepted-AOC",
+        "evalStatus": 1,
+        "opener": "PULAK SAHA",
+        "bidder": "MS KUNDU ENGINEERING AND CONSTRUCTION",
+        "openedDate": "09-Dec-2026 11:10 AM",
+        "withdraw": 0,
+        "sno": 1,
+        "techReason": "L1 Bidder Accepted",
+        "finReason": "L1 Bidder Accepted",
+        "evaluatorValue": "2,00,67,801.66"
+      }
+    ],
+    "financialEvalSummary": {
+      "fileName": "finsummary_235892.pdf",
+      "fileSize": 563.59,
+      "uploadedBy": "PULAK SAHA",
+      "uploadedDate": "09-Dec-2026 11:10 AM",
+      "evaluationType": "Financial",
+      "isTwoStageBidding": false,
+      "chairpersonType": "Internal",
+      "chairpersonName": "Superintending Engineer, Presidency Circle-I, Panchayats and Rural Development Department",
+      "fileMimetype": "pdf",
+      "docCode": "JniTxqkiktyx5EcjTAjBUA",
+      "signedDate": "09-Dec-2026 11:10 AM",
+      "signedBy": "PULAK SAHA",
+      "financeChairpersonType": "Internal",
+      "financeCommitteeMember": "Superintending Engineer, Presidency Circle-I, Panchayats and Rural Development Department",
+      "financeUploadedFileName": "finsummary_235892.pdf",
+      "financeUploadedDate": "09-Dec-2026 11:10 AM",
+      "financeUploadedBy": "PULAK SAHA",
+      "financeUploadedFileSize": "563.59",
+      "financeTodaysDate": "16-Dec-2026 11:59 PM"
+    },
+    "tenderCumAuctionDetails": null,
+    "auctionConcludeDocuments": null,
+    "aocDetails": {
+      "contractDate": "09-Dec-2026",
+      "contractValue": "20,067,801.66",
+      "currencyName": "INR",
+      "description": "AOC",
+      "fileName": "AOTMemoNo3007.pdf",
+      "fileSize": "563.59",
+      "completionPeriod": 365,
+      "tendererName": "PULAK SAHA",
+      "uploadedDate": 1796795006738,
+      "docCode": "LMEpWWMCsix4PTKhaKi7fQ",
+      "signedDate": "09-Dec-2026 11:13 AM",
+      "signedBy": "PULAK SAHA",
+      "letterOfAward": "Manual"
+    },
+    "aocBidsList": [
+      {
+        "bidNumber": 668434,
+        "contractValue": "20,067,801.66",
+        "currencyName": "INR",
+        "tendererName": "MS KUNDU ENGINEERING AND CONSTRUCTION",
+        "sno": 1
+      }
+    ],
+    "corrDetailsList": null,
+    "showBidList": true
+  }
+}
