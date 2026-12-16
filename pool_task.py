@@ -27,8 +27,10 @@ def main(argv):
         print(f"gepnic: portal {portal!r} is not in data/gepnic_portals.json (this checkout may be older than the hub's settings)", flush=True)
         return 2
     if known[portal].get("ui") == "gepnic2":
-        print(f"gepnic: {portal} runs GePNIC 2.0, which these scripts do not speak", flush=True)
-        return 2
+        if task != "crawl":
+            print(f"gepnic: {portal} runs GePNIC 2.0: only the crawl task (gepnic2.py) serves it", flush=True)
+            return 2
+        script = "gepnic2.py"
     cmd = [sys.executable, script, "--job-index", os.environ.get("SCRAPE_JOB_INDEX", "0"),
            "--total-jobs", os.environ.get("SCRAPE_TOTAL_JOBS", "1"), "--max-hours", os.environ.get("SCRAPE_MAX_HOURS", "1"), *argv[1:]]
     print(f"gepnic: {task} on {portal}: {' '.join(cmd[1:])}", flush=True)

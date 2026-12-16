@@ -1,0 +1,97 @@
+"""gepnic2.py on saved answers of pmgsytenders.gov.in (2026-12-16): a Tender Status page, one tender's details and its summary; plus how
+pool_task.py and pool_settings.py send GePNIC 2.0 portals to gepnic2.py."""
+import json
+import os
+import subprocess
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+
+import gepnic2  # noqa: E402
+
+FIX = os.path.join(ROOT, "tests", "fixtures", "gepnic2")
+
+
+def load(name):
+    return json.load(open(os.path.join(FIX, name)))
+
+
+def test_numbers_in_indian_and_western_grouping():
+    assert gepnic2.num("2,00,77,000") == 20077000.0
+    assert gepnic2.num("20,067,801.66") == 20067801.66
+    assert gepnic2.num("NA") is None and gepnic2.num(None) is None
+
+
+def test_windows_split_into_two_halves_that_cover_the_period():
+    a, b = gepnic2.split_window("AOC", "2000-01-01", "2026-12-16")
+    assert a.startswith("w|AOC|2000-01-01|") and b.endswith("|2026-12-16")
+    end_a, start_b = a.split("|")[3], b.split("|")[2]
+    assert (gepnic2.datetime.date.fromisoformat(start_b) - gepnic2.datetime.date.fromisoformat(end_a)).days == 1
+    assert gepnic2.split_window("AOC", "2026-12-16", "2026-12-16") is None
+
+
+def test_status_rows_become_one_item_per_tender_with_the_stage_in_the_key():
+    page = load("status_aoc_page1.json")
+    assert page["tendersCount"] == 27807
+    items = gepnic2.tender_items(page["tenderDetailsDto"] + page["tenderDetailsDto"][:1], "AOC", "2010-01-01", "2026-12-16")
+    assert len(items) == len(page["tenderDetailsDto"])                    # duplicates folded
+    first = items[0]
+    assert first["key"] == "t|Aznn0rAjCDNzqvpulWIQew|AOC"
+    assert first["payload"]["tenderId"] == "2026_WBSRD_149621_1" and first["payload"]["window"] == ["2010-01-01", "2026-12-16"]
+
+
+def test_facts_of_an_awarded_tender():
+    f = gepnic2.facts(load("info_2026_WBSRD_149621_1.json"), load("summary_2026_WBSRD_149621_1.json"))
+    assert f["tender_id"] == "2026_WBSRD_149621_1" and f["stage"] == "AOC" and f["org_chain"] == "WBSRDA||PMGSY WB"
+    assert f["tender_value"] == 20077000.0 and f["pincode"] == 700133 and f["product_category"] == "Civil Works - Roads"
+    assert f["work_description"].startswith("L023-Jogesganj to Hemnagar")
+    assert f["n_bids"] == 1 and f["bidders"] == ["MS KUNDU ENGINEERING AND CONSTRUCTION"]
+    assert f["l1_bidder"] == "MS KUNDU ENGINEERING AND CONSTRUCTION" and f["l1_value"] == 20067801.66
+    # the winner comes from aocBidsList; aocDetails.tendererName holds the officer who signed the AOC
+    assert f["awarded_to"] == ["MS KUNDU ENGINEERING AND CONSTRUCTION"]
+    assert f["contract_value"] == 20067801.66 and f["contract_date"] == "09-Dec-2026" and f["completion_period_days"] == 365
+    assert f["published"] == "25-Sep-2026 05:00 PM" and f["bid_submission_end"] == "12-Oct-2026 05:00 PM"
+
+
+def test_trim_drops_only_the_boilerplate():
+    info = load("info_2026_WBSRD_149621_1.json")
+    t = gepnic2.trim(info)
+    assert not set(gepnic2.BOILERPLATE) & set(t["tenderOtherInfo"])
+    assert t["tenderOtherInfo"]["tenderWorkItemDetails"] == info["tenderOtherInfo"]["tenderWorkItemDetails"]
+    assert t["tenderDetails"] == info["tenderDetails"]
+
+
+def test_only_gepnic2_portals_are_accepted():
+    assert gepnic2.portal_entry("pmgsytenders.gov.in")["ui"] == "gepnic2"
+    assert gepnic2.portal_entry("manipurtenders.gov.in")["ui"] == "gepnic2"
+    for name in ("wbtenders.gov.in", "example.gov.in"):
+        try:
+            gepnic2.portal_entry(name)
+        except SystemExit:
+            continue
+        raise AssertionError(name)
+
+
+def test_pool_task_sends_gepnic2_crawls_to_gepnic2_and_refuses_other_tasks():
+    import pool_task
+    seen = {}
+    real = pool_task.os.execv
+    pool_task.os.execv = lambda exe, cmd: seen.setdefault("cmd", cmd)
+    try:
+        os.environ["PORTAL"] = "pmgsytenders.gov.in"
+        pool_task.main(["crawl"])
+        assert seen["cmd"][1] == "gepnic2.py"
+        assert pool_task.main(["count"]) == 2
+    finally:
+        pool_task.os.execv = real
+        os.environ.pop("PORTAL", None)
+        os.chdir(ROOT)
+
+
+def test_pool_settings_give_each_gepnic2_portal_one_proxied_project():
+    out = subprocess.run([sys.executable, "pool_settings.py"], cwd=ROOT, capture_output=True, text=True, check=True).stdout
+    rows = {r["project"]: r["settings"] for r in map(json.loads, out.splitlines())}
+    s = rows["gepnic-pmgsytenders"]
+    assert (s["task"], s["proxy"], s["env"], s["probe"]) == ("crawl", "IN", {"PORTAL": "pmgsytenders.gov.in"}, "gepnic:pmgsytenders.gov.in")
+    assert "gepnic-pmgsytenders-plan" not in rows and "gepnic-manipurtenders" in rows
