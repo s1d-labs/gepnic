@@ -1,0 +1,493 @@
+{
+  "tenderDetails": {
+    "id": "Aznn0rAjCDNzqvpulWIQew",
+    "tenderId": "2026_WBSRD_149621_1",
+    "tenderRefNo": "35 /SRDA/N-3/2026-27/01 3rd Call",
+    "tenderTitle": "WB01544",
+    "orgChain": "WBSRDA||PMGSY WB",
+    "tenderBasicId": "2WzmQPOi0WETAphZ05D7eQ",
+    "tenderStage": "AOC",
+    "formOfContract": "Percentage",
+    "packetNumber": 2,
+    "boTypeId": 4,
+    "tenderStatus": "Expired",
+    "enableTemplateDetail": "Yes",
+    "twoStageTender": false
+  },
+  "tenderOtherInfo": {
+    "tenderBasicDetails": {
+      "tenderType": "Open Tender",
+      "tenderCategory": "Works",
+      "isAllowGte": "No",
+      "paymentMode": "Online",
+      "isAllowMultiCurrencyForFee": "No",
+      "isAllowWithdrawl": "Yes",
+      "formOfContract": "Percentage",
+      "noOfCovers": 2,
+      "isAllowItemwiseTechEval": "No",
+      "isAllowMultiCurrencyForBOQ": "No",
+      "isAllowTwoStageBidding": "No",
+      "forceGTECompliance": false,
+      "mclAllowed": false,
+      "publishDate": "25-Sep-2026 05:00 PM"
+    },
+    "tenderCoverDocuments": [
+      {
+        "coverType": "Fee/PreQual/Technical",
+        "documentDTOList": [
+          {
+            "coverNo": "ESF6N_N2kmEtefcxuzCShQ",
+            "coverType": "Fee/PreQual/Technical",
+            "coverDesc": "BIDDERSFILE",
+            "docType": ".pdf"
+          },
+          {
+            "coverNo": "9M1mi8YzCdVhtnw6v1w2gg",
+            "coverType": "Fee/PreQual/Technical",
+            "coverDesc": "SOQ",
+            "docType": ".pdf"
+          },
+          {
+            "coverNo": "OIM_POdLT7j6_2j3ujCZkQ",
+            "coverType": "Fee/PreQual/Technical",
+            "coverDesc": "SBD",
+            "docType": ".pdf"
+          },
+          {
+            "coverNo": "qlSAfXRCS2FXj-6wBDg0Ag",
+            "coverType": "Fee/PreQual/Technical",
+            "coverDesc": "CHECKLIST",
+            "docType": ".xls"
+          }
+        ],
+        "sno": 1
+      },
+      {
+        "coverType": "Finance",
+        "documentDTOList": [
+          {
+            "coverNo": "sQSy6t6CbZQB-h8AmSqT4g",
+            "coverType": "Finance",
+            "coverDesc": "BOQ",
+            "docType": ".xls"
+          }
+        ],
+        "sno": 2
+      }
+    ],
+    "offlinePayments": [],
+    "onlineBankers": [
+      {
+        "id": 1,
+        "paymentInstrument": "SBI Bank"
+      }
+    ],
+    "tenderFeeDetails": {
+      "tenderFee": "5,000",
+      "tenderFeeGST": null,
+      "processingFee": "0.00",
+      "processingFeeGST": null,
+      "totalTenderFee": "5,000",
+      "feePayableTo": "Nil",
+      "feePayableAt": "Nil",
+      "exemptionAllowed": "No",
+      "vatFee": "0.00",
+      "surchargeGST": null,
+      "otherFee": "0.00",
+      "otherChargesGST": null
+    },
+    "feeHeaderDetails": [
+      "Tender Fee",
+      "EMD Amount"
+    ],
+    "tenderWorkItemDetails": {
+      "tenderTitle": "WB01544",
+      "workDescription": "L023-Jogesganj to Hemnagar under HINGALGANJ P.S. (Length-1.99Km)",
+      "preQualDetails": "AS PER NIT AND SBD",
+      "remarks": "NA",
+      "showTenderValue": "true",
+      "currencyName": null,
+      "tenderValue": "2,00,77,000",
+      "productCategory": "Civil Works - Roads",
+      "productSubCategory": null,
+      "contractType": "Tender",
+      "bidValidity": 90,
+      "periodOfWork": "365",
+      "location": "NORTH24PARGANAS",
+      "pincode": 700133,
+      "prebidMeetingPlace": "KOLKATA",
+      "prebidMeetingAddress": "JOINT ADMINISTRATIVE BUILDING (6TH FLOOR)\r\nBLOCK-HC/7, SECTOR-III, SALT LAKE CITY, KOLKATA-700106",
+      "preBidMeetingDate": "08-Oct-2026 12:00 PM",
+      "bidOpeningPlace": "KOLKATA",
+      "allowNDATender": "No",
+      "allowPrefBidder": "No",
+      "allowtqualifytendercritiria": "No",
+      "enableMediaPublishDate": "No",
+      "enableBulletinDate": "No",
+      "allowEagreement": "No",
+      "showBidderConsent": "false",
+      "allowBidderConsent": "No",
+      "allowLoaLevel": "No",
+      "shortTender": "No",
+      "showTenderValueAllowable": "No",
+      "tenderValueAllowableReason": null,
+      "shortTenderReason": null,
+      "isPrivilegeBidder": null,
+      "isMediaPublishAllowed": false,
+      "isTenderBulletinAllowed": false,
+      "iseAggrementAllowed": false,
+      "isEnableShortTender": false,
+      "tenderStatus": null,
+      "isFtaEnabled": false,
+      "allowFtaBidder": "No",
+      "tenderClass": "Bonafide Outsider"
+    },
+    "tenderCriticalDates": {
+      "mediaPublishDate": null,
+      "tenderBulletinDate": null,
+      "publishDate": "25-Sep-2026 05:00 PM",
+      "docSaleStartDate": "25-Sep-2026 05:00 PM",
+      "docSaleEndDate": "12-Oct-2026 05:00 PM",
+      "clarificationStartDate": "NA",
+      "clarificationEndDate": "NA",
+      "bidSubStartDate": "25-Sep-2026 05:00 PM",
+      "bidSubEndDate": "12-Oct-2026 05:00 PM",
+      "bidOpeningDate": "14-Oct-2026 11:00 AM",
+      "finBidOpeningDate": "09-Nov-2026 11:00 AM",
+      "ndaBidSubClosingDate": "NA",
+      "ndaBidSubApprovalDate": "NA",
+      "isNdaTender": false,
+      "tenderStatus": null,
+      "preBidMeetingDate": "08-Oct-2026 12:00 PM",
+      "finPublishDate": null,
+      "finBidsubOpeningDate": null,
+      "finBidsubClosingDate": null,
+      "finPreBidMeetingDate": null,
+      "publishedDate": null
+    },
+    "nitDocuments": [
+      {
+        "id": 1,
+        "documentName": "Tendernotice_1.pdf",
+        "description": "SBD",
+        "docSize": 1915.39,
+        "signedBy": "MANIDIP SEN",
+        "signedDate": "23-Sep-2026 05:11 PM"
+      },
+      {
+        "id": 2,
+        "documentName": "Tendernotice_2.pdf",
+        "description": "BIDDERSFILE",
+        "docSize": 68.49,
+        "signedBy": "MANIDIP SEN",
+        "signedDate": "23-Sep-2026 05:12 PM"
+      },
+      {
+        "id": 3,
+        "documentName": "Tendernotice_3.pdf",
+        "description": "NIT",
+        "docSize": 452.64,
+        "signedBy": "MANIDIP SEN",
+        "signedDate": "23-Sep-2026 05:30 PM"
+      }
+    ],
+    "workItemDocuments": [
+      {
+        "id": 1,
+        "documentType": "Tender Documents",
+        "documentName": "SOQWB01544.pdf",
+        "description": "SOQ",
+        "docSize": 11860.84,
+        "signedBy": "MANIDIP SEN",
+        "signedDate": "24-Sep-2026 12:01 PM"
+      },
+      {
+        "id": 2,
+        "documentType": "Tender Documents",
+        "documentName": "CHECKLIST.xls",
+        "description": "CHECKLIST",
+        "docSize": 47.5,
+        "signedBy": "MANIDIP SEN",
+        "signedDate": "23-Sep-2026 05:21 PM"
+      },
+      {
+        "id": 3,
+        "documentType": "BOQ",
+        "documentName": "BOQ_235892.xls",
+        "description": "BOQ",
+        "docSize": 350.0,
+        "signedBy": "MANIDIP SEN",
+        "signedDate": "24-Sep-2026 12:02 PM"
+      }
+    ],
+    "ndaDocuments": [],
+    "preBidMeetingDocuments": [],
+    "foreignCurrency": [],
+    "foreignCurrencyBOQ": [],
+    "preferentialCategory": [],
+    "tenderInvitingAuthority": {
+      "invitingOfficer": "Superintending Engineer, Presidency Circle I, PRD",
+      "invitingOfficerAddress": "JOINT ADMINISTRATIVE BUILDING (6TH FLOOR)\r\nBLOCK-HC/7, SECTOR-III, SALT LAKE CITY, KOLKATA-700106"
+    },
+    "showAlertMsg": "Document download date is over you cannot download the documents",
+    "docDownBlock": true,
+    "oiddocuments": [
+      {
+        "id": 1,
+        "categoryName": "Certificate Details",
+        "subCategory": "Permanent Account Number",
+        "subCategoryDescription": "Permanent Account Number Details",
+        "fileName": "--"
+      },
+      {
+        "id": 2,
+        "categoryName": "Certificate Details",
+        "subCategory": "Registration Certificate",
+        "subCategoryDescription": "Registration Certificate Details",
+        "fileName": "--"
+      },
+      {
+        "id": 3,
+        "categoryName": "Certificate Details",
+        "subCategory": "Sales Tax/VAT",
+        "subCategoryDescription": "Sales Tax/VAT",
+        "fileName": "--"
+      },
+      {
+        "id": 4,
+        "categoryName": "Certificate Details",
+        "subCategory": "Bidders Address Format",
+        "subCategoryDescription": "Bidders Address Format Details",
+        "fileName": "--"
+      },
+      {
+        "id": 5,
+        "categoryName": "Certificate Details",
+        "subCategory": "Income Tax Certificate",
+        "subCategoryDescription": "Income Tax Certificate Details",
+        "fileName": "--"
+      },
+      {
+        "id": 6,
+        "categoryName": "Certificate Details",
+        "subCategory": "Labour License",
+        "subCategoryDescription": "Labour License",
+        "fileName": "--"
+      },
+      {
+        "id": 7,
+        "categoryName": "Certificate Details",
+        "subCategory": "Character Certificate",
+        "subCategoryDescription": "Character Certificate",
+        "fileName": "--"
+      },
+      {
+        "id": 8,
+        "categoryName": "Certificate Details",
+        "subCategory": "Power of Attorney",
+        "subCategoryDescription": "Power of Attorney",
+        "fileName": "--"
+      },
+      {
+        "id": 9,
+        "categoryName": "Certificate Details",
+        "subCategory": "Partnership Deed",
+        "subCategoryDescription": "Partnership Deed",
+        "fileName": "--"
+      },
+      {
+        "id": 10,
+        "categoryName": "Certificate Details",
+        "subCategory": "Affidavit regarding correctness of bid",
+        "subCategoryDescription": "Required in tender document in bidder file 1",
+        "fileName": "--"
+      },
+      {
+        "id": 11,
+        "categoryName": "Certificate Details",
+        "subCategory": "Affidavit regarding No Near Relative working in department",
+        "subCategoryDescription": "Affidavit regarding No Near Relative working in department",
+        "fileName": "--"
+      },
+      {
+        "id": 12,
+        "categoryName": "Financial Details",
+        "subCategory": "Annual Turn Over Details",
+        "subCategoryDescription": "Annual Turn Over Details",
+        "fileName": "PMGSY_Turnover.xls"
+      },
+      {
+        "id": 13,
+        "categoryName": "Financial Details",
+        "subCategory": "Bankers Details",
+        "subCategoryDescription": "Bankers Details",
+        "fileName": "PMGSY_BankersDetails.xls"
+      },
+      {
+        "id": 14,
+        "categoryName": "Financial Details",
+        "subCategory": "Annual Turn over certificates from CA",
+        "subCategoryDescription": "Annual Turn over certificates from CA",
+        "fileName": "--"
+      },
+      {
+        "id": 15,
+        "categoryName": "Financial Details",
+        "subCategory": "Access of Credit Facility issued by Bankers",
+        "subCategoryDescription": "Required in tender document in bidder file 1",
+        "fileName": "--"
+      },
+      {
+        "id": 16,
+        "categoryName": "Financial Details",
+        "subCategory": "Undertaking affidavit of bidder to invest minimum cash",
+        "subCategoryDescription": "Required in tender document in bidder file 1",
+        "fileName": "--"
+      },
+      {
+        "id": 17,
+        "categoryName": "Financial Details",
+        "subCategory": "Payment Certificates",
+        "subCategoryDescription": "Certificates pertaining to only eligible year for bidcapacity, no tds certificates acceptable, those for which turnover uploaded for Civil Works only",
+        "fileName": "--"
+      },
+      {
+        "id": 18,
+        "categoryName": "Financial Details",
+        "subCategory": "Audited Profit and Loss Account and Balance Sheet Details for last 5 Years",
+        "subCategoryDescription": "Audited Profit and Loss Account and Balance Sheet Details for last 5 Years",
+        "fileName": "--"
+      },
+      {
+        "id": 19,
+        "categoryName": "Litigation Details",
+        "subCategory": "Litigation Details",
+        "subCategoryDescription": "Litigation Details",
+        "fileName": "PMGSY_LitigationInformation.xls"
+      },
+      {
+        "id": 20,
+        "categoryName": "Machinery Details",
+        "subCategory": "Machinery Details",
+        "subCategoryDescription": "Machinery Details",
+        "fileName": "PMGSY_Machinery.xls"
+      },
+      {
+        "id": 21,
+        "categoryName": "Machinery Details",
+        "subCategory": "Machinery Lease/Hire agreement copy",
+        "subCategoryDescription": "Machinery Lease/Hire agreement copy",
+        "fileName": "--"
+      },
+      {
+        "id": 22,
+        "categoryName": "Machinery Details",
+        "subCategory": "Machinery Details 1",
+        "subCategoryDescription": "Machinery Details",
+        "fileName": "--"
+      },
+      {
+        "id": 23,
+        "categoryName": "Man Power Details",
+        "subCategory": "Details of Technical Manpower",
+        "subCategoryDescription": "Details of Technical Manpower Details",
+        "fileName": "PMGSY_TechnicalManPowerDetails.xls"
+      },
+      {
+        "id": 24,
+        "categoryName": "Man Power Details",
+        "subCategory": "Details of Technical Manpower-Other Schemes",
+        "subCategoryDescription": "Details of Technical Manpower-Other Schemes Details",
+        "fileName": "PMGSY_TechnicalManPower_OtherSchemes.xls"
+      },
+      {
+        "id": 25,
+        "categoryName": "Man Power Details",
+        "subCategory": "Affidavit Details",
+        "subCategoryDescription": "Affidavit Details",
+        "fileName": "--"
+      },
+      {
+        "id": 26,
+        "categoryName": "Miscellaneous",
+        "subCategory": "Laboratory Equipment Details",
+        "subCategoryDescription": "Laboratory Equipment Details",
+        "fileName": "--"
+      },
+      {
+        "id": 27,
+        "categoryName": "Miscellaneous",
+        "subCategory": "Miscellaneous Docs",
+        "subCategoryDescription": "Miscellaneous Docs",
+        "fileName": "--"
+      },
+      {
+        "id": 28,
+        "categoryName": "Work Details",
+        "subCategory": "Works Completed",
+        "subCategoryDescription": "Works Completed Details",
+        "fileName": "PMGSY_WorksCompleted.xls"
+      },
+      {
+        "id": 29,
+        "categoryName": "Work Details",
+        "subCategory": "Existing Commitments",
+        "subCategoryDescription": "Existing Commitments Details",
+        "fileName": "PMGSY_ExistingCommitments.xls"
+      },
+      {
+        "id": 30,
+        "categoryName": "Work Details",
+        "subCategory": "Works for which Bids submitted",
+        "subCategoryDescription": "Works for which Bids submitted Details",
+        "fileName": "PMGSY_BidsAlreadySubmitted.xls"
+      },
+      {
+        "id": 31,
+        "categoryName": "Work Details",
+        "subCategory": "Quantity of Work Done",
+        "subCategoryDescription": "Quantity of Work Done Details",
+        "fileName": "PMGSY_QuantityWorkDone.xls"
+      },
+      {
+        "id": 32,
+        "categoryName": "Work Details",
+        "subCategory": "Principle place of Business",
+        "subCategoryDescription": "Proposed SubContractors Details",
+        "fileName": "--"
+      },
+      {
+        "id": 33,
+        "categoryName": "Work Details",
+        "subCategory": "Work Completed Certificate Copies",
+        "subCategoryDescription": "Work Completed  Certificate Copies",
+        "fileName": "--"
+      },
+      {
+        "id": 34,
+        "categoryName": "Work Details",
+        "subCategory": "Existing Work Order Commitment",
+        "subCategoryDescription": "Ongoing Work Order Details with percentage of work completed",
+        "fileName": "--"
+      }
+    ],
+    "tenderFtaDetails": [],
+    "emdfeeDetails": {
+      "emdAmount": "4,02,000",
+      "emdFeeGST": null,
+      "emdExemptionAllowed": "No",
+      "emdFeeType": "fixed",
+      "emdPercentage": "NA",
+      "emdPayableTo": "Nil",
+      "emdPayableAt": "Nil",
+      "bgRequired": "No",
+      "ebgRequired": "No",
+      "minDirectEmdAmount": "0",
+      "swiftTransRequired": "No",
+      "orgBgRequired": false,
+      "orgEbgRequired": false,
+      "orgSwiftTransRequired": false
+    },
+    "tenderCorrigendums": []
+  }
+}

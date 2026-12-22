@@ -552,6 +552,20 @@
    "tomcat": "modspeg1",
    "tenders_june2026": 737547,
    "organisations": 19
+  },
+  {
+   "portal": "pmgsytenders.gov.in",
+   "title": "PMGSY (all states)",
+   "kind": "central",
+   "app_url": "https://pmgsytenders.gov.in/nicgep/app",
+   "check_url": "https://pmgsytenders.gov.in/nggepnic_home_service/home/getToken",
+   "ui": "gepnic2",
+   "server_ip": "164.100.79.192",
+   "tomcat": "",
+   "tenders_june2026": 0,
+   "organisations": 0,
+   "tenders_dec2026": 176959,
+   "note": "GePNIC 2.0, one portal for every state (the 32 pmgsytenders<state> hosts redirect here). tenders_dec2026: Tender Status counts per stage, 2026-12-16, without To Be Opened (50,121). Not counted in June 2026."
   }
  ]
 }

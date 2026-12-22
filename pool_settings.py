@@ -17,7 +17,11 @@ import portal as P
 reg = json.load(open("data/gepnic_portals.json"))["portals"]
 shared = Counter(p.get("server_ip") for p in reg)
 for p in reg:
-    if p.get("ui") == "gepnic2":            # GePNIC 2.0 (Manipur): not supported by this crawler yet
+    if p.get("ui") == "gepnic2":            # GePNIC 2.0: one project, gepnic2.py (window + tender items), Indian proxies
+        name = p["portal"]
+        print(json.dumps({"project": f"gepnic-{P.slug(name)}", "settings": {
+            "pool": True, "family": "gepnic", "source": P.slug(name), "target": name, "env": {"PORTAL": name},
+            "probe": f"gepnic:{name}", "task": "crawl", "stage": "crawl", "proxy": "IN"}}))
         continue
     name = p["portal"]
     legacy = name == P.LEGACY_NAME

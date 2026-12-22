@@ -11,7 +11,8 @@ home.s1d.me → Docs → Scraper guide. This file covers what is particular to G
 | Path | What |
 |---|---|
 | `scrape.json` | pool manifest: tasks `crawl` and `count`, both run `pool_task.py` |
-| `pool_task.py` | pool entry point: checks PORTAL is a known, classic-GePNIC portal, then execs `crawl.py` / `count.py` |
+| `pool_task.py` | pool entry point: checks PORTAL is a known portal, then execs `crawl.py` / `count.py` (classic GePNIC) or `gepnic2.py` (GePNIC 2.0, task `crawl` only) |
+| `gepnic2.py`, `gepnic2_setup.py` | GePNIC 2.0 portals (`ui: gepnic2`: pmgsytenders.gov.in, manipurtenders.gov.in): the JSON API crawler (one project `gepnic-<slug>`, items `w\|<stage>\|<from>\|<to>` and `t\|<workItemId>\|<stage>`) and its setup (register, pool with `proxy="IN"`, queue one search per stage) |
 | `portal.py` | which portal (env `PORTAL`, default eprocure.gov.in), its URLs and hub project names (`gepnic-<slug>`, `gepnic-<slug>-plan`; eprocure.gov.in keeps `eprocure-tenders` / `eprocure-plan`) |
 | `crawl.py` | claims windows (organisation + date range), lists them, fetches each tender's pages and documents, stores one record per tender |
 | `count.py` | count tasks: one portal search per window, stores the count, queues the window for crawling or halves it |
@@ -34,7 +35,10 @@ home.s1d.me → Docs → Scraper guide. This file covers what is particular to G
 - **Politeness** is the hub's: per-portal worker caps, health checks `gepnic:<portal>` (a portal that is down holds its work), and
   the automatic throttle on the crawl projects (`settings.adaptive`). Report `n_http`, `t_http_s`, `http_error`, `http_<code>`.
 - **eprocure.gov.in** (CPPP) is the legacy portal: planned from saved yearly counts (`plan.py` without PORTAL), its own project names.
-  GePNIC 2.0 portals (`ui: gepnic2`, e.g. Manipur) are not supported by this crawler.
+  GePNIC 2.0 portals (`ui: gepnic2`) have no classic pages: `gepnic2.py` reads their JSON API (`/nggepnic_home_service`). One captcha
+  per search (same CNN), 50 rows per page, no captcha for tender details. The date filter is on the stage's date, not the publish date.
+  The portals answer 403 abroad, so their project uses the Indian proxies. pmgsytenders.gov.in serves all states; the 32
+  pmgsytenders<state> hosts redirect to it. Open tenders ("To Be Opened Tenders") are left out, as for the classic portals.
 - **Files**: tender pages and documents go to the hub's buckets (`settings.storage` b2/r2 per project; the family keeps the legacy
   buckets) through signed upload links, so the (public) repo needs no storage keys.
 - The family owner is sarthak. Changes to crawl/count behaviour affect live crawls; `--max-items`, `--max-tenders` and a single

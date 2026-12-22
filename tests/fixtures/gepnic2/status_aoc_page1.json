@@ -1,0 +1,60 @@
+{
+  "tendersCount": 27807,
+  "tenderDetailsDto": [
+    {
+      "id": "Aznn0rAjCDNzqvpulWIQew",
+      "tenderId": "2026_WBSRD_149621_1",
+      "tenderRefNo": "35 /SRDA/N-3/2026-27/01 3rd Call",
+      "tenderTitle": "WB01544",
+      "orgChain": "WBSRDA||PMGSY WB",
+      "tenderStage": "AOC",
+      "packetNumber": 2,
+      "tenderStatus": "Expired",
+      "twoStageTender": false
+    },
+    {
+      "id": "wyKIU5DVRM8NiNS6zi7XaA",
+      "tenderId": "2026_WBSRD_149424_2",
+      "tenderRefNo": "32 /SRDA/N-2/2026-27/01 2nd Call",
+      "tenderTitle": "WB01529",
+      "orgChain": "WBSRDA||PMGSY WB",
+      "tenderStage": "AOC",
+      "packetNumber": 2,
+      "tenderStatus": "Expired",
+      "twoStageTender": false
+    },
+    {
+      "id": "tnFGH9nebK3AkhIGMGnFqQ",
+      "tenderId": "2026_WBSRD_148672_3",
+      "tenderRefNo": "04/PMGSYIV/MSD/SE/ RRNMU/MALDA/2026-27/13 (1st Call)",
+      "tenderTitle": "WB13504",
+      "orgChain": "WBSRDA||PMGSY WB",
+      "tenderStage": "AOC",
+      "packetNumber": 2,
+      "tenderStatus": "Expired",
+      "twoStageTender": false
+    },
+    {
+      "id": "jDPyZqCmR4eVMWw5_i7ItA",
+      "tenderId": "2026_WBSRD_148666_5",
+      "tenderRefNo": "11/SRDA/N-1/2026-27/01",
+      "tenderTitle": "WB01542",
+      "orgChain": "WBSRDA||PMGSY WB",
+      "tenderStage": "AOC",
+      "packetNumber": 2,
+      "tenderStatus": "Expired",
+      "twoStageTender": false
+    },
+    {
+      "id": "rXWPbJraBbnHzIktKRNOCg",
+      "tenderId": "2026_WBSRD_148655_9",
+      "tenderRefNo": "02/PMGSY-IV/B-1/26-27/SE/NBC",
+      "tenderTitle": "WB25417",
+      "orgChain": "WBSRDA||PMGSY WB",
+      "tenderStage": "AOC",
+      "packetNumber": 2,
+      "tenderStatus": "Expired",
+      "twoStageTender": false
+    }
+  ]
+}
