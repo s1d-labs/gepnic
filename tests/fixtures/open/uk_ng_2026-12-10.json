@@ -1,0 +1,280 @@
+{
+ "details": {
+  "tenderDetails": {
+   "id": "5FfC1vJX8IkJt6T03kHW3g",
+   "tenderId": "2026_UD_103528_1",
+   "tenderRefNo": "Branding/Mela/2026",
+   "tenderTitle": "ENGAGEMENT OF AGENCY FOR EXECUTION OF BRANDING WORKS IN THE MELA AREA FOR HARIDWAR KUMBH MELA 2027",
+   "orgChain": "Add. Secretary (Urban Development)||Mela Officer (Ardh Kumbh Mela-2016)||AMO Kumbh",
+   "tenderBasicId": "UQN5nMcXclnu5yMDpTWbMQ",
+   "tenderStage": "To_be_Opened",
+   "formOfContract": "Item Rate",
+   "packetNumber": 2,
+   "boTypeId": 3,
+   "tenderStatus": "Published",
+   "enableTemplateDetail": "Yes",
+   "twoStageTender": false
+  },
+  "tenderOtherInfo": {
+   "tenderBasicDetails": {
+    "tenderType": "Open Tender",
+    "tenderCategory": "Services",
+    "isAllowGte": "No",
+    "paymentMode": "Offline",
+    "isAllowMultiCurrencyForFee": "No",
+    "isAllowWithdrawl": "Yes",
+    "formOfContract": "Item Rate",
+    "noOfCovers": 2,
+    "isAllowItemwiseTechEval": "No",
+    "isAllowMultiCurrencyForBOQ": "No",
+    "isAllowTwoStageBidding": "No",
+    "forceGTECompliance": false,
+    "mclAllowed": false,
+    "publishDate": "10-Dec-2026 10:00 AM"
+   },
+   "tenderCoverDocuments": [
+    {
+     "coverType": "Fee/PreQual/Technical",
+     "documentDTOList": [
+      {
+       "coverNo": "V22ryO2kWbc0lj90bPkzwg",
+       "coverType": "Fee/PreQual/Technical",
+       "coverDesc": "Technical bid",
+       "docType": ".pdf"
+      }
+     ],
+     "sno": 1
+    },
+    {
+     "coverType": "Finance",
+     "documentDTOList": [
+      {
+       "coverNo": "-l7KhCXlAzUyFxCJTj1RCw",
+       "coverType": "Finance",
+       "coverDesc": "Financial bid",
+       "docType": ".xls"
+      }
+     ],
+     "sno": 2
+    }
+   ],
+   "offlinePayments": [
+    {
+     "id": 1,
+     "paymentInstrument": "DD - Demand Draft"
+    },
+    {
+     "id": 2,
+     "paymentInstrument": "FDR - Fixed Deposit Receipt"
+    },
+    {
+     "id": 3,
+     "paymentInstrument": "RTGS - Real Time Gross Settlement"
+    }
+   ],
+   "onlineBankers": [],
+   "tenderFeeDetails": {
+    "tenderFee": "5,900",
+    "tenderFeeGST": null,
+    "processingFee": "0.00",
+    "processingFeeGST": null,
+    "totalTenderFee": "5,900",
+    "feePayableTo": "NIL",
+    "feePayableAt": "NIL",
+    "exemptionAllowed": "No",
+    "vatFee": "0.00",
+    "surchargeGST": null,
+    "otherFee": "0.00",
+    "otherChargesGST": null
+   },
+   "feeHeaderDetails": [
+    "Tender Fee",
+    "EMD Amount"
+   ],
+   "tenderWorkItemDetails": {
+    "tenderTitle": "ENGAGEMENT OF AGENCY FOR EXECUTION OF BRANDING WORKS IN THE MELA AREA FOR HARIDWAR KUMBH MELA 2027",
+    "workDescription": "ENGAGEMENT OF AGENCY FOR EXECUTION OF BRANDING WORKS IN THE MELA AREA FOR HARIDWAR KUMBH MELA 2027",
+    "preQualDetails": "Please refer Tender documents.",
+    "remarks": "NA",
+    "showTenderValue": "false",
+    "currencyName": null,
+    "tenderValue": "NA",
+    "productCategory": "Miscellaneous Services",
+    "productSubCategory": null,
+    "contractType": "Tender",
+    "bidValidity": 90,
+    "periodOfWork": "NA",
+    "location": "Haridwar",
+    "pincode": 249401,
+    "prebidMeetingPlace": "Haridwar",
+    "prebidMeetingAddress": "Mela Adhikari Office, Central Control Room, Mela Niyantran Bhawan, Har Ki Pauri, Haridwar",
+    "preBidMeetingDate": "14-Dec-2026 03:00 PM",
+    "bidOpeningPlace": "Haridwar",
+    "allowNDATender": "No",
+    "allowPrefBidder": "No",
+    "allowtqualifytendercritiria": "No",
+    "enableMediaPublishDate": "No",
+    "enableBulletinDate": "No",
+    "allowEagreement": "No",
+    "showBidderConsent": "false",
+    "allowBidderConsent": "No",
+    "allowLoaLevel": "No",
+    "shortTender": "No",
+    "showTenderValueAllowable": "No",
+    "tenderValueAllowableReason": null,
+    "shortTenderReason": null,
+    "isPrivilegeBidder": null,
+    "isMediaPublishAllowed": false,
+    "isTenderBulletinAllowed": false,
+    "iseAggrementAllowed": false,
+    "isEnableShortTender": false,
+    "tenderStatus": null,
+    "isFtaEnabled": false,
+    "allowFtaBidder": "No",
+    "tenderClass": "Not Applicable"
+   },
+   "tenderCriticalDates": {
+    "mediaPublishDate": null,
+    "tenderBulletinDate": null,
+    "publishDate": "10-Dec-2026 10:00 AM",
+    "docSaleStartDate": "10-Dec-2026 10:00 AM",
+    "docSaleEndDate": "24-Dec-2026 03:00 PM",
+    "clarificationStartDate": "10-Dec-2026 10:00 AM",
+    "clarificationEndDate": "14-Dec-2026 01:00 PM",
+    "bidSubStartDate": "18-Dec-2026 04:00 PM",
+    "bidSubEndDate": "24-Dec-2026 03:00 PM",
+    "bidOpeningDate": "24-Dec-2026 03:30 PM",
+    "finBidOpeningDate": null,
+    "ndaBidSubClosingDate": "NA",
+    "ndaBidSubApprovalDate": "NA",
+    "isNdaTender": false,
+    "tenderStatus": null,
+    "preBidMeetingDate": "14-Dec-2026 03:00 PM",
+    "finPublishDate": null,
+    "finBidsubOpeningDate": null,
+    "finBidsubClosingDate": null,
+    "finPreBidMeetingDate": null,
+    "publishedDate": null
+   },
+   "nitDocuments": [
+    {
+     "id": 1,
+     "documentName": "Tendernotice_1.pdf",
+     "description": "NIT",
+     "docSize": 842.33,
+     "docCode": "DaZBNK9uLhIr1PByX5rZtQ",
+     "signedBy": "DAYANAND SARASWATI",
+     "signedDate": "10-Dec-2026 12:10 AM"
+    }
+   ],
+   "workItemDocuments": [
+    {
+     "id": 1,
+     "documentType": "BOQ",
+     "documentName": "BOQ_121820.xls",
+     "description": "BOQ",
+     "docSize": 398.5,
+     "docCode": "wwCAZRUr3RvV7-nvviu20w",
+     "signedBy": "DAYANAND SARASWATI",
+     "signedDate": "10-Dec-2026 12:16 AM",
+     "zipDocumentName": "work_121820.zip"
+    },
+    {
+     "id": 2,
+     "documentType": "Tender Documents",
+     "documentName": "Branding.pdf",
+     "description": "Bid  Document",
+     "docSize": 1756.32,
+     "docCode": "wwCAZRUr3RvV7-nvviu20w",
+     "signedBy": "DAYANAND SARASWATI",
+     "signedDate": "10-Dec-2026 12:15 AM",
+     "zipDocumentName": "work_121820.zip"
+    }
+   ],
+   "ndaDocuments": [],
+   "preBidMeetingDocuments": [],
+   "foreignCurrency": [],
+   "foreignCurrencyBOQ": [],
+   "preferentialCategory": [],
+   "tenderInvitingAuthority": {
+    "invitingOfficer": "Mela officer ",
+    "invitingOfficerAddress": "Mela Adhikari Office, Central Control Room, Mela Niyantran Bhawan, Har Ki Pauri, Haridwar"
+   },
+   "showAlertMsg": null,
+   "docDownBlock": false,
+   "oiddocuments": [],
+   "tenderFtaDetails": [],
+   "emdfeeDetails": {
+    "emdAmount": "2,25,000",
+    "emdFeeGST": null,
+    "emdExemptionAllowed": "No",
+    "emdFeeType": "fixed",
+    "emdPercentage": "NA",
+    "emdPayableTo": "NIL",
+    "emdPayableAt": "NIL",
+    "bgRequired": "No",
+    "ebgRequired": "No",
+    "minDirectEmdAmount": "0",
+    "swiftTransRequired": "No",
+    "orgBgRequired": false,
+    "orgEbgRequired": false,
+    "orgSwiftTransRequired": false
+   },
+   "tenderCorrigendums": []
+  }
+ },
+ "view_more": {
+  "showStageTwoDetails": null,
+  "stageTwoCriticalDates": null,
+  "isQcbs": null,
+  "qcbsTemplateName": null,
+  "viewGteQcbsDetails": [],
+  "requiredServiceExperienceDetails": null,
+  "requiredWorkExperienceDetails": null,
+  "requiredResourceDetails": null,
+  "requiredWorkingCapitals": null,
+  "requiredTurnoverDetails": null,
+  "requiredBidCapacity": null,
+  "otherFactorDetails": null,
+  "twoStageWorkItemDoc": []
+ },
+ "orgs": [
+  {
+   "org": "Add. Secretary (Urban Development)",
+   "count": 2,
+   "org_id": "f_uXQFhouBcGR9SEY-UBTA"
+  },
+  {
+   "org": "CE-HOD",
+   "count": 18,
+   "org_id": "NMr4ZkRCN5dBBkhTf-fgIQ"
+  },
+  {
+   "org": "CEO (Uttarakhand Civil Aviation Development Authority)",
+   "count": 1,
+   "org_id": "rw7IUe43DnEqv8Aw0d9RfA"
+  }
+ ],
+ "rows": [
+  {
+   "tender_id": "2026_UD_103528_1",
+   "title": "ENGAGEMENT OF AGENCY FOR EXECUTION OF BRANDING WORKS IN THE MELA AREA FOR HARIDWAR KUMBH MELA 2027",
+   "reference_no": "Branding/Mela/2026",
+   "published": "10-Dec-2026 10:00 AM",
+   "closing": "24-Dec-2026 03:00 PM",
+   "opening": "24-Dec-2026 03:30 PM",
+   "org_chain": "Add. Secretary (Urban Development)||Mela Officer (Ardh Kumbh Mela-2016)||AMO Kumbh",
+   "work_item_id": "5FfC1vJX8IkJt6T03kHW3g"
+  },
+  {
+   "tender_id": "2026_UD_103090_1",
+   "title": "Selection of Service Provider To Operate And Maintain Core Parkings Developed At Identified Locations during the Kumbh Mela 2027",
+   "reference_no": "03/Parking/Mela/2026",
+   "published": "07-Dec-2026 01:00 PM",
+   "closing": "18-Dec-2026 03:00 PM",
+   "opening": "18-Dec-2026 03:30 PM",
+   "org_chain": "Add. Secretary (Urban Development)||Mela Officer (Ardh Kumbh Mela-2016)||AMO Kumbh",
+   "work_item_id": "GwdnnTF5lbM8nPTIhMCJDg"
+  }
+ ]
+}

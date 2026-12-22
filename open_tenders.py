@@ -13,9 +13,10 @@ Documents: on the portals checked on 2026-11-13 the NIT link and "Download as zi
 (BOQ, bid document) have no public link. This task never answers a captcha. It asks for the NIT once per process: a PDF is stored
 (and the next tenders' NITs too); a captcha page sets documents to status "captcha" for the rest of the run and counts doc_captcha_wall.
 
-New front end (seen 2026-12-10, GePNIC 1.09.24): the portal pages are an app over a JSON API (nggepnic_home_service), and every tender
-list, "Tenders by Organisation" included, needs a captcha. On such a portal this task stops with PortalChanged before it reads a list
-(docs/NEW-FRONT-END.md).
+New front end (seen 2026-12-10, GePNIC 1.09.24): the portal pages are an app over a JSON service (nggepnic_home_service), and every
+tender list, "Tenders by Organisation" included, needs a captcha. On such a portal this task reads the same lists through ng.py, which
+solves each list's captcha with the family's model; a tender's details need no captcha. The records keep the same shape; their raw
+JSON is stored in place of the HTML pages (docs/NEW-FRONT-END.md).
 
     PORTAL=uktenders.gov.in python open_tenders.py [--max-items N]
     PORTAL=uktenders.gov.in python open_tenders.py --local   # one poll of one organisation and its first road tender, no hub, nothing stored
@@ -34,6 +35,7 @@ sys.path.insert(0, HERE)
 import requests  # noqa: E402
 
 import documents  # noqa: E402
+import ng  # noqa: E402
 import parsing  # noqa: E402
 import portal  # noqa: E402
 
@@ -200,16 +202,11 @@ class Portal:
 
 def run_poll(hub, P, item, seed, project):
     """List every organisation's active tenders and queue the road-like ones. Returns (active, road, newly queued)."""
-    page = P.get(portal.app_url("page=FrontEndTendersByOrganisation&service=page"))
-    check_page(page.content)
-    orgs = org_links(page.text)
-    active, road, items = 0, 0, {}
-    for o in orgs:
+    active, road, items, n_orgs = 0, 0, {}, 0
+    for o, rows in org_lists(P):
         if stop:
             raise RuntimeError("stopped by signal")
-        page = P.get(o["url"])
-        check_page(page.content)
-        rows = tender_rows(page.text)
+        n_orgs += 1
         active += len(rows)
         for r in rows:
             if is_road(r):
@@ -219,8 +216,55 @@ def run_poll(hub, P, item, seed, project):
     hub.metric("open_active", active)
     hub.metric("open_road", road)
     hub.metric("open_queued", added)
-    hub.note(f"{portal.NAME}: {len(orgs)} organisations, {active} active tenders, {road} road-like, {added} new")
+    hub.note(f"{portal.NAME}: {n_orgs} organisations, {active} active tenders, {road} road-like, {added} new")
     return active, road, added
+
+
+def org_lists(P):
+    """(organisation, its active tender rows) for every organisation with active tenders, on either front end."""
+    if isinstance(P, ng.Ng):
+        for o in P.organisations():                  # one captcha for the list, one for each organisation
+            yield o, P.org_tenders(o["org_id"], o["count"])
+        return
+    page = P.get(portal.app_url("page=FrontEndTendersByOrganisation&service=page"))
+    check_page(page.content)
+    for o in org_links(page.text):
+        page = P.get(o["url"])
+        check_page(page.content)
+        yield o, tender_rows(page.text)
+
+
+def open_portal(hub, gap):
+    """A session on the portal's front end: the classic pages, or the JSON service of the new front end."""
+    try:
+        return Portal(hub, gap)
+    except PortalChanged:
+        if hub:
+            hub.note(f"{portal.NAME}: new GePNIC front end; lists are read through nggepnic_home_service with the captcha model")
+        return ng.Ng(hub, gap)
+
+
+def run_tender_ng(hub, C, item, store=True):
+    """run_tender on the new front end: the tender's two JSON answers (no captcha), stored as they came, and the same record shape."""
+    row = item["payload"]
+    tid = row["tender_id"]
+    if not row.get("work_item_id"):
+        raise RuntimeError("queued from the classic front end (no work_item_id): the tender page of that front end is gone")
+    details, more = C.tender(row["work_item_id"])
+    if (details.get("tenderDetails") or {}).get("tenderId") != tid:
+        raise RuntimeError("tender details did not load (closed, or the id is stale)")
+    out = {"fields": ng.fields(details), "documents": ng.documents(details), "doc_access": "not_tried", "source": "nggepnic_home_service",
+           "fetched_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+    if store:
+        tar, where = documents.tender_bundle([("ng.json.gz", ng.bundle(details, more))])
+        key = hub.upload_many([(f"tenders/{documents.tender_prefix(tid, '')}__{time.strftime('%Y%m%dT%H%M%SZ', time.gmtime())}.tar",
+                                tar, "application/x-tar")])[0]["key"]
+        out.update(bundle_key=key, json_key=key, json_range=where["ng.json.gz"])
+    hub.record(tid, {"org_name": row.get("org", ""), "list": {k: row.get(k) for k in
+                     ("title", "reference_no", "published", "closing", "opening", "org_chain", "work_item_id")},
+                     "seen_open": row.get("seen"), "details": out})
+    hub.metric("n_tenders")
+    return out
 
 
 class Docs:
@@ -230,6 +274,8 @@ class Docs:
 
 def run_tender(hub, P, item, store=True):
     """Fetch one open tender's page, parse it, try its NIT once per process, store the page (and any open document), make the record."""
+    if isinstance(P, ng.Ng):
+        return run_tender_ng(hub, P, item, store)
     row = item["payload"]
     tid = row["tender_id"]
     html = P.get(row["view_link"]).text
@@ -300,7 +346,7 @@ def main():
     signal.signal(signal.SIGTERM, on_signal)
     done = 0
     try:
-        P = Portal(hub, max(1.0, hub.settings.get("delay_ms", 2000) / 1000))   # inside: a PortalChanged closes the run with its reason
+        P = open_portal(hub, max(1.0, hub.settings.get("delay_ms", 2000) / 1000))   # inside: an error closes the run with its reason
         while time.time() < deadline and not stop and not (a.max_items and done >= a.max_items):
             if hub.settings.get("paused"):
                 time.sleep(30)
@@ -342,11 +388,10 @@ class LocalHub:
 
 
 def local():
-    hub, P = LocalHub(), Portal(None, 2.0)
-    orgs = org_links(P.get(portal.app_url("page=FrontEndTendersByOrganisation&service=page")).text)
-    print(len(orgs), "organisations,", sum(o["count"] for o in orgs), "active tenders")
-    for o in sorted(orgs, key=lambda o: o["count"]):
-        rows = [r for r in tender_rows(P.get(o["url"]).text) if is_road(r)]
+    hub, P = LocalHub(), open_portal(None, 2.0)
+    print(portal.NAME, "new front end" if isinstance(P, ng.Ng) else "classic front end")
+    for o, rows in org_lists(P):
+        rows = [r for r in rows if is_road(r)]
         if rows:
             print(o["org"], len(rows), "road-like")
             d = run_tender(hub, P, {"key": "t-x", "payload": {**rows[0], "org": o["org"], "seen": datetime.date.today().isoformat()}}, store=False)

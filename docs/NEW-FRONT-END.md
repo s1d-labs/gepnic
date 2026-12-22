@@ -49,14 +49,53 @@ These calls give menus and search choices only, not tenders:
 | `POST activesearch/get-org-list-active` | organisations with their ids |
 | `POST activesearch/active-tenders-search-criteria` | sort options |
 
+## JSON calls with a captcha (the tender lists)
+
+A session starts with `GET home/getToken` (cookie `JSESSIONID`). Each list call needs a new image from
+`GET captcha/generate?cd=<ms>`: a PNG of 134 x 30 pixels with 6 characters, blue dots and black squares.
+
+| Call | Body | Gives |
+|---|---|---|
+| `POST rightmenu/tenders-organisation-list` | `limit` (at most 50), `offset`, `isCountRequest: true`, `encryptedValue: ""`, `captcha` | `tendersCount` (the number of organisations) and `tenderOrganisationDTO` [`actualOrgId`, `orgName`, `orgCount`] |
+| `POST rightmenu/tender-list-by-organisation` | the same, with `isCountRequest: false` and `encryptedValue: <actualOrgId>` | the organisation's active tenders [`id`, `tenderId`, `tenderTitle`, `tenderRefNo`, `publishDate`, `closingDate`, `openingDate`, `orgChain`] |
+
+- A wrong captcha gives HTTP 400 `{"error-details": {"captcha": "Invalid CAPTCHA"}, "error": "VALIDATION FAILED"}`.
+- `limit` 100 gives HTTP 400 "Your search criteria is not valid.".
+
+## JSON calls for one tender (no captcha)
+
+| Call | Body | Gives |
+|---|---|---|
+| `POST home/tender-info-details` | `{"workItemId": <id from the list>}` | `tenderDetails` and `tenderOtherInfo`: basic details, work item, critical dates, fees, EMD, NIT and work-item documents, corrigenda, inviting authority |
+| `POST home/tender-info-details-view-more` | the same | QCBS and experience, turnover and resource rules |
+
+## The captcha model
+
+- The family's model (`captcha/char_cnn.pth`, `captcha/captcha_solver.py`) reads the new images with no change and no retraining.
+- On uktenders on 2026-12-10 the portal accepted 13 of 17 first answers.
+- `ng.py` tries a new image after a refused answer, at most 5 times for each call (`TRIES`).
+- With 13 of 17, the chance that 5 tries all fail is less than 1 in 1,000.
+- The hub metrics `captcha_seen`, `captcha_solved` and `captcha_wrong` show the rate on each run.
+- The lab rule (decisions, 2026-10) permits a captcha. It does not permit a login, an OTP, a token gate or a bot check.
+
 ## What this repository does now
 
-- `open_tenders.py` stops with `PortalChanged` when the home page calls `nggepnic_home_service`.
-- It also stops a poll that gets a "session expired" page, so that an empty day is not stored as a success.
-- The status crawl (`scrape_organization.py`) already fails a tender on a "session expired" page and retries it later.
+- The history is already in the hub: all 45 portals, about 17.6 million records, up to the last download on 2026-10-25.
+  The new reader is for the tenders after that date only. It does not download the history again.
+- `open_tenders.py` opens the classic pages first. When the home page calls `nggepnic_home_service`, it reads the lists with `ng.py`.
+- A poll reads the organisation list (1 captcha for each 50 organisations) and the tenders of each organisation (1 captcha for each 50 tenders).
+- On uktenders (75 organisations) a poll needs about 76 captchas, at the hub's request gap.
+- A tender item reads the two tender calls (no captcha). It stores the two JSON answers, gzipped, in the tender's tar in the bucket.
+- The record keeps the classic shape: `list`, `seen_open`, and `details` with `fields` (the names of `parsing.parse_tender`) and `documents`.
+- The new parts of the record are `list.work_item_id` and `details.source = "nggepnic_home_service"`.
+- The task still stops a classic poll that gets a "session expired" page, so that an empty day is not stored as a success.
+- A tender item queued from the classic front end fails with a clear error, because it has no `work_item_id`. Clear these items from the queue.
+- The status crawl (`scrape_organization.py`) is not changed. It already fails a tender on a "session expired" page and retries it later.
 
-## Not checked
+## Not done
 
-- The tender detail page of the new front end, and whether it needs a captcha.
-- The search requests (with a captcha): their address and fields.
-- The MIS reports at `gepnicreports.gov.in/eprocreports/<state>/` (a link in the new menu).
+- **Documents:** the record lists the NIT and work-item documents with `status: "not_fetched"`. The download call of the new front end is not known.
+- **Tender status and results of tenders (AOC):** these lists also need a captcha. Their calls are not known, so the status crawl cannot read the new front end yet.
+- **MIS reports** at `gepnicreports.gov.in/eprocreports/<state>/`: the site did not answer on 2026-12-10.
+- **Portals not in the registry:** 33 PMGSY tender portals (`pmgsytenders*.gov.in`, `*.nic.in`) run the same new front end. `pmgsytenders.gov.in` answered `home/getToken` with HTTP 200. No family collects their tender pages. Their awards are already in the hub from PMGSY OMMAS (`contractor-registration-pmgsy-agreements`).
+- **Other portals:** only uktenders was tested live. The 6 portals with HTTP 403 stay stopped (the lab rule).
