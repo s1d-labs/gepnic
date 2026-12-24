@@ -95,3 +95,34 @@ def test_pool_settings_give_each_gepnic2_portal_one_proxied_project():
     s = rows["gepnic-pmgsytenders"]
     assert (s["task"], s["proxy"], s["env"], s["probe"]) == ("crawl", "IN", {"PORTAL": "pmgsytenders.gov.in"}, "gepnic:pmgsytenders.gov.in")
     assert "gepnic-pmgsytenders-plan" not in rows and "gepnic-manipurtenders" in rows
+
+
+def test_a_long_search_solves_a_new_captcha_every_five_pages():
+    """The portal shows five pages (250 tenders) per captcha and answers page 6 with 400 "Limit reached" (Manipur, 2026-12-25)."""
+    total, calls, queued = 631, [], []
+
+    class Api:
+        pages_left = 0
+
+        def search(self, status, frm, to, offset=0, first=True):
+            calls.append((offset, first))
+            if first:
+                self.pages_left = gepnic2.PAGES_PER_CAPTCHA
+            if not self.pages_left:
+                raise RuntimeError("tender-status-list: HTTP 400 Limit reached")
+            self.pages_left -= 1
+            rows = [{"id": f"w{i}", "tenderId": f"T{i}"} for i in range(offset, min(offset + gepnic2.PAGE, total))]
+            return {"tendersCount": total, "tenderDetailsDto": rows}
+
+    class Hub:
+        def metric(self, *a): pass
+        def note(self, text): raise AssertionError(text)
+
+    def seed(project, items):
+        queued.extend(items)
+        return {"added": len(items)}
+
+    n = gepnic2.run_window(Hub(), Api(), {"key": "w|Cancelled|2000-01-01|2026-12-25"}, seed, "gepnic-manipurtenders")
+    assert n == total and len({i["key"] for i in queued}) == total
+    assert [o for o, first in calls if first] == [0, 250, 500]
+    assert [o for o, _ in calls] == list(range(0, total, gepnic2.PAGE))

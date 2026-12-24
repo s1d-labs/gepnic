@@ -8,7 +8,7 @@ of queue item:
   w|<status>|<from>|<to>   one Tender Status search (one tender stage, dates from..to; the portal filters on the stage's date, not
                            the publish date: an AOC search for January 2025 returns a tender published in October 2024 and awarded
                            in January 2025. Two date halves add up to the whole: checked for AOC and Cancelled on 2026-12-16). The search needs a captcha (6 characters,
-                           solved by captcha/captcha_solver.py); the next pages of the same search do not. A search with more than
+                           solved by captcha/captcha_solver.py), and again after every five pages (250 tenders). A search with more than
                            SPLIT_AT tenders is split in two date halves (two new items). Otherwise every page (50 rows) is read and one
                            "t|..." item is queued per tender.
   t|<workItemId>|<stage>   one tender: /home/tender-info-details (work item, value, location, dates, documents list, inviting
@@ -46,6 +46,7 @@ import requests  # noqa: E402
 
 USER_AGENT = "Mozilla/5.0 (X11; Linux x86_64; rv:128.0) Gecko/20100101 Firefox/128.0"
 PAGE = 50                     # the API's largest page
+PAGES_PER_CAPTCHA = 5         # the portal shows five pages per captcha; page 6 answers 400 "Limit reached" (seen 2026-12-25)
 SPLIT_AT = 3000               # a search above this is split by date (60 pages at most per window item)
 CAPTCHA_TRIES = 10
 # "To Be Opened Tenders" are open for bids: left out by default (owner's decision of 2026-11-13: do not fetch open tenders).
@@ -211,7 +212,8 @@ class Api:
         return r.json()
 
     def search(self, status, frm, to, offset=0, first=True):
-        """One page of a Tender Status search. The first page solves a captcha and returns the count; later pages reuse the search."""
+        """One page of a Tender Status search. first=True solves a captcha and returns the count; the next pages reuse the search,
+        PAGES_PER_CAPTCHA in all."""
         body = {k: None for k in SEARCH_FIELDS}
         body.update(tenderStatusValue=status, fromDate=frm, toDate=to, isCountRequest=first, limit=PAGE, offset=offset)
         if not first:
@@ -258,7 +260,8 @@ def run_window(hub, api, item, seed, project):
     rows = list(first.get("tenderDetailsDto") or [])
     offset = PAGE
     while offset < count and not stop:
-        rows += api.search(status, frm, to, offset, first=False).get("tenderDetailsDto") or []
+        new_captcha = offset // PAGE % PAGES_PER_CAPTCHA == 0
+        rows += api.search(status, frm, to, offset, first=new_captcha).get("tenderDetailsDto") or []
         offset += PAGE
     if stop:
         raise RuntimeError("stopped by signal")
