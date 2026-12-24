@@ -17,9 +17,11 @@ import io
 
 from bs4 import BeautifulSoup
 
-import portal
-
-BASE = portal.ORIGIN
+try:
+    import portal
+    BASE = portal.ORIGIN
+except SystemExit:          # a GePNIC 2.0 portal: gepnic2.py uses only the checks on the downloaded bytes, no classic URLs
+    portal, BASE = None, ""
 DOC_EXT = (".pdf", ".xls", ".xlsx", ".zip", ".rar", ".doc", ".docx", ".jpg", ".jpeg", ".png", ".txt", ".csv", ".tif", ".tiff")
 SIZE_RE = re.compile(r"\(\s*([\d.,]+)\s*(B|KB|MB|GB)\s*\)", re.I)
 UNIT = {"B": 1, "KB": 1024, "MB": 1024 ** 2, "GB": 1024 ** 3}

@@ -10,9 +10,11 @@ home.s1d.me → Docs → Scraper guide. This file covers what is particular to G
 
 | Path | What |
 |---|---|
-| `scrape.json` | pool manifest: tasks `crawl` and `count`, both run `pool_task.py` |
+| `scrape.json` | pool manifest: tasks `crawl`, `count`, `open` and `ng`, all run `pool_task.py` |
 | `pool_task.py` | pool entry point: checks PORTAL is a known portal, then execs `crawl.py` / `count.py` (classic GePNIC) or `gepnic2.py` (GePNIC 2.0, task `crawl` only) |
-| `gepnic2.py`, `gepnic2_setup.py` | GePNIC 2.0 portals (`ui: gepnic2`: pmgsytenders.gov.in, manipurtenders.gov.in): the JSON API crawler (one project `gepnic-<slug>`, items `w\|<stage>\|<from>\|<to>` and `t\|<workItemId>\|<stage>`) and its setup (register, pool with `proxy="IN"`, queue one search per stage; run it with the workflow "gepnic2 setup") |
+| `gepnic2.py`, `gepnic2_setup.py` | GePNIC 2.0 portals (`ui: gepnic2`: pmgsytenders.gov.in, manipurtenders.gov.in): the JSON API crawler (one project `gepnic-<slug>`, items `w\|<stage>\|<from>\|<to>` and `t\|<workItemId>\|<stage>`) and its setup (register, pool with `proxy="IN"`, queue one search per stage; run it with the workflow "gepnic2 setup"). Also the portals of the classic crawl (`ng` in the registry, task `ng`, projects `gepnic-<slug>-ng`): `docs/GEPNIC2-ALL-PORTALS.md` |
+| `gepnic2_map.py`, `gepnic2_count.py` | the JSON answers in the classic `details` shape; tenders per portal and stage since a date, and the size of the crawl |
+| `sql/latest.sql` | view `eprocure.tender_latest`: one row per tender over the classic and the `-ng` projects, under the classic project name |
 | `portal.py` | which portal (env `PORTAL`, default eprocure.gov.in), its URLs and hub project names (`gepnic-<slug>`, `gepnic-<slug>-plan`; eprocure.gov.in keeps `eprocure-tenders` / `eprocure-plan`) |
 | `crawl.py` | claims windows (organisation + date range), lists them, fetches each tender's pages and documents, stores one record per tender |
 | `count.py` | count tasks: one portal search per window, stores the count, queues the window for crawling or halves it |
@@ -39,6 +41,9 @@ home.s1d.me → Docs → Scraper guide. This file covers what is particular to G
   per five pages of a search (same CNN), 50 rows per page, no captcha for tender details. The date filter is on the stage's date, not the publish date.
   The portals answer 403 abroad, so their project uses the Indian proxies. pmgsytenders.gov.in serves all states; the 32
   pmgsytenders<state> hosts redirect to it. Open tenders ("To Be Opened Tenders") are left out, as for the classic portals.
+- **`-ng` projects.** The classic crawl of 45 portals ended on 2026-10-25; the portals now have the new front end. A record id is the tender
+  id in both, and the hub replaces a record with the same id, so the new answers go to `gepnic-<slug>-ng` (`gepnic2.project_of`), never
+  to `gepnic-<slug>`. Six defence portals share one database (collected once, as eprocurebel.co.in); ePublish still has the classic pages.
 - **Files**: tender pages and documents go to the hub's buckets (`settings.storage` b2/r2 per project; the family keeps the legacy
   buckets) through signed upload links, so the (public) repo needs no storage keys.
 - The family owner is sarthak. Changes to crawl/count behaviour affect live crawls; `--max-items`, `--max-tenders` and a single

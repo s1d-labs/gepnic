@@ -1,0 +1,825 @@
+{
+ "classic": {
+  "list": {
+   "sno": "917.",
+   "stage": "AOC",
+   "title": "Deposit Work RWSS to Edakkattuvayal",
+   "tender_id": "2026_KWA_824947_1",
+   "view_link": "https://etenders.kerala.gov.in/nicgep/app?component=view&page=WebTenderStatusLists&service=direct&session=T&sp=SDwZb2FOgQbNH8BVEJuX2jg%3D%3D",
+   "reference_no": "28/2025-26/EE/PHDN/MVPA",
+   "organisation_chain": "Kerala Water Authority||Chief Engineer Central Region (Kochi)||Superintending Engineer PH Circle Muvattupuzha||Executive Engineer (PH   Division Muvattupuzha)"
+  },
+  "org_id": "346",
+  "window": [
+   "01/01/2026",
+   "02/04/2026"
+  ],
+  "details": {
+   "bids": [
+    {
+     "sno": "1",
+     "status": "Rejected-Technical",
+     "remarks": "L2",
+     "bid_number": "2456423",
+     "bidder_name": "Baby NV",
+     "submitted_date": "12-Jan-2026 12:55 PM",
+     "status_updated_on": "30-Mar-2026 12:20 PM"
+    },
+    {
+     "sno": "2",
+     "status": "Accepted-AOC",
+     "remarks": "L1",
+     "bid_number": "2456324",
+     "bidder_name": "JIJO MATHEW",
+     "submitted_date": "12-Jan-2026 12:04 PM",
+     "status_updated_on": "30-Mar-2026 01:01 PM"
+    }
+   ],
+   "fields": {
+    "sno": "917.",
+    "stage": "AOC",
+    "org_id": "346",
+    "pincode": "682313",
+    "winners": [
+     "JIJO MATHEW"
+    ],
+    "location": "Edakkattuvayal Panchayath",
+    "org_name": "Kerala Water Authority",
+    "tia_name": "EXECUTIVE ENGINEER",
+    "org_chain": "Kerala Water Authority||Chief Engineer Central Region (Kochi)||Superintending Engineer PH Circle Muvattupuzha||Executive Engineer (PH   Division Muvattupuzha)",
+    "tender_id": "2026_KWA_824947_1",
+    "view_link": "https://etenders.kerala.gov.in/nicgep/app?component=view&page=WebTenderStatusLists&service=direct&session=T&sp=SDwZb2FOgQbNH8BVEJuX2jg%3D%3D",
+    "award_date": "30-Mar-2026",
+    "bids_count": 2,
+    "date_flags": [],
+    "emd_amount": "2,321",
+    "stage_done": [
+     "Bid Opening",
+     "Technical Evaluation",
+     "Financial Evaluation",
+     "AOC"
+    ],
+    "tender_fee": "555",
+    "iem_remarks": "NA",
+    "l1_inferred": false,
+    "l1_rank_raw": "L1",
+    "tender_type": "Open Tender",
+    "tia_address": "EXECUTIVE ENGINEER\nPH DIVISION MUVATTUPUZHA",
+    "aoc_currency": "INR",
+    "emd_fee_type": "fixed",
+    "l1_bid_value": 91080.78,
+    "no_of_covers": 1,
+    "payment_mode": "Online",
+    "sub_category": "NA",
+    "tender_title": "Deposit Work RWSS to Edakkattuvayal",
+    "tender_value": "92,845",
+    "awarded_value": "INR 91,081",
+    "contract_type": "Tender",
+    "has_boq_chart": 0,
+    "tender_ref_no": "28/2025-26/EE/PHDN/MVPA",
+    "emd_payable_at": "Nil",
+    "emd_payable_to": "Nil",
+    "emd_percentage": "NA",
+    "fee_payable_at": "Nil",
+    "fee_payable_to": "Nil",
+    "l1_bidder_name": "JIJO MATHEW",
+    "priced_bidders": 1,
+    "published_date": "01-Jan-2026 03:00 PM",
+    "tender_category": "Works",
+    "bid_opening_date": "13-Jan-2026 03:00 PM",
+    "form_of_contract": "Percentage",
+    "has_tech_summary": 1,
+    "product_category": "Civil Works - Water Works",
+    "work_description": "DEPOSIT RWSS to Edakkattuvayal Replacing 90mm PVC pipe near Veliyanad school related to the CRIF work Pipeline Work",
+    "awarded_value_sum": 91081.0,
+    "bid_opening_place": "PH DIVISION MUVATTUPUZHA",
+    "bid_validity_days": 120,
+    "pre_qualification": "Please refer Tender documents.",
+    "winner_bidder_name": "JIJO MATHEW",
+    "withdrawal_allowed": "Yes",
+    "period_of_work_days": null,
+    "last_stage_completed": "AOC",
+    "pre_bid_meeting_date": "NA",
+    "qualified_bids_count": 1,
+    "bid_download_end_date": "12-Jan-2026 03:00 PM",
+    "emd_exemption_allowed": "No",
+    "is_multi_currency_boq": "No",
+    "is_multi_currency_fee": "No",
+    "pre_bid_meeting_place": "NA",
+    "clarification_end_date": "NA",
+    "allow_two_stage_bidding": "No",
+    "bid_download_start_date": "01-Jan-2026 03:00 PM",
+    "bid_submission_end_date": "12-Jan-2026 03:00 PM",
+    "pre_bid_meeting_address": "NA",
+    "clarification_start_date": "NA",
+    "contract_value_aoc_total": 91081.0,
+    "bid_submission_start_date": "01-Jan-2026 03:00 PM",
+    "general_tech_eval_allowed": "No",
+    "financial_bid_opening_date": "",
+    "itemwise_tech_eval_allowed": "No",
+    "tender_fee_exemption_allowed": "No"
+   },
+   "outcomes": {
+    "aoc": {
+     "Updated By": "Ambily C N",
+     "Updated on": "30-Mar-2026 01:00 PM",
+     "AOC document": "agt28jijomathew.pdf ( 1254.39 KB )",
+     "Contract Date": "30-Mar-2026",
+     "AOC Description": "Agreement Executed",
+     "Total Contract Value": "INR 91,081",
+     "Work Completion Period in days": "60"
+    },
+    "stages": [
+     {
+      "status": "",
+      "process_or_stage": "Process 1"
+     },
+     {
+      "status": "done",
+      "process_or_stage": "Bid Opening"
+     },
+     {
+      "status": "done",
+      "process_or_stage": "Technical Evaluation"
+     },
+     {
+      "status": "done",
+      "process_or_stage": "Financial Evaluation"
+     },
+     {
+      "status": "done",
+      "process_or_stage": "AOC"
+     }
+    ],
+    "tender_id": "2026_KWA_824947_1",
+    "stage_done": [
+     "Bid Opening",
+     "Technical Evaluation",
+     "Financial Evaluation",
+     "AOC"
+    ],
+    "awarded_list": [
+     {
+      "value": 91081.0,
+      "bidder": "JIJO MATHEW",
+      "currency": "INR",
+      "value_raw": "91,081",
+      "bid_number": "2456324"
+     }
+    ],
+    "has_bids_list": true,
+    "finance_opening": {
+     "Type": "Finance",
+     "Summary": "Tender Opened",
+     "Document": "finance_1383287.pdf",
+     "Updated By": "Nisha Issac",
+     "Updated On": "17-Jan-2026 11:03 AM",
+     "BOQ Comparative Chart": "BOQ Comparative Chart"
+    },
+    "commercial_files": [
+     "2026_KWA_824947_1_finance_1383287.pdf",
+     "2026_KWA_824947_1_techsummary_1383287.pdf",
+     "2026_KWA_824947_1_finsummary_1383287.pdf"
+    ],
+    "finance_bid_list": [
+     {
+      "value": 91080.78,
+      "bidder": "JIJO MATHEW",
+      "rank_num": 1,
+      "rank_raw": "L1",
+      "rank_kind": "L",
+      "value_raw": "91,080.78",
+      "bid_number": "2456324"
+     }
+    ],
+    "technical_opening": {},
+    "finance_evaluation": {
+     "Document": "finsummary_1383287.pdf ( 387.56 KB )",
+     "Updated By": "Ambily C N",
+     "Updated on": "30-Mar-2026 12:37 PM",
+     "Committee Members": "Executive Engineer Deputy Executive Engineer Divisional Accountant",
+     "Committee Chairperson/Co-ordinator Name": "Executive Engineer",
+     "Committee Chairperson/Co-ordinator Type": "Internal"
+    },
+    "additional_sections": {},
+    "technical_evaluation": {
+     "Document": "techsummary_1383287.pdf ( 387.56 KB )",
+     "Updated By": "Ambily C N",
+     "Updated On": "30-Mar-2026 12:20 PM",
+     "Committee Members": "Executive Engineer Deputy Executive Engineer Divisional Accountant",
+     "Committee Chairperson/Co-ordinator Name": "Executive Engineer",
+     "Committee Chairperson/Co-ordinator Type": "Internal"
+    }
+   },
+   "sections": {
+    "covers": [
+     {
+      "no": "1",
+      "cover": "Fee/PreQual/Technical/Finance",
+      "description": "Digitallysigned8384specialconditionpdf",
+      "document_type": ".pdf"
+     },
+     {
+      "no": "1",
+      "cover": "Fee/PreQual/Technical/Finance",
+      "description": "DigitallysignedPreliminaryagreement",
+      "document_type": ".pdf"
+     },
+     {
+      "no": "1",
+      "cover": "Fee/PreQual/Technical/Finance",
+      "description": "Digitallysignedlisence",
+      "document_type": ".pdf"
+     },
+     {
+      "no": "1",
+      "cover": "Fee/PreQual/Technical/Finance",
+      "description": "Nonrelationshipcertificate",
+      "document_type": ".pdf"
+     },
+     {
+      "no": "1",
+      "cover": "Fee/PreQual/Technical/Finance",
+      "description": "Copy of GST ,PAN certificatesand Bank account details",
+      "document_type": ".pdf"
+     },
+     {
+      "no": "1",
+      "cover": "Fee/PreQual/Technical/Finance",
+      "description": "Digitallysignedpricebid",
+      "document_type": ".xls"
+     },
+     {
+      "no": "1",
+      "cover": "Fee/PreQual/Technical/Finance",
+      "description": "Circulars and Orders",
+      "document_type": ".pdf"
+     }
+    ],
+    "corrigenda": [
+     {
+      "no": "1",
+      "type": "Date",
+      "title": "TENDER EXTENSION 1"
+     }
+    ],
+    "cover_count": 1,
+    "nit_documents": [
+     {
+      "no": "1",
+      "name": "KWAGeneralConditionsforeTenderingV5.pdf",
+      "size_kb": 708.62,
+      "description": "General conditions of E Tendering Process"
+     },
+     {
+      "no": "2",
+      "name": "Tendernotice_1.pdf",
+      "size_kb": 240.46,
+      "description": "Digitallysignedtendernotice"
+     }
+    ],
+    "payment_instruments": [],
+    "work_item_documents": [
+     {
+      "no": "1",
+      "name": "nit.pdf",
+      "type": "Tender Documents",
+      "size_kb": 649.6,
+      "description": "Digitallysigned8384specialcondition"
+     },
+     {
+      "no": "2",
+      "name": "Circularsordersandconditions.pdf",
+      "type": "Other Document",
+      "size_kb": 13382.37,
+      "description": "Circulars and Orders"
+     },
+     {
+      "no": "3",
+      "name": "BOQ_1383287.xls",
+      "type": "BOQ",
+      "size_kb": 332.0,
+      "description": "Digitallysignedpricebid"
+     }
+    ],
+    "corrigendum_history_link": true
+   },
+   "Tender ID": "2026_KWA_824947_1",
+   "documents": [
+    {
+     "key": "gepnic-etenders-kerala/tenders/2026/KWA/2026_KWA_824947_1__20261020T054859Z.tar",
+     "kind": "evaluation_summary",
+     "name": "finance_1383287.pdf",
+     "bytes": 144816,
+     "range": [
+      24064,
+      144816
+     ],
+     "member": "docs/01_finance_1383287.pdf",
+     "sha256": "2be2826f01c75657f9d574b64b3581efaf52888f6a455afdf94bfec26a1df0ff",
+     "status": "stored",
+     "size_ok": null,
+     "content_type": "pdf",
+     "declared_bytes": null
+    },
+    {
+     "key": "gepnic-etenders-kerala/tenders/2026/KWA/2026_KWA_824947_1__20261020T054859Z.tar",
+     "kind": "evaluation_summary",
+     "name": "techsummary_1383287.pdf",
+     "bytes": 396858,
+     "range": [
+      169472,
+      396858
+     ],
+     "member": "docs/02_techsummary_1383287.pdf",
+     "sha256": "6bb28f9c7b2478041aa62bf2cdd06e9d3af5a67ab13b75296462844a8e29daf2",
+     "status": "stored",
+     "size_ok": true,
+     "content_type": "pdf",
+     "declared_bytes": 396861
+    },
+    {
+     "key": "gepnic-etenders-kerala/tenders/2026/KWA/2026_KWA_824947_1__20261020T054859Z.tar",
+     "kind": "evaluation_summary",
+     "name": "finsummary_1383287.pdf",
+     "bytes": 396858,
+     "range": [
+      567296,
+      396858
+     ],
+     "member": "docs/03_finsummary_1383287.pdf",
+     "sha256": "828b3ac16aa8c75dd006e880ae4a14dcef7231481aa1b500e951e201477010b3",
+     "status": "stored",
+     "size_ok": true,
+     "content_type": "pdf",
+     "declared_bytes": 396861
+    },
+    {
+     "key": "gepnic-etenders-kerala/tenders/2026/KWA/2026_KWA_824947_1__20261020T054859Z.tar",
+     "kind": "document",
+     "name": "agt28jijomathew.pdf",
+     "bytes": 1284499,
+     "range": [
+      965120,
+      1284499
+     ],
+     "member": "docs/04_agt28jijomathew.pdf",
+     "sha256": "d0589cb3ee7dbf5d2f0eb02c8c8b14ae5b1aa88670e4d37639340cbc8e7a802b",
+     "status": "stored",
+     "size_ok": true,
+     "content_type": "pdf",
+     "declared_bytes": 1284495
+    }
+   ],
+   "pages_key": "gepnic-etenders-kerala/tenders/2026/KWA/2026_KWA_824947_1__20261020T054859Z.tar",
+   "bundle_key": "gepnic-etenders-kerala/tenders/2026/KWA/2026_KWA_824947_1__20261020T054859Z.tar",
+   "fetched_at": "2026-10-20T05:49:30Z",
+   "pages_range": [
+    512,
+    22881
+   ],
+   "Tender Title": "Deposit Work RWSS to Edakkattuvayal",
+   "Tender Ref No": "28/2025-26/EE/PHDN/MVPA",
+   "Organisation Chain": "Kerala Water Authority||Chief Engineer Central Region (Kochi)||Superintending Engineer PH Circle Muvattupuzha||Executive Engineer (PH   Division Muvattupuzha)"
+  },
+  "org_name": "Kerala Water Authority"
+ },
+ "row": {
+  "id": "YkuVU6cwPrUiVxxfy8TWng",
+  "tenderId": "2026_KWA_824947_1",
+  "tenderRefNo": "28/2025-26/EE/PHDN/MVPA",
+  "tenderTitle": "Deposit Work RWSS to Edakkattuvayal",
+  "orgChain": "Kerala Water Authority||Chief Engineer Central Region (Kochi)||Superintending Engineer PH Circle Muvattupuzha||Executive Engineer (PH   Division Muvattupuzha)",
+  "tenderStage": "AOC",
+  "packetNumber": 1,
+  "tenderStatus": "Expired",
+  "twoStageTender": false
+ },
+ "tender-info-details": {
+  "tenderDetails": {
+   "id": "YkuVU6cwPrUiVxxfy8TWng",
+   "tenderId": "2026_KWA_824947_1",
+   "tenderRefNo": "28/2025-26/EE/PHDN/MVPA",
+   "tenderTitle": "Deposit Work RWSS to Edakkattuvayal",
+   "orgChain": "Kerala Water Authority||Chief Engineer Central Region (Kochi)||Superintending Engineer PH Circle Muvattupuzha||Executive Engineer (PH   Division Muvattupuzha)",
+   "tenderBasicId": "4kMCz8jUfQVex_t0OAbNJg",
+   "tenderStage": "AOC",
+   "formOfContract": "Percentage",
+   "packetNumber": 1,
+   "boTypeId": 3,
+   "tenderStatus": "Expired",
+   "enableTemplateDetail": "Yes",
+   "twoStageTender": false
+  },
+  "tenderOtherInfo": {
+   "tenderBasicDetails": {
+    "tenderType": "Open Tender",
+    "tenderCategory": "Works",
+    "isAllowGte": "No",
+    "paymentMode": "Online",
+    "isAllowMultiCurrencyForFee": "No",
+    "isAllowWithdrawl": "Yes",
+    "formOfContract": "Percentage",
+    "noOfCovers": 1,
+    "isAllowItemwiseTechEval": "No",
+    "isAllowMultiCurrencyForBOQ": "No",
+    "isAllowTwoStageBidding": "No",
+    "forceGTECompliance": false,
+    "mclAllowed": false,
+    "publishDate": "01-Jan-2026 03:00 PM"
+   },
+   "tenderCoverDocuments": [
+    {
+     "coverType": "Fee/PreQual/Technical/Finance",
+     "documentDTOList": [
+      {
+       "coverNo": "IaN2LXL61eJ4JjbHZ_RH7w",
+       "coverType": "Fee/PreQual/Technical/Finance",
+       "coverDesc": "Digitallysigned8384specialconditionpdf",
+       "docType": ".pdf"
+      },
+      {
+       "coverNo": "d9yjK82eIgK0FJymoJ7xlQ",
+       "coverType": "Fee/PreQual/Technical/Finance",
+       "coverDesc": "DigitallysignedPreliminaryagreement",
+       "docType": ".pdf"
+      },
+      {
+       "coverNo": "avJ3Tv6C5-ka4Cq_yo0A8A",
+       "coverType": "Fee/PreQual/Technical/Finance",
+       "coverDesc": "Digitallysignedlisence",
+       "docType": ".pdf"
+      },
+      {
+       "coverNo": "KBTbDYY2EX92J42cE1zGTA",
+       "coverType": "Fee/PreQual/Technical/Finance",
+       "coverDesc": "Nonrelationshipcertificate",
+       "docType": ".pdf"
+      },
+      {
+       "coverNo": "13owvzeGdzbdjLmDod12rQ",
+       "coverType": "Fee/PreQual/Technical/Finance",
+       "coverDesc": "Copy of GST ,PAN certificatesand Bank account details",
+       "docType": ".pdf"
+      },
+      {
+       "coverNo": "4VWDZbfhTuY5P4ujWvqEVw",
+       "coverType": "Fee/PreQual/Technical/Finance",
+       "coverDesc": "Digitallysignedpricebid",
+       "docType": ".xls"
+      },
+      {
+       "coverNo": "6uPxnq7FBmf4tJZlcivRZg",
+       "coverType": "Fee/PreQual/Technical/Finance",
+       "coverDesc": "Circulars and Orders",
+       "docType": ".pdf"
+      }
+     ],
+     "sno": 1
+    }
+   ],
+   "offlinePayments": [],
+   "tenderFeeDetails": {
+    "tenderFee": "555",
+    "tenderFeeGST": null,
+    "processingFee": "0.00",
+    "processingFeeGST": null,
+    "totalTenderFee": "555",
+    "feePayableTo": "Nil",
+    "feePayableAt": "Nil",
+    "exemptionAllowed": "No",
+    "vatFee": "0.00",
+    "surchargeGST": null,
+    "otherFee": "0.00",
+    "otherChargesGST": null
+   },
+   "tenderWorkItemDetails": {
+    "tenderTitle": "Deposit Work RWSS to Edakkattuvayal",
+    "workDescription": "DEPOSIT RWSS to Edakkattuvayal Replacing 90mm PVC pipe near Veliyanad school related to the CRIF work Pipeline Work",
+    "preQualDetails": "Please refer Tender documents.",
+    "remarks": "NA",
+    "showTenderValue": "true",
+    "currencyName": null,
+    "tenderValue": "92,845",
+    "productCategory": "Civil Works - Water Works",
+    "productSubCategory": null,
+    "contractType": "Tender",
+    "bidValidity": 120,
+    "periodOfWork": "NA",
+    "location": "Edakkattuvayal Panchayath",
+    "pincode": 682313,
+    "prebidMeetingPlace": "NA",
+    "prebidMeetingAddress": "NA",
+    "preBidMeetingDate": "NA",
+    "bidOpeningPlace": "PH DIVISION MUVATTUPUZHA",
+    "allowNDATender": "No",
+    "allowPrefBidder": "No",
+    "allowtqualifytendercritiria": "No",
+    "enableMediaPublishDate": "No",
+    "enableBulletinDate": "No",
+    "allowEagreement": "No",
+    "showBidderConsent": "false",
+    "allowBidderConsent": "No",
+    "allowLoaLevel": "No",
+    "shortTender": "No",
+    "showTenderValueAllowable": "No",
+    "tenderValueAllowableReason": null,
+    "shortTenderReason": null,
+    "isPrivilegeBidder": null,
+    "isMediaPublishAllowed": false,
+    "isTenderBulletinAllowed": false,
+    "iseAggrementAllowed": false,
+    "isEnableShortTender": false,
+    "tenderStatus": null,
+    "isFtaEnabled": false,
+    "allowFtaBidder": "No",
+    "tenderClass": "Class D"
+   },
+   "tenderCriticalDates": {
+    "mediaPublishDate": null,
+    "tenderBulletinDate": null,
+    "publishDate": "01-Jan-2026 03:00 PM",
+    "docSaleStartDate": "01-Jan-2026 03:00 PM",
+    "docSaleEndDate": "12-Jan-2026 03:00 PM",
+    "clarificationStartDate": "NA",
+    "clarificationEndDate": "NA",
+    "bidSubStartDate": "01-Jan-2026 03:00 PM",
+    "bidSubEndDate": "12-Jan-2026 03:00 PM",
+    "bidOpeningDate": "13-Jan-2026 03:00 PM",
+    "finBidOpeningDate": null,
+    "ndaBidSubClosingDate": "NA",
+    "ndaBidSubApprovalDate": "NA",
+    "isNdaTender": false,
+    "tenderStatus": null,
+    "preBidMeetingDate": null,
+    "finPublishDate": null,
+    "finBidsubOpeningDate": null,
+    "finBidsubClosingDate": null,
+    "finPreBidMeetingDate": null,
+    "publishedDate": null
+   },
+   "nitDocuments": [
+    {
+     "id": 1,
+     "documentName": "KWAGeneralConditionsforeTenderingV5.pdf",
+     "description": "General conditions of E Tendering Process",
+     "docSize": 708.62,
+     "signedBy": "Ambily C N",
+     "signedDate": "01-Jan-2026 11:32 AM"
+    },
+    {
+     "id": 2,
+     "documentName": "Tendernotice_1.pdf",
+     "description": "Digitallysignedtendernotice",
+     "docSize": 240.46,
+     "signedBy": "Ambily C N",
+     "signedDate": "01-Jan-2026 11:35 AM"
+    }
+   ],
+   "workItemDocuments": [
+    {
+     "id": 1,
+     "documentType": "Tender Documents",
+     "documentName": "nit.pdf",
+     "description": "Digitallysigned8384specialcondition",
+     "docSize": 649.6,
+     "signedBy": "Ambily C N",
+     "signedDate": "01-Jan-2026 11:54 AM"
+    },
+    {
+     "id": 2,
+     "documentType": "Other Document",
+     "documentName": "Circularsordersandconditions.pdf",
+     "description": "Circulars and Orders",
+     "docSize": 13382.37,
+     "signedBy": "Ambily C N",
+     "signedDate": "01-Jan-2026 12:01 PM"
+    },
+    {
+     "id": 3,
+     "documentType": "BOQ",
+     "documentName": "BOQ_1383287.xls",
+     "description": "Digitallysignedpricebid",
+     "docSize": 332.0,
+     "signedBy": "Ambily C N",
+     "signedDate": "01-Jan-2026 11:57 AM"
+    }
+   ],
+   "ndaDocuments": [],
+   "preBidMeetingDocuments": [],
+   "foreignCurrency": [],
+   "foreignCurrencyBOQ": [],
+   "preferentialCategory": [],
+   "tenderInvitingAuthority": {
+    "invitingOfficer": "EXECUTIVE ENGINEER",
+    "invitingOfficerAddress": "EXECUTIVE ENGINEER\r\nPH DIVISION MUVATTUPUZHA"
+   },
+   "showAlertMsg": "Document download date is over you cannot download the documents",
+   "docDownBlock": true,
+   "tenderFtaDetails": [],
+   "emdfeeDetails": {
+    "emdAmount": "2,321",
+    "emdFeeGST": null,
+    "emdExemptionAllowed": "No",
+    "emdFeeType": "fixed",
+    "emdPercentage": "NA",
+    "emdPayableTo": "Nil",
+    "emdPayableAt": "Nil",
+    "bgRequired": "No",
+    "ebgRequired": "No",
+    "minDirectEmdAmount": "0",
+    "swiftTransRequired": "No",
+    "orgBgRequired": false,
+    "orgEbgRequired": false,
+    "orgSwiftTransRequired": false
+   },
+   "tenderCorrigendums": [
+    {
+     "id": 1,
+     "corrigendumTitle": "TENDER EXTENSION 1",
+     "corrigendumType": "Date",
+     "workItemArcId": "zH7jE3XgbFi1MqT2w0iPLQ"
+    }
+   ]
+  }
+ },
+ "get-tender-summary-list": {
+  "tenderDetailListDTO": {
+   "id": "YkuVU6cwPrUiVxxfy8TWng",
+   "tenderId": "2026_KWA_824947_1",
+   "tenderRefNo": "28/2025-26/EE/PHDN/MVPA",
+   "tenderTitle": "Deposit Work RWSS to Edakkattuvayal",
+   "orgChain": "Kerala Water Authority||Chief Engineer Central Region (Kochi)||Superintending Engineer PH Circle Muvattupuzha||Executive Engineer (PH   Division Muvattupuzha)",
+   "tenderBasicId": "4kMCz8jUfQVex_t0OAbNJg",
+   "tenderStage": "AOC",
+   "formOfContract": "Percentage",
+   "packetNumber": 1,
+   "boTypeId": 3,
+   "tenderStatus": "Expired",
+   "enableTemplateDetail": "Yes",
+   "twoStageTender": false
+  },
+  "tenderProcessList": {
+   "process_1": [
+    {
+     "objectOne": "Bid Opening",
+     "objectTwo": "Completed"
+    },
+    {
+     "objectOne": "Technical Evaluation",
+     "objectTwo": "Completed"
+    },
+    {
+     "objectOne": "Financial Evaluation",
+     "objectTwo": "Completed"
+    },
+    {
+     "objectOne": "AOC",
+     "objectTwo": "Completed"
+    }
+   ],
+   "process_2": [],
+   "process_3": []
+  },
+  "isSingleCover": true,
+  "isEnableDocuments": true,
+  "tenderSummaryOtherDetails": {
+   "tenderRevocationSummaryList": [],
+   "bidsList": [
+    {
+     "sno": 1,
+     "id": "x3Ldq58P6rFoWbB_9EmEVw",
+     "bidderNumber": 2456423,
+     "bidderName": "Baby NV",
+     "bidStatus": "Rejected-Technical",
+     "bidReason": "L2",
+     "bidSubmittedDate": "12-Jan-2026 12:55 PM",
+     "bidUpdatedDate": "30-Mar-2026 12:20 PM",
+     "firstString": "12-Jan-2026 12:55 PM",
+     "secondString": "30-Mar-2026 12:20 PM"
+    },
+    {
+     "sno": 2,
+     "id": "sFLZXlenAfZiunN5j28dOg",
+     "bidderNumber": 2456324,
+     "bidderName": "JIJO MATHEW",
+     "bidStatus": "Accepted-AOC",
+     "bidReason": "L1",
+     "bidSubmittedDate": "12-Jan-2026 12:04 PM",
+     "bidUpdatedDate": "30-Mar-2026 01:01 PM",
+     "firstString": "12-Jan-2026 12:04 PM",
+     "secondString": "30-Mar-2026 01:01 PM"
+    }
+   ],
+   "tenderCancellationMsg": null,
+   "technicalOpeningSummary": {
+    "opener": "Nisha Issac",
+    "summary": "Tender Opened",
+    "summaryType": "Finance",
+    "summaryDoc": "finance_1383287.pdf",
+    "updatedDate": "17-Jan-2026 11:03 AM",
+    "docCode": "N1g8QLhjqaUqM0PnBzUikQ",
+    "viewBoq": true,
+    "viewQCBSBoq": false,
+    "signedDate": "17-Jan-2026 11:03 AM",
+    "signedBy": "NISHA ISSAC",
+    "boqFileName": "boqcomparativechart.xlsx",
+    "boqDocCode": "HVkz16BJ-1YXN6r3e2ZroQ"
+   },
+   "technicalEvalSummary": {
+    "committeeAdd": "Executive Engineer Deputy Executive Engineer Divisional Accountant",
+    "fileName": "techsummary_1383287.pdf",
+    "fileSize": 387.56,
+    "uploadedBy": "Ambily C N",
+    "uploadedDate": "30-Mar-2026 12:20 PM",
+    "evaluationType": "Technical",
+    "isTwoStageBidding": false,
+    "chairpersonType": "Internal",
+    "chairpersonName": "Executive Engineer",
+    "fileMimetype": "pdf",
+    "docCode": "FuhEho6pxzCSINpfgYBuHg",
+    "signedDate": "30-Mar-2026 12:20 PM",
+    "signedBy": "Ambily C.N",
+    "technicalChairpersonType": "Internal",
+    "technicalCommitteeMember": "Executive Engineer",
+    "technicalCommitteeAddress": "Executive Engineer Deputy Executive Engineer Divisional Accountant",
+    "technicalUploadedFileName": "techsummary_1383287.pdf",
+    "technicalUploadedDate": "30-Mar-2026 12:20 PM",
+    "technicalUploadedFileSize": "387.56",
+    "technicalTodaysDate": "25-Dec-2026 04:00 AM",
+    "technicalUploadedBy": "Ambily C N"
+   },
+   "financialOpeningSummary": null,
+   "finEvalBidsList": [
+    {
+     "id": "sFLZXlenAfZiunN5j28dOg",
+     "bidNumber": 2456324,
+     "bidRank": "L1",
+     "tendererName": "JIJO MATHEW",
+     "placeDate": "12-Jan-2026 12:04 PM",
+     "status": "Accepted-AOC",
+     "evalStatus": 1,
+     "opener": "Ambily C N",
+     "bidder": "JIJO MATHEW",
+     "openedDate": "30-Mar-2026 12:37 PM",
+     "withdraw": 0,
+     "sno": 1,
+     "techReason": "L1",
+     "finReason": "L1",
+     "evaluatorValue": "91,080.78"
+    }
+   ],
+   "financialEvalSummary": {
+    "committeeAdd": "Executive Engineer Deputy Executive Engineer Divisional Accountant",
+    "fileName": "finsummary_1383287.pdf",
+    "fileSize": 387.56,
+    "uploadedBy": "Ambily C N",
+    "uploadedDate": "30-Mar-2026 12:37 PM",
+    "evaluationType": "Financial",
+    "isTwoStageBidding": false,
+    "chairpersonType": "Internal",
+    "chairpersonName": "Executive Engineer",
+    "fileMimetype": "pdf",
+    "docCode": "FuhEho6pxzCSINpfgYBuHg",
+    "signedDate": "30-Mar-2026 12:37 PM",
+    "signedBy": "Ambily C.N",
+    "financeChairpersonType": "Internal",
+    "financeCommitteeMember": "Executive Engineer",
+    "financeCommitteeAddress": "Executive Engineer Deputy Executive Engineer Divisional Accountant",
+    "financeUploadedFileName": "finsummary_1383287.pdf",
+    "financeUploadedDate": "30-Mar-2026 12:37 PM",
+    "financeUploadedBy": "Ambily C N",
+    "financeUploadedFileSize": "387.56",
+    "financeTodaysDate": "25-Dec-2026 04:00 AM"
+   },
+   "tenderCumAuctionDetails": null,
+   "auctionConcludeDocuments": null,
+   "aocDetails": {
+    "contractDate": "30-Mar-2026",
+    "contractValue": "91,081",
+    "currencyName": "INR",
+    "description": "Agreement Executed",
+    "fileName": "agt28jijomathew.pdf",
+    "fileSize": "1254.39",
+    "completionPeriod": 60,
+    "tendererName": "Ambily C N",
+    "uploadedDate": 1774855827654,
+    "docCode": "HKkv-5P5TitKfRGU8wvK_Q",
+    "signedDate": "30-Mar-2026 01:00 PM",
+    "signedBy": "Ambily C.N",
+    "letterOfAward": "Manual"
+   },
+   "aocBidsList": [
+    {
+     "bidNumber": 2456324,
+     "contractValue": "91,081",
+     "currencyName": "INR",
+     "tendererName": "JIJO MATHEW",
+     "sno": 1
+    }
+   ],
+   "corrDetailsList": null,
+   "showBidList": true
+  }
+ }
+}

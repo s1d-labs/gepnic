@@ -65,7 +65,7 @@ def test_trim_drops_only_the_boilerplate():
 def test_only_gepnic2_portals_are_accepted():
     assert gepnic2.portal_entry("pmgsytenders.gov.in")["ui"] == "gepnic2"
     assert gepnic2.portal_entry("manipurtenders.gov.in")["ui"] == "gepnic2"
-    for name in ("wbtenders.gov.in", "example.gov.in"):
+    for name in ("sikkimtender.gov.in", "example.gov.in"):
         try:
             gepnic2.portal_entry(name)
         except SystemExit:

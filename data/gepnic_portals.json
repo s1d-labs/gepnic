@@ -11,7 +11,8 @@
    "server_ip": "164.100.78.245",
    "tomcat": "eprocgep1",
    "tenders_june2026": 879234,
-   "organisations": 854
+   "organisations": 854,
+   "ng": true
   },
   {
    "portal": "etenders.gov.in",
@@ -23,7 +24,8 @@
    "server_ip": "164.100.69.213",
    "tomcat": "geps1",
    "tenders_june2026": 288256,
-   "organisations": 153
+   "organisations": 153,
+   "ng": true
   },
   {
    "portal": "arunachaltenders.gov.in",
@@ -35,7 +37,8 @@
    "server_ip": "164.100.69.233",
    "tomcat": "geps1",
    "tenders_june2026": 3198,
-   "organisations": 38
+   "organisations": 38,
+   "ng_skip": "answered HTTP 403 on 2026-12-10; not asked again"
   },
   {
    "portal": "assamtenders.gov.in",
@@ -47,7 +50,8 @@
    "server_ip": "164.100.69.238",
    "tomcat": "geps1",
    "tenders_june2026": 78789,
-   "organisations": 137
+   "organisations": 137,
+   "ng": true
   },
   {
    "portal": "eprocure.goa.gov.in",
@@ -59,7 +63,8 @@
    "server_ip": "164.100.69.210",
    "tomcat": "geps1",
    "tenders_june2026": 28654,
-   "organisations": 122
+   "organisations": 122,
+   "ng": true
   },
   {
    "portal": "eproc.rajasthan.gov.in",
@@ -71,7 +76,8 @@
    "server_ip": "164.100.69.202",
    "tomcat": "geps1",
    "tenders_june2026": 980640,
-   "organisations": 353
+   "organisations": 353,
+   "ng": true
   },
   {
    "portal": "eproc.punjab.gov.in",
@@ -83,7 +89,8 @@
    "server_ip": "164.100.69.209",
    "tomcat": "geps1",
    "tenders_june2026": 335820,
-   "organisations": 65
+   "organisations": 65,
+   "ng": true
   },
   {
    "portal": "etender.up.nic.in",
@@ -95,7 +102,8 @@
    "server_ip": "164.100.78.246",
    "tomcat": "geps2",
    "tenders_june2026": 2102573,
-   "organisations": 421
+   "organisations": 421,
+   "ng": true
   },
   {
    "portal": "etenders.hry.nic.in",
@@ -107,7 +115,8 @@
    "server_ip": "164.100.69.241",
    "tomcat": "geps1",
    "tenders_june2026": 594933,
-   "organisations": 6
+   "organisations": 6,
+   "ng": true
   },
   {
    "portal": "etenders.kerala.gov.in",
@@ -119,7 +128,8 @@
    "server_ip": "164.100.69.216",
    "tomcat": "geps1",
    "tenders_june2026": 1372194,
-   "organisations": 566
+   "organisations": 566,
+   "ng": true
   },
   {
    "portal": "hptenders.gov.in",
@@ -131,7 +141,8 @@
    "server_ip": "164.100.69.214",
    "tomcat": "geps1",
    "tenders_june2026": 192755,
-   "organisations": 118
+   "organisations": 118,
+   "ng": true
   },
   {
    "portal": "jharkhandtenders.gov.in",
@@ -143,7 +154,8 @@
    "server_ip": "164.100.69.248",
    "tomcat": "geps1",
    "tenders_june2026": 148828,
-   "organisations": 163
+   "organisations": 163,
+   "ng": true
   },
   {
    "portal": "jktenders.gov.in",
@@ -155,7 +167,8 @@
    "server_ip": "164.100.69.212",
    "tomcat": "geps1",
    "tenders_june2026": 975916,
-   "organisations": 102
+   "organisations": 102,
+   "ng": true
   },
   {
    "portal": "mahatenders.gov.in",
@@ -167,7 +180,8 @@
    "server_ip": "164.100.78.242",
    "tomcat": "mhgeps2",
    "tenders_june2026": 2138373,
-   "organisations": 407
+   "organisations": 407,
+   "ng": true
   },
   {
    "portal": "manipurtenders.gov.in",
@@ -191,7 +205,8 @@
    "server_ip": "164.100.69.243",
    "tomcat": "geps1",
    "tenders_june2026": 1948,
-   "organisations": 43
+   "organisations": 43,
+   "ng": true
   },
   {
    "portal": "mizoramtenders.gov.in",
@@ -203,7 +218,8 @@
    "server_ip": "164.100.69.240",
    "tomcat": "geps1",
    "tenders_june2026": 465,
-   "organisations": 35
+   "organisations": 35,
+   "ng_skip": "answered HTTP 403 on 2026-12-10; not asked again"
   },
   {
    "portal": "mptenders.gov.in",
@@ -215,7 +231,8 @@
    "server_ip": "164.100.69.50",
    "tomcat": "geps1",
    "tenders_june2026": 592146,
-   "organisations": 297
+   "organisations": 297,
+   "ng": true
   },
   {
    "portal": "nagalandtenders.gov.in",
@@ -227,7 +244,8 @@
    "server_ip": "164.100.69.247",
    "tomcat": "geps1",
    "tenders_june2026": 725,
-   "organisations": 42
+   "organisations": 42,
+   "ng_skip": "answered HTTP 403 on 2026-12-10; not asked again"
   },
   {
    "portal": "sikkimtender.gov.in",
@@ -239,7 +257,8 @@
    "server_ip": "164.100.69.235",
    "tomcat": "geps1",
    "tenders_june2026": 828,
-   "organisations": 52
+   "organisations": 52,
+   "ng_skip": "answered HTTP 403 on 2026-12-10; not asked again"
   },
   {
    "portal": "tendersodisha.gov.in",
@@ -251,7 +270,8 @@
    "server_ip": "164.100.69.217",
    "tomcat": "geps1",
    "tenders_june2026": 569709,
-   "organisations": 160
+   "organisations": 160,
+   "ng": true
   },
   {
    "portal": "tntenders.gov.in",
@@ -263,7 +283,8 @@
    "server_ip": "164.100.69.219",
    "tomcat": "geps1",
    "tenders_june2026": 782111,
-   "organisations": 242
+   "organisations": 242,
+   "ng": true
   },
   {
    "portal": "tripuratenders.gov.in",
@@ -275,7 +296,8 @@
    "server_ip": "164.100.69.234",
    "tomcat": "geps1",
    "tenders_june2026": 72264,
-   "organisations": 164
+   "organisations": 164,
+   "ng": true
   },
   {
    "portal": "uktenders.gov.in",
@@ -287,7 +309,8 @@
    "server_ip": "164.100.69.211",
    "tomcat": "geps1",
    "tenders_june2026": 108013,
-   "organisations": 362
+   "organisations": 362,
+   "ng": true
   },
   {
    "portal": "wbtenders.gov.in",
@@ -299,7 +322,8 @@
    "server_ip": "164.100.69.49",
    "tomcat": "wbgeps1",
    "tenders_june2026": 2420737,
-   "organisations": 370
+   "organisations": 370,
+   "ng": true
   },
   {
    "portal": "govtprocurement.delhi.gov.in",
@@ -311,7 +335,8 @@
    "server_ip": "164.100.70.20",
    "tomcat": "geps1",
    "tenders_june2026": 379611,
-   "organisations": 243
+   "organisations": 243,
+   "ng": true
   },
   {
    "portal": "pudutenders.gov.in",
@@ -323,7 +348,8 @@
    "server_ip": "164.100.69.244",
    "tomcat": "geps1",
    "tenders_june2026": 21740,
-   "organisations": 73
+   "organisations": 73,
+   "ng": true
   },
   {
    "portal": "tenders.ladakh.gov.in",
@@ -335,7 +361,8 @@
    "server_ip": "164.100.69.245",
    "tomcat": "geps1",
    "tenders_june2026": 41792,
-   "organisations": 33
+   "organisations": 33,
+   "ng": true
   },
   {
    "portal": "etenders.chd.nic.in",
@@ -347,7 +374,8 @@
    "server_ip": "164.100.69.236",
    "tomcat": "geps1",
    "tenders_june2026": 111088,
-   "organisations": 15
+   "organisations": 15,
+   "ng": true
   },
   {
    "portal": "eprocure.andamannicobar.gov.in",
@@ -359,7 +387,8 @@
    "server_ip": "164.100.69.246",
    "tomcat": "geps1",
    "tenders_june2026": 23006,
-   "organisations": 49
+   "organisations": 49,
+   "ng": true
   },
   {
    "portal": "ddtenders.gov.in",
@@ -371,7 +400,8 @@
    "server_ip": "164.100.69.205",
    "tomcat": "geps1",
    "tenders_june2026": 4661,
-   "organisations": 3
+   "organisations": 3,
+   "ng_skip": "answered HTTP 403 on 2026-12-10; not asked again"
   },
   {
    "portal": "dnhtenders.gov.in",
@@ -383,7 +413,8 @@
    "server_ip": "164.100.69.206",
    "tomcat": "geps1",
    "tenders_june2026": 7818,
-   "organisations": 5
+   "organisations": 5,
+   "ng_skip": "answered HTTP 403 on 2026-12-10; not asked again"
   },
   {
    "portal": "tendersutl.gov.in",
@@ -395,7 +426,8 @@
    "server_ip": "164.100.69.242",
    "tomcat": "geps1",
    "tenders_june2026": 3518,
-   "organisations": 11
+   "organisations": 11,
+   "ng": true
   },
   {
    "portal": "coalindiatenders.nic.in",
@@ -407,7 +439,8 @@
    "server_ip": "164.100.69.104",
    "tomcat": "geps1",
    "tenders_june2026": 357984,
-   "organisations": 13
+   "organisations": 13,
+   "ng": true
   },
   {
    "portal": "cpcletenders.nic.in",
@@ -419,7 +452,8 @@
    "server_ip": "164.100.69.239",
    "tomcat": "geps1",
    "tenders_june2026": 10431,
-   "organisations": 4
+   "organisations": 4,
+   "ng": true
   },
   {
    "portal": "eprocurebel.co.in",
@@ -431,7 +465,8 @@
    "server_ip": "164.100.79.193",
    "tomcat": "geps1",
    "tenders_june2026": 3452,
-   "organisations": 1
+   "organisations": 1,
+   "ng": true
   },
   {
    "portal": "eprocurebhel.co.in",
@@ -443,7 +478,8 @@
    "server_ip": "164.100.69.103",
    "tomcat": "geps1",
    "tenders_june2026": 61839,
-   "organisations": 2
+   "organisations": 2,
+   "ng": true
   },
   {
    "portal": "eprocuregrse.co.in",
@@ -455,7 +491,9 @@
    "server_ip": "164.100.79.193",
    "tomcat": "geps1",
    "tenders_june2026": 2456,
-   "organisations": 1
+   "organisations": 1,
+   "ng_same_as": "eprocurebel.co.in",
+   "org_code": "GRSE"
   },
   {
    "portal": "eprocuregsl.nic.in",
@@ -467,7 +505,9 @@
    "server_ip": "164.100.79.193",
    "tomcat": "geps1",
    "tenders_june2026": 1967,
-   "organisations": 1
+   "organisations": 1,
+   "ng_same_as": "eprocurebel.co.in",
+   "org_code": "GSL"
   },
   {
    "portal": "eprocurehsl.nic.in",
@@ -479,7 +519,9 @@
    "server_ip": "164.100.79.193",
    "tomcat": "geps1",
    "tenders_june2026": 5753,
-   "organisations": 1
+   "organisations": 1,
+   "ng_same_as": "eprocurebel.co.in",
+   "org_code": "HSL"
   },
   {
    "portal": "eprocuremdl.nic.in",
@@ -491,7 +533,9 @@
    "server_ip": "164.100.79.193",
    "tomcat": "geps1",
    "tenders_june2026": 6786,
-   "organisations": 1
+   "organisations": 1,
+   "ng_same_as": "eprocurebel.co.in",
+   "org_code": "MDL"
   },
   {
    "portal": "eprocuremidhani.nic.in",
@@ -503,7 +547,9 @@
    "server_ip": "164.100.79.193",
    "tomcat": "geps1",
    "tenders_june2026": 7263,
-   "organisations": 1
+   "organisations": 1,
+   "ng_same_as": "eprocurebel.co.in",
+   "org_code": "MDN"
   },
   {
    "portal": "eprocurentpc.nic.in",
@@ -515,7 +561,8 @@
    "server_ip": "164.100.69.218",
    "tomcat": "geps1",
    "tenders_june2026": 108823,
-   "organisations": 10
+   "organisations": 10,
+   "ng": true
   },
   {
    "portal": "iocletenders.nic.in",
@@ -527,7 +574,8 @@
    "server_ip": "164.100.70.19",
    "tomcat": "geps1",
    "tenders_june2026": 191231,
-   "organisations": 2
+   "organisations": 2,
+   "ng": true
   },
   {
    "portal": "eprocure.gov.in/epublish",
@@ -539,7 +587,8 @@
    "server_ip": "164.100.78.245",
    "tomcat": "epubgep2",
    "tenders_june2026": 1027995,
-   "organisations": 1301
+   "organisations": 1301,
+   "ng_skip": "still on the classic pages (2026-12-25); the JSON service of this host belongs to eprocure.gov.in and serves CPPP's own tenders"
   },
   {
    "portal": "defproc.gov.in",
@@ -551,7 +600,8 @@
    "server_ip": "164.100.69.59",
    "tomcat": "modspeg1",
    "tenders_june2026": 737547,
-   "organisations": 19
+   "organisations": 19,
+   "ng": true
   },
   {
    "portal": "pmgsytenders.gov.in",

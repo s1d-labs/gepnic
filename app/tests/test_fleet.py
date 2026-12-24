@@ -9,9 +9,9 @@ from gepnic_app.app import app
 
 def test_registry_has_every_portal_once_and_groups_shared_servers():
     ps = fleet.load()
-    assert len(ps) == 46 and len({p["portal"] for p in ps}) == 46
+    assert len(ps) == 47 and len({p["portal"] for p in ps}) == 47      # 46 of June 2026 and pmgsytenders.gov.in
     groups = fleet.servers(ps)
-    assert len(groups) == 40
+    assert len(groups) == 41
     assert len(groups["164.100.79.193"]) == 6                       # the six shipyard / defence-PSU portals share one server
     first = next(iter(groups.values()))
     assert first[0]["portal"] == "wbtenders.gov.in"                 # biggest server first
@@ -43,11 +43,11 @@ def test_fleet_api_reports_status_uptime_and_capacity(client, clean, login):
             c.execute("INSERT INTO probes (target, at, ok, ms) VALUES ('gepnic:wbtenders.gov.in', now() - make_interval(mins => %s), %s, 400)", (10 - i, i >= 3))
             c.execute("INSERT INTO probes (target, at, ok, ms, detail) VALUES ('gepnic:etender.up.nic.in', now() - make_interval(mins => %s), false, 20000, 'ReadTimeout')", (10 - i,))
         c.execute("""INSERT INTO capacity (server_ip, at, portals, safe, tested_max, base_ms, steps) VALUES
-                     ('164.100.69.49', '2026-10-18 22:00+00', '{wbtenders.gov.in}', 16, 16, 210, %s::jsonb),
-                     ('164.100.69.49', '2026-10-18 10:00+00', '{wbtenders.gov.in}', 4, 8, 900, '[]')""",
+                     ('164.100.69.49', (date_trunc('day', now() AT TIME ZONE 'UTC') - interval '3 days') AT TIME ZONE 'UTC' + interval '22 hours', '{wbtenders.gov.in}', 16, 16, 210, %s::jsonb),
+                     ('164.100.69.49', (date_trunc('day', now() AT TIME ZONE 'UTC') - interval '3 days') AT TIME ZONE 'UTC' + interval '10 hours', '{wbtenders.gov.in}', 4, 8, 900, '[]')""",
                   (json.dumps([{"workers": 1, "med_ms": 210, "n": 50, "fail": 0, "rps": 4.8, "stopped": False}]),))
     d = login.get("/gepnic/api/fleet").json()
-    assert len(d["servers"]) == 40 and abs(sum(s["share"] for s in d["servers"]) - 1) < 1e-9
+    assert len(d["servers"]) == 41 and abs(sum(s["share"] for s in d["servers"]) - 1) < 1e-9
     wb = d["servers"][0]
     assert wb["ip"] == "164.100.69.49" and wb["portals"][0]["ok"] is True and wb["portals"][0]["uptime"] == 0.7
     assert wb["capacity"]["night"]["safe"] == 16 and wb["capacity"]["day"]["safe"] == 4        # 22:00 UTC is 03:30 IST; 10:00 UTC is 15:30 IST

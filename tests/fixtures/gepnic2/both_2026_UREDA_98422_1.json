@@ -1,0 +1,854 @@
+{
+ "classic": {
+  "list": {
+   "sno": "17.",
+   "stage": "AOC",
+   "title": "Design, Supply, Installation, Testing and Commissioning with 5 years Comprehensive AMC of ETC based Solar water heating systems at various locations of District Dehradun,   Uttarakhand",
+   "tender_id": "2026_UREDA_98422_1",
+   "view_link": "https://uktenders.gov.in/nicgep/app?component=view&page=WebTenderStatusLists&service=direct&session=T&sp=Se1uIaDvoNfmJ5%2F9cZIt5rQ%3D%3D",
+   "reference_no": "03/UREDA/SWH/2026-27",
+   "organisation_chain": "Director (UREDA)||Chief Project Officer||SPO Uttarkashi"
+  },
+  "org_id": "114",
+  "window": [
+   "01/01/2005",
+   "31/12/2027"
+  ],
+  "details": {
+   "bids": [
+    {
+     "sno": "1",
+     "status": "Accepted-AOC",
+     "remarks": "L1",
+     "bid_number": "447268",
+     "bidder_name": "Mentor Water Experts Pvt. Ltd.",
+     "submitted_date": "14-Aug-2026 05:41 PM",
+     "status_updated_on": "30-Sep-2026 04:51 PM"
+    },
+    {
+     "sno": "2",
+     "status": "Rejected-AOC",
+     "remarks": "L2",
+     "bid_number": "448597",
+     "bidder_name": "NEW FALCON ELECTRONICS",
+     "submitted_date": "17-Aug-2026 03:37 PM",
+     "status_updated_on": "30-Sep-2026 04:51 PM"
+    }
+   ],
+   "fields": {
+    "sno": "17.",
+    "stage": "AOC",
+    "org_id": "114",
+    "pincode": "248001",
+    "winners": [
+     "Mentor Water Experts Pvt. Ltd."
+    ],
+    "location": "Dehradun",
+    "org_name": "Director (UREDA)",
+    "tia_name": "DYCPO DEHRADUN",
+    "org_chain": "Director (UREDA)||Chief Project Officer||SPO Uttarkashi",
+    "tender_id": "2026_UREDA_98422_1",
+    "view_link": "https://uktenders.gov.in/nicgep/app?component=view&page=WebTenderStatusLists&service=direct&session=T&sp=Se1uIaDvoNfmJ5%2F9cZIt5rQ%3D%3D",
+    "award_date": "30-Sep-2026",
+    "bids_count": 2,
+    "date_flags": [],
+    "emd_amount": "38,250",
+    "stage_done": [
+     "Technical Bid Opening",
+     "Technical Evaluation",
+     "Financial Bid Opening",
+     "Financial Evaluation",
+     "AOC"
+    ],
+    "tender_fee": "1,180",
+    "iem_remarks": "NA",
+    "l1_inferred": false,
+    "l1_rank_raw": "1",
+    "tender_type": "Open Tender",
+    "tia_address": "UREDA project office Dehradun",
+    "aoc_currency": "INR",
+    "emd_fee_type": "fixed",
+    "l1_bid_value": 324209.0,
+    "no_of_covers": 2,
+    "payment_mode": "Offline",
+    "sub_category": "Solar Water Heater System",
+    "tender_title": "Design, Supply, Installation, Testing and Commissioning with 5 years Comprehensive AMC of ETC based Solar water heating systems at various locations of District Dehradun,   Uttarakhand",
+    "tender_value": "NA",
+    "awarded_value": "INR 965,610",
+    "contract_type": "Tender",
+    "has_boq_chart": 1,
+    "tender_ref_no": "03/UREDA/SWH/2026-27",
+    "emd_payable_at": "Dehradun",
+    "emd_payable_to": "PROJECT DIR UREDA",
+    "emd_percentage": "NA",
+    "fee_payable_at": "Dehradun",
+    "fee_payable_to": "PROJECT DIR UREDA",
+    "l1_bidder_name": "Mentor Water Experts Pvt. Ltd.",
+    "priced_bidders": 2,
+    "published_date": "04-Aug-2026 10:00 AM",
+    "tender_category": "Works",
+    "bid_opening_date": "18-Aug-2026 04:00 PM",
+    "form_of_contract": "Item Rate",
+    "has_tech_summary": 1,
+    "product_category": "Miscellaneous Works",
+    "work_description": "Design, Supply, Installation, Testing and Commissioning with 5 years Comprehensive AMC of ETC based Solar water heating systems at various locations of District Dehradun,   Uttarakhand",
+    "awarded_value_sum": 965610.0,
+    "bid_opening_place": "UREDA project office Dehradun",
+    "bid_validity_days": 90,
+    "pre_qualification": "Please refer Tender documents.",
+    "winner_bidder_name": "Mentor Water Experts Pvt. Ltd.",
+    "withdrawal_allowed": "Yes",
+    "period_of_work_days": null,
+    "last_stage_completed": "AOC",
+    "pre_bid_meeting_date": "NA",
+    "qualified_bids_count": 1,
+    "bid_download_end_date": "17-Aug-2026 05:00 PM",
+    "emd_exemption_allowed": "No",
+    "is_multi_currency_boq": "No",
+    "is_multi_currency_fee": "No",
+    "pre_bid_meeting_place": "NA",
+    "clarification_end_date": "NA",
+    "allow_two_stage_bidding": "No",
+    "bid_download_start_date": "04-Aug-2026 10:00 AM",
+    "bid_submission_end_date": "17-Aug-2026 05:00 PM",
+    "pre_bid_meeting_address": "NA",
+    "clarification_start_date": "NA",
+    "contract_value_aoc_total": 965610.0,
+    "bid_submission_start_date": "04-Aug-2026 10:00 AM",
+    "general_tech_eval_allowed": "No",
+    "financial_bid_opening_date": "29-Aug-2026 11:40 AM",
+    "itemwise_tech_eval_allowed": "No",
+    "tender_fee_exemption_allowed": "No"
+   },
+   "outcomes": {
+    "aoc": {
+     "Updated By": "ROCKY KUMAR",
+     "Updated on": "30-Sep-2026 04:51 PM",
+     "AOC document": "AOC.pdf ( 907.32 KB )",
+     "Contract Date": "30-Sep-2026",
+     "AOC Description": "Design, Supply, Installation, Testing and Commissioning with 5 years Comprehensive AMC of ETC based Solar water heating systems at various locations of District Dehradun, Uttarakhand",
+     "Total Contract Value": "INR 965,610",
+     "Work Completion Period in days": "90"
+    },
+    "stages": [
+     {
+      "status": "",
+      "process_or_stage": "Process 1"
+     },
+     {
+      "status": "done",
+      "process_or_stage": "Technical Bid Opening"
+     },
+     {
+      "status": "done",
+      "process_or_stage": "Technical Evaluation"
+     },
+     {
+      "status": "",
+      "process_or_stage": "Process 2"
+     },
+     {
+      "status": "done",
+      "process_or_stage": "Financial Bid Opening"
+     },
+     {
+      "status": "done",
+      "process_or_stage": "Financial Evaluation"
+     },
+     {
+      "status": "done",
+      "process_or_stage": "AOC"
+     }
+    ],
+    "tender_id": "2026_UREDA_98422_1",
+    "stage_done": [
+     "Technical Bid Opening",
+     "Technical Evaluation",
+     "Financial Bid Opening",
+     "Financial Evaluation",
+     "AOC"
+    ],
+    "awarded_list": [
+     {
+      "value": 965610.0,
+      "bidder": "Mentor Water Experts Pvt. Ltd.",
+      "currency": "INR",
+      "value_raw": "965,610",
+      "bid_number": "447268"
+     }
+    ],
+    "has_bids_list": true,
+    "finance_opening": {
+     "Type": "Finance",
+     "Summary": "Financial bid summary",
+     "Document": "finance_116135.pdf",
+     "Updated By": "ROCKY KUMAR",
+     "Updated On": "30-Sep-2026 04:33 PM",
+     "BOQ Comparative Chart": "BOQ Comparative Chart"
+    },
+    "commercial_files": [
+     "2026_UREDA_98422_1_technical_116135.pdf",
+     "2026_UREDA_98422_1_techsummary_116135.pdf",
+     "2026_UREDA_98422_1_finance_116135.pdf",
+     "2026_UREDA_98422_1_BOQ_Comparative_Chart",
+     "2026_UREDA_98422_1_finsummary_116135.pdf"
+    ],
+    "finance_bid_list": [
+     {
+      "value": 324209.0,
+      "bidder": "Mentor Water Experts Pvt. Ltd.",
+      "rank_num": 1,
+      "rank_raw": "1",
+      "rank_kind": "L",
+      "value_raw": "3,24,209.00",
+      "bid_number": "447268"
+     },
+     {
+      "value": 343100.0,
+      "bidder": "NEW FALCON ELECTRONICS",
+      "rank_num": 2,
+      "rank_raw": "2",
+      "rank_kind": "L",
+      "value_raw": "3,43,100.00",
+      "bid_number": "448597"
+     }
+    ],
+    "technical_opening": {
+     "Type": "Technical",
+     "Summary": "As uploaded",
+     "Document": "technical_116135.pdf",
+     "Updated By": "ROCKY KUMAR",
+     "Updated On": "27-Aug-2026 05:39 PM"
+    },
+    "finance_evaluation": {
+     "Document": "finsummary_116135.pdf ( 669.52 KB )",
+     "Updated By": "ROCKY KUMAR",
+     "Updated on": "30-Sep-2026 04:37 PM",
+     "Committee Members": "DYCPODSTOATO",
+     "Committee Chairperson/Co-ordinator Name": "CDO",
+     "Committee Chairperson/Co-ordinator Type": "Internal"
+    },
+    "additional_sections": {},
+    "technical_evaluation": {
+     "Document": "techsummary_116135.pdf ( 263.49 KB )",
+     "Updated By": "ROCKY KUMAR",
+     "Updated On": "27-Aug-2026 05:57 PM",
+     "Committee Members": "Dy.CPO UREDA ATO Treasury Dehradun DSt.O Dehradun",
+     "Financial Bid Opening Date": "29-Aug-2026 11:40 AM",
+     "Committee Chairperson/Co-ordinator Name": "CDO Dehradun",
+     "Committee Chairperson/Co-ordinator Type": "External"
+    }
+   },
+   "sections": {
+    "covers": [
+     {
+      "no": "1",
+      "cover": "Fee/PreQual/Technical",
+      "description": "Technical Bid",
+      "document_type": ".pdf"
+     },
+     {
+      "no": "2",
+      "cover": "Finance",
+      "description": "Financial Bid",
+      "document_type": ".xls"
+     }
+    ],
+    "corrigenda": [],
+    "cover_count": 2,
+    "nit_documents": [
+     {
+      "no": "1",
+      "name": "Tendernotice_1.pdf",
+      "size_kb": 157.49,
+      "description": "NIT"
+     }
+    ],
+    "payment_instruments": [
+     {
+      "mode": "Offline",
+      "type": "DD - Demand Draft"
+     },
+     {
+      "mode": "Offline",
+      "type": "FDR - Fixed Deposit Receipt"
+     },
+     {
+      "mode": "Offline",
+      "type": "RTGS - Real Time Gross Settlement"
+     }
+    ],
+    "work_item_documents": [
+     {
+      "no": "1",
+      "name": "TENDER.pdf",
+      "type": "Tender Documents",
+      "size_kb": 1060.04,
+      "description": "TENDER DOCUMENT"
+     },
+     {
+      "no": "2",
+      "name": "BOQ_116135.xls",
+      "type": "BOQ",
+      "size_kb": 281.5,
+      "description": "FINANCIAL BID"
+     }
+    ],
+    "corrigendum_history_link": false
+   },
+   "Tender ID": "2026_UREDA_98422_1",
+   "documents": [
+    {
+     "key": "gepnic-uktenders/tenders/2026/UREDA/2026_UREDA_98422_1__20261019T221359Z.tar",
+     "kind": "evaluation_summary",
+     "name": "technical_116135.pdf",
+     "bytes": 269811,
+     "range": [
+      24576,
+      269811
+     ],
+     "member": "docs/01_technical_116135.pdf",
+     "sha256": "1129546861b072579a7a0052eae71f097efc533ac1412c885a9635db3a25be4f",
+     "status": "stored",
+     "size_ok": null,
+     "content_type": "pdf",
+     "declared_bytes": null
+    },
+    {
+     "key": "gepnic-uktenders/tenders/2026/UREDA/2026_UREDA_98422_1__20261019T221359Z.tar",
+     "kind": "evaluation_summary",
+     "name": "techsummary_116135.pdf",
+     "bytes": 269811,
+     "range": [
+      294912,
+      269811
+     ],
+     "member": "docs/02_techsummary_116135.pdf",
+     "sha256": "e4a553715e5334d7372785d475f3e16040640095c10c082782629014f66aa213",
+     "status": "stored",
+     "size_ok": true,
+     "content_type": "pdf",
+     "declared_bytes": 269813
+    },
+    {
+     "key": "gepnic-uktenders/tenders/2026/UREDA/2026_UREDA_98422_1__20261019T221359Z.tar",
+     "kind": "evaluation_summary",
+     "name": "finance_116135.pdf",
+     "bytes": 685593,
+     "range": [
+      565248,
+      685593
+     ],
+     "member": "docs/03_finance_116135.pdf",
+     "sha256": "9f2cbba521ff6004ecdeeec32d345aed5593babf570ca86759431040deed791f",
+     "status": "stored",
+     "size_ok": null,
+     "content_type": "pdf",
+     "declared_bytes": null
+    },
+    {
+     "key": "gepnic-uktenders/tenders/2026/UREDA/2026_UREDA_98422_1__20261019T221359Z.tar",
+     "kind": "boq_comparative_chart",
+     "name": "BOQ_Comparative_Chart",
+     "bytes": 6277,
+     "range": [
+      1251840,
+      6277
+     ],
+     "member": "docs/04_BOQ_Comparative_Chart.xlsx",
+     "sha256": "4ff8cf08a2c2003de7d64d1a3788b7e5084da92edec385ae03931566c7943581",
+     "status": "stored",
+     "size_ok": null,
+     "content_type": "xlsx",
+     "declared_bytes": null
+    },
+    {
+     "key": "gepnic-uktenders/tenders/2026/UREDA/2026_UREDA_98422_1__20261019T221359Z.tar",
+     "kind": "evaluation_summary",
+     "name": "finsummary_116135.pdf",
+     "bytes": 685593,
+     "range": [
+      1259008,
+      685593
+     ],
+     "member": "docs/05_finsummary_116135.pdf",
+     "sha256": "b28ca8ace9443b465fe01b7887fe9ce59146f4be1d1d8301279c03f63048de1a",
+     "status": "stored",
+     "size_ok": true,
+     "content_type": "pdf",
+     "declared_bytes": 685588
+    },
+    {
+     "key": "gepnic-uktenders/tenders/2026/UREDA/2026_UREDA_98422_1__20261019T221359Z.tar",
+     "kind": "document",
+     "name": "AOC.pdf",
+     "bytes": 929100,
+     "range": [
+      1945600,
+      929100
+     ],
+     "member": "docs/06_AOC.pdf",
+     "sha256": "bfa6f037698a56e477cec12da8416a9d0b0d50baee8323423d5fa512596d75e3",
+     "status": "stored",
+     "size_ok": true,
+     "content_type": "pdf",
+     "declared_bytes": 929095
+    }
+   ],
+   "pages_key": "gepnic-uktenders/tenders/2026/UREDA/2026_UREDA_98422_1__20261019T221359Z.tar",
+   "bundle_key": "gepnic-uktenders/tenders/2026/UREDA/2026_UREDA_98422_1__20261019T221359Z.tar",
+   "fetched_at": "2026-10-19T22:14:01Z",
+   "pages_range": [
+    512,
+    23388
+   ],
+   "Tender Title": "Design, Supply, Installation, Testing and Commissioning with 5 years Comprehensive AMC of ETC based Solar water heating systems at various locations of District Dehradun,   Uttarakhand",
+   "Tender Ref No": "03/UREDA/SWH/2026-27",
+   "pages_history": [
+    "gepnic-uktenders/pages/2026/UREDA/2026_UREDA_98422_1__20261019T201818Z.json.gz"
+   ],
+   "Organisation Chain": "Director (UREDA)||Chief Project Officer||SPO Uttarkashi"
+  },
+  "org_name": "Director (UREDA)"
+ },
+ "row": {
+  "id": "_0jgpZJ8QFF0uF-CACRVcQ",
+  "tenderId": "2026_UREDA_98422_1",
+  "tenderRefNo": "03/UREDA/SWH/2026-27",
+  "tenderTitle": "Design, Supply, Installation, Testing and Commissioning with 5 years Comprehensive AMC of ETC based Solar water heating systems at various locations of District Dehradun,   Uttarakhand",
+  "orgChain": "Director (UREDA)||Chief Project Officer||SPO Uttarkashi",
+  "tenderStage": "AOC",
+  "packetNumber": 2,
+  "tenderStatus": "Expired",
+  "twoStageTender": false
+ },
+ "tender-info-details": {
+  "tenderDetails": {
+   "id": "_0jgpZJ8QFF0uF-CACRVcQ",
+   "tenderId": "2026_UREDA_98422_1",
+   "tenderRefNo": "03/UREDA/SWH/2026-27",
+   "tenderTitle": "Design, Supply, Installation, Testing and Commissioning with 5 years Comprehensive AMC of ETC based Solar water heating systems at various locations of District Dehradun,   Uttarakhand",
+   "orgChain": "Director (UREDA)||Chief Project Officer||SPO Uttarkashi",
+   "tenderBasicId": "WNMZctQp9zqggJQ3x20KRA",
+   "tenderStage": "AOC",
+   "formOfContract": "Item Rate",
+   "packetNumber": 2,
+   "boTypeId": 4,
+   "tenderStatus": "Expired",
+   "enableTemplateDetail": "Yes",
+   "twoStageTender": false
+  },
+  "tenderOtherInfo": {
+   "tenderBasicDetails": {
+    "tenderType": "Open Tender",
+    "tenderCategory": "Works",
+    "isAllowGte": "No",
+    "paymentMode": "Offline",
+    "isAllowMultiCurrencyForFee": "No",
+    "isAllowWithdrawl": "Yes",
+    "formOfContract": "Item Rate",
+    "noOfCovers": 2,
+    "isAllowItemwiseTechEval": "No",
+    "isAllowMultiCurrencyForBOQ": "No",
+    "isAllowTwoStageBidding": "No",
+    "forceGTECompliance": false,
+    "mclAllowed": false,
+    "publishDate": "04-Aug-2026 10:00 AM"
+   },
+   "tenderCoverDocuments": [
+    {
+     "coverType": "Fee/PreQual/Technical",
+     "documentDTOList": [
+      {
+       "coverNo": "EMhDcHy_0zgh6BSAUshLkA",
+       "coverType": "Fee/PreQual/Technical",
+       "coverDesc": "Technical Bid",
+       "docType": ".pdf"
+      }
+     ],
+     "sno": 1
+    },
+    {
+     "coverType": "Finance",
+     "documentDTOList": [
+      {
+       "coverNo": "fs7yrwAT9OKV_s2vgUMJ2Q",
+       "coverType": "Finance",
+       "coverDesc": "Financial Bid",
+       "docType": ".xls"
+      }
+     ],
+     "sno": 2
+    }
+   ],
+   "offlinePayments": [
+    {
+     "id": 1,
+     "paymentInstrument": "DD - Demand Draft"
+    },
+    {
+     "id": 2,
+     "paymentInstrument": "FDR - Fixed Deposit Receipt"
+    },
+    {
+     "id": 3,
+     "paymentInstrument": "RTGS - Real Time Gross Settlement"
+    }
+   ],
+   "tenderFeeDetails": {
+    "tenderFee": "1,180",
+    "tenderFeeGST": null,
+    "processingFee": "0.00",
+    "processingFeeGST": null,
+    "totalTenderFee": "1,180",
+    "feePayableTo": "PROJECT DIR UREDA     ",
+    "feePayableAt": "Dehradun",
+    "exemptionAllowed": "No",
+    "vatFee": "0.00",
+    "surchargeGST": null,
+    "otherFee": "0.00",
+    "otherChargesGST": null
+   },
+   "tenderWorkItemDetails": {
+    "tenderTitle": "Design, Supply, Installation, Testing and Commissioning with 5 years Comprehensive AMC of ETC based Solar water heating systems at various locations of District Dehradun,   Uttarakhand",
+    "workDescription": "Design, Supply, Installation, Testing and Commissioning with 5 years Comprehensive AMC of ETC based Solar water heating systems at various locations of District Dehradun,   Uttarakhand",
+    "preQualDetails": "Please refer Tender documents.",
+    "remarks": "NA",
+    "showTenderValue": "false",
+    "currencyName": null,
+    "tenderValue": "NA",
+    "productCategory": "Miscellaneous Works",
+    "productSubCategory": "Solar Water Heater System",
+    "contractType": "Tender",
+    "bidValidity": 90,
+    "periodOfWork": "NA",
+    "location": "Dehradun",
+    "pincode": 248001,
+    "prebidMeetingPlace": "NA",
+    "prebidMeetingAddress": "NA",
+    "preBidMeetingDate": "NA",
+    "bidOpeningPlace": "UREDA project office Dehradun",
+    "allowNDATender": "No",
+    "allowPrefBidder": "No",
+    "allowtqualifytendercritiria": "No",
+    "enableMediaPublishDate": "No",
+    "enableBulletinDate": "No",
+    "allowEagreement": "No",
+    "showBidderConsent": "false",
+    "allowBidderConsent": "No",
+    "allowLoaLevel": "No",
+    "shortTender": "No",
+    "showTenderValueAllowable": "No",
+    "tenderValueAllowableReason": null,
+    "shortTenderReason": null,
+    "isPrivilegeBidder": null,
+    "isMediaPublishAllowed": false,
+    "isTenderBulletinAllowed": false,
+    "iseAggrementAllowed": false,
+    "isEnableShortTender": false,
+    "tenderStatus": null,
+    "isFtaEnabled": false,
+    "allowFtaBidder": "No",
+    "tenderClass": "Class III"
+   },
+   "tenderCriticalDates": {
+    "mediaPublishDate": null,
+    "tenderBulletinDate": null,
+    "publishDate": "04-Aug-2026 10:00 AM",
+    "docSaleStartDate": "04-Aug-2026 10:00 AM",
+    "docSaleEndDate": "17-Aug-2026 05:00 PM",
+    "clarificationStartDate": "NA",
+    "clarificationEndDate": "NA",
+    "bidSubStartDate": "04-Aug-2026 10:00 AM",
+    "bidSubEndDate": "17-Aug-2026 05:00 PM",
+    "bidOpeningDate": "18-Aug-2026 04:00 PM",
+    "finBidOpeningDate": "29-Aug-2026 11:40 AM",
+    "ndaBidSubClosingDate": "NA",
+    "ndaBidSubApprovalDate": "NA",
+    "isNdaTender": false,
+    "tenderStatus": null,
+    "preBidMeetingDate": null,
+    "finPublishDate": null,
+    "finBidsubOpeningDate": null,
+    "finBidsubClosingDate": null,
+    "finPreBidMeetingDate": null,
+    "publishedDate": null
+   },
+   "nitDocuments": [
+    {
+     "id": 1,
+     "documentName": "Tendernotice_1.pdf",
+     "description": "NIT",
+     "docSize": 157.49,
+     "signedBy": "ROCKY KUMAR",
+     "signedDate": "03-Aug-2026 04:20 PM"
+    }
+   ],
+   "workItemDocuments": [
+    {
+     "id": 1,
+     "documentType": "Tender Documents",
+     "documentName": "TENDER.pdf",
+     "description": "TENDER DOCUMENT",
+     "docSize": 1060.04,
+     "signedBy": "ROCKY KUMAR",
+     "signedDate": "03-Aug-2026 04:30 PM"
+    },
+    {
+     "id": 2,
+     "documentType": "BOQ",
+     "documentName": "BOQ_116135.xls",
+     "description": "FINANCIAL BID",
+     "docSize": 281.5,
+     "signedBy": "ROCKY KUMAR",
+     "signedDate": "03-Aug-2026 04:31 PM"
+    }
+   ],
+   "ndaDocuments": [],
+   "preBidMeetingDocuments": [],
+   "foreignCurrency": [],
+   "foreignCurrencyBOQ": [],
+   "preferentialCategory": [],
+   "tenderInvitingAuthority": {
+    "invitingOfficer": "DYCPO DEHRADUN",
+    "invitingOfficerAddress": "UREDA project office Dehradun"
+   },
+   "showAlertMsg": "Document download date is over you cannot download the documents",
+   "docDownBlock": true,
+   "tenderFtaDetails": [],
+   "emdfeeDetails": {
+    "emdAmount": "38,250",
+    "emdFeeGST": null,
+    "emdExemptionAllowed": "No",
+    "emdFeeType": "fixed",
+    "emdPercentage": "NA",
+    "emdPayableTo": "PROJECT DIR UREDA",
+    "emdPayableAt": "Dehradun",
+    "bgRequired": "No",
+    "ebgRequired": "No",
+    "minDirectEmdAmount": "0",
+    "swiftTransRequired": "No",
+    "orgBgRequired": false,
+    "orgEbgRequired": false,
+    "orgSwiftTransRequired": false
+   },
+   "tenderCorrigendums": []
+  }
+ },
+ "get-tender-summary-list": {
+  "tenderDetailListDTO": {
+   "id": "_0jgpZJ8QFF0uF-CACRVcQ",
+   "tenderId": "2026_UREDA_98422_1",
+   "tenderRefNo": "03/UREDA/SWH/2026-27",
+   "tenderTitle": "Design, Supply, Installation, Testing and Commissioning with 5 years Comprehensive AMC of ETC based Solar water heating systems at various locations of District Dehradun,   Uttarakhand",
+   "orgChain": "Director (UREDA)||Chief Project Officer||SPO Uttarkashi",
+   "tenderBasicId": "WNMZctQp9zqggJQ3x20KRA",
+   "tenderStage": "AOC",
+   "formOfContract": "Item Rate",
+   "packetNumber": 2,
+   "boTypeId": 4,
+   "tenderStatus": "Expired",
+   "enableTemplateDetail": "Yes",
+   "twoStageTender": false
+  },
+  "tenderProcessList": {
+   "process_1": [
+    {
+     "objectOne": "Technical Opening",
+     "objectTwo": "Completed"
+    },
+    {
+     "objectOne": "Technical Evaluation",
+     "objectTwo": "Completed"
+    }
+   ],
+   "process_2": [
+    {
+     "objectOne": "Financial Opening",
+     "objectTwo": "Completed"
+    },
+    {
+     "objectOne": "Financial Evaluation",
+     "objectTwo": "Completed"
+    },
+    {
+     "objectOne": "AOC",
+     "objectTwo": "Completed"
+    }
+   ],
+   "process_3": []
+  },
+  "isSingleCover": false,
+  "isEnableDocuments": true,
+  "tenderSummaryOtherDetails": {
+   "tenderRevocationSummaryList": [],
+   "bidsList": [
+    {
+     "sno": 1,
+     "id": "kbdNzyH6jfkMLmYHai7Gzw",
+     "bidderNumber": 447268,
+     "bidderName": "Mentor Water Experts Pvt. Ltd.",
+     "bidStatus": "Accepted-AOC",
+     "bidReason": "L1",
+     "bidSubmittedDate": "14-Aug-2026 05:41 PM",
+     "bidUpdatedDate": "30-Sep-2026 04:51 PM",
+     "firstString": "14-Aug-2026 05:41 PM",
+     "secondString": "30-Sep-2026 04:51 PM"
+    },
+    {
+     "sno": 2,
+     "id": "nACs6zQe7ANJff9xZICmAA",
+     "bidderNumber": 448597,
+     "bidderName": "NEW FALCON ELECTRONICS",
+     "bidStatus": "Rejected-AOC",
+     "bidReason": "L2",
+     "bidSubmittedDate": "17-Aug-2026 03:37 PM",
+     "bidUpdatedDate": "30-Sep-2026 04:51 PM",
+     "firstString": "17-Aug-2026 03:37 PM",
+     "secondString": "30-Sep-2026 04:51 PM"
+    }
+   ],
+   "tenderCancellationMsg": null,
+   "technicalOpeningSummary": {
+    "opener": "ROCKY KUMAR",
+    "summary": "As uploaded",
+    "summaryType": "Technical",
+    "summaryDoc": "technical_116135.pdf",
+    "updatedDate": "27-Aug-2026 05:39 PM",
+    "docCode": "GA8CwQ8R8BGsvPMrpRnoVg",
+    "signedDate": "27-Aug-2026 05:39 PM",
+    "signedBy": "ROCKY KUMAR"
+   },
+   "technicalEvalSummary": {
+    "committeeAdd": "Dy.CPO UREDA ATO Treasury Dehradun DSt.O Dehradun",
+    "bidOpeningDate": "29-Aug-2026 11:40 AM",
+    "fileName": "techsummary_116135.pdf",
+    "fileSize": 263.49,
+    "uploadedBy": "ROCKY KUMAR",
+    "uploadedDate": "27-Aug-2026 05:57 PM",
+    "evaluationType": "Technical",
+    "isTwoStageBidding": false,
+    "chairpersonType": "External",
+    "chairpersonName": "CDO Dehradun",
+    "fileMimetype": "pdf",
+    "docCode": "HzslYO0v_5xW82GsMk5nCQ",
+    "signedDate": "27-Aug-2026 05:57 PM",
+    "signedBy": "ROCKY KUMAR",
+    "technicalChairpersonType": "External",
+    "technicalCommitteeMember": "CDO Dehradun",
+    "technicalCommitteeAddress": "Dy.CPO UREDA ATO Treasury Dehradun DSt.O Dehradun",
+    "technicalUploadedFileName": "techsummary_116135.pdf",
+    "technicalUploadedDate": "27-Aug-2026 05:57 PM",
+    "financialBidOpeningDate": "29-Aug-2026 11:40 AM",
+    "technicalUploadedFileSize": "263.49",
+    "technicalTodaysDate": "25-Dec-2026 03:58 AM",
+    "technicalUploadedBy": "ROCKY KUMAR"
+   },
+   "financialOpeningSummary": {
+    "opener": "ROCKY KUMAR",
+    "summary": "Financial bid summary",
+    "summaryType": "Finance",
+    "summaryDoc": "finance_116135.pdf",
+    "updatedDate": "30-Sep-2026 04:33 PM",
+    "docCode": "GA8CwQ8R8BGsvPMrpRnoVg",
+    "viewBoq": true,
+    "viewQCBSBoq": false,
+    "signedDate": "30-Sep-2026 04:33 PM",
+    "signedBy": "ROCKY KUMAR",
+    "showTenderConclude": false,
+    "showFixedTender": false,
+    "concludeReason": "NA",
+    "boqFileName": "boqcomparativechart.xlsx",
+    "boqDocCode": "wDw8xL0bftGQvk5wTrvjyQ",
+    "fixedTender": "No"
+   },
+   "finEvalBidsList": [
+    {
+     "id": "kbdNzyH6jfkMLmYHai7Gzw",
+     "bidNumber": 447268,
+     "bidRank": "1",
+     "tendererName": "Mentor Water Experts Pvt. Ltd.",
+     "placeDate": "14-Aug-2026 05:41 PM",
+     "status": "Accepted-AOC",
+     "evalStatus": 1,
+     "opener": "ROCKY KUMAR",
+     "bidder": "Mentor Water Experts Pvt. Ltd.",
+     "openedDate": "30-Sep-2026 04:37 PM",
+     "withdraw": 0,
+     "sno": 1,
+     "techReason": "technically qualify",
+     "finReason": "technically qualify",
+     "evaluatorValue": "3,24,209.00"
+    },
+    {
+     "id": "nACs6zQe7ANJff9xZICmAA",
+     "bidNumber": 448597,
+     "bidRank": "2",
+     "tendererName": "NEW FALCON ELECTRONICS",
+     "placeDate": "17-Aug-2026 03:37 PM",
+     "status": "Rejected-AOC",
+     "evalStatus": 1,
+     "opener": "ROCKY KUMAR",
+     "bidder": "NEW FALCON ELECTRONICS",
+     "openedDate": "30-Sep-2026 04:37 PM",
+     "withdraw": 0,
+     "sno": 2,
+     "techReason": "technically qualify",
+     "finReason": "technically qualify",
+     "evaluatorValue": "3,43,100.00"
+    }
+   ],
+   "financialEvalSummary": {
+    "committeeAdd": "DYCPODSTOATO",
+    "fileName": "finsummary_116135.pdf",
+    "fileSize": 669.52,
+    "uploadedBy": "ROCKY KUMAR",
+    "uploadedDate": "30-Sep-2026 04:37 PM",
+    "evaluationType": "Financial",
+    "isTwoStageBidding": false,
+    "chairpersonType": "Internal",
+    "chairpersonName": "CDO",
+    "fileMimetype": "pdf",
+    "docCode": "HzslYO0v_5xW82GsMk5nCQ",
+    "signedDate": "30-Sep-2026 04:37 PM",
+    "signedBy": "ROCKY KUMAR",
+    "financeChairpersonType": "Internal",
+    "financeCommitteeMember": "CDO",
+    "financeCommitteeAddress": "DYCPODSTOATO",
+    "financeUploadedFileName": "finsummary_116135.pdf",
+    "financeUploadedDate": "30-Sep-2026 04:37 PM",
+    "financeUploadedBy": "ROCKY KUMAR",
+    "financeUploadedFileSize": "669.52",
+    "financeTodaysDate": "25-Dec-2026 03:58 AM"
+   },
+   "tenderCumAuctionDetails": null,
+   "auctionConcludeDocuments": null,
+   "aocDetails": {
+    "contractDate": "30-Sep-2026",
+    "contractValue": "965,610",
+    "currencyName": "INR",
+    "description": "Design, Supply, Installation, Testing and Commissioning with 5 years Comprehensive AMC of ETC based Solar water heating systems at various locations of District Dehradun, Uttarakhand ",
+    "fileName": "AOC.pdf",
+    "fileSize": "907.32",
+    "completionPeriod": 90,
+    "tendererName": "ROCKY KUMAR",
+    "uploadedDate": 1790767294723,
+    "docCode": "Iaf4UfqbruM-LqICeRh9bw",
+    "signedDate": "30-Sep-2026 04:51 PM",
+    "signedBy": "ROCKY KUMAR",
+    "letterOfAward": "Manual"
+   },
+   "aocBidsList": [
+    {
+     "bidNumber": 447268,
+     "contractValue": "965,610",
+     "currencyName": "INR",
+     "tendererName": "Mentor Water Experts Pvt. Ltd.",
+     "sno": 1
+    }
+   ],
+   "corrDetailsList": null,
+   "showBidList": true
+  }
+ }
+}

@@ -75,3 +75,31 @@ def project_slug(name):
     """The hub project of a portal's tenders, as portal.py names it (gepnic-<slug>)."""
     import re
     return "gepnic-" + re.sub(r"[^a-z0-9]+", "-", re.sub(r"\.(gov|nic|co)\.in", "", name.lower())).strip("-")
+
+
+# ---- the new front end ("ng" in the registry, gepnic2.py): its records are in gepnic-<slug>-ng, beside the classic ones
+
+def classic_project(name):
+    """The hub project of a portal's classic records: gepnic-<slug>, eprocure-tenders for eprocure.gov.in."""
+    return "eprocure-tenders" if name == "eprocure.gov.in" else project_slug(name)
+
+
+def ng_links(portals=None):
+    """[(ng project, organisation code or None, classic project)]: where a tender of an ng project belongs. The portals that name an
+    `ng_same_as` portal are read once, there; their tenders are told apart by the organisation code of the tender id (`org_code`)."""
+    portals = portals if portals is not None else load()
+    out = [(project_slug(p["portal"]) + "-ng", None, classic_project(p["portal"])) for p in portals if p.get("ng")]
+    out += [(project_slug(p["ng_same_as"]) + "-ng", p["org_code"], classic_project(p["portal"])) for p in portals if p.get("ng_same_as")]
+    return out
+
+
+def ng_project(classic):
+    """The ng project that holds the later records of a classic project's tenders, or None."""
+    return next((ng for ng, _, c in ng_links() if c == classic), None)
+
+
+def home_project(project, tender_id):
+    """The classic project a record belongs to: itself, or for an ng project the portal of its tender id."""
+    code = (tender_id.split("_") + ["", ""])[1]
+    links = [(o, c) for ng, o, c in ng_links() if ng == project]
+    return next((c for o, c in links if o == code), next((c for o, c in links if o is None), project))

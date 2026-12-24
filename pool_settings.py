@@ -2,7 +2,7 @@
 """GePNIC's entries for the scrape-hub runner pool: one JSON line per hub project with the generic pool settings.
 
 The hub never interprets these; it hands them to the pool worker as they are:
-  task   "count" (the -plan project) or "crawl" (the tenders project): which GePNIC script the worker runs
+  task   "count" (the -plan project), "crawl" (the tenders project) or "ng" (the -ng project): which GePNIC script the worker runs
   env    {"PORTAL": "<portal>"}: what portal.py needs
   target the host the work hits, for the hub's politeness caps; portals that share one server (the shipyard and
          defence-PSU portals, eprocure + ePublish) use that server's IP, so they share one budget
@@ -12,6 +12,7 @@ Apply with the family owner's rights (scrape.s1d.me), or by the hub owner. Usage
 import json
 from collections import Counter
 
+import gepnic2
 import portal as P
 
 reg = json.load(open("data/gepnic_portals.json"))["portals"]
@@ -31,3 +32,7 @@ for p in reg:
               "env": {"PORTAL": name}, "probe": "eprocure" if legacy else f"gepnic:{name}"}
     print(json.dumps({"project": plan, "settings": {**common, "task": "count", "stage": "count"}}))
     print(json.dumps({"project": tenders, "settings": {**common, "task": "crawl", "stage": "crawl"}}))
+    if p.get("ng"):                         # the same portal's new front end: gepnic2.py, its own project (gepnic2.project_of)
+        print(json.dumps({"project": gepnic2.project_of(p), "settings": {
+            "pool": True, "family": "gepnic", "source": P.slug(name), "target": name, "env": {"PORTAL": name},
+            "probe": f"gepnic-ng:{name}", "task": "ng", "stage": "ng", "proxy": "IN"}}))

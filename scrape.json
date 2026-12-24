@@ -8,6 +8,7 @@
   "tasks": {
     "crawl": ["python", "pool_task.py", "crawl"],
     "count": ["python", "pool_task.py", "count"],
-    "open": ["python", "pool_task.py", "open"]
+    "open": ["python", "pool_task.py", "open"],
+    "ng": ["python", "pool_task.py", "ng"]
   }
 }
