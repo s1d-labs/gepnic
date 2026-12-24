@@ -12,7 +12,7 @@ home.s1d.me → Docs → Scraper guide. This file covers what is particular to G
 |---|---|
 | `scrape.json` | pool manifest: tasks `crawl` and `count`, both run `pool_task.py` |
 | `pool_task.py` | pool entry point: checks PORTAL is a known portal, then execs `crawl.py` / `count.py` (classic GePNIC) or `gepnic2.py` (GePNIC 2.0, task `crawl` only) |
-| `gepnic2.py`, `gepnic2_setup.py` | GePNIC 2.0 portals (`ui: gepnic2`: pmgsytenders.gov.in, manipurtenders.gov.in): the JSON API crawler (one project `gepnic-<slug>`, items `w\|<stage>\|<from>\|<to>` and `t\|<workItemId>\|<stage>`) and its setup (register, pool with `proxy="IN"`, queue one search per stage) |
+| `gepnic2.py`, `gepnic2_setup.py` | GePNIC 2.0 portals (`ui: gepnic2`: pmgsytenders.gov.in, manipurtenders.gov.in): the JSON API crawler (one project `gepnic-<slug>`, items `w\|<stage>\|<from>\|<to>` and `t\|<workItemId>\|<stage>`) and its setup (register, pool with `proxy="IN"`, queue one search per stage; run it with the workflow "gepnic2 setup") |
 | `portal.py` | which portal (env `PORTAL`, default eprocure.gov.in), its URLs and hub project names (`gepnic-<slug>`, `gepnic-<slug>-plan`; eprocure.gov.in keeps `eprocure-tenders` / `eprocure-plan`) |
 | `crawl.py` | claims windows (organisation + date range), lists them, fetches each tender's pages and documents, stores one record per tender |
 | `count.py` | count tasks: one portal search per window, stores the count, queues the window for crawling or halves it |
