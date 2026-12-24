@@ -1,0 +1,55 @@
+name: gepnic2 setup
+
+# GePNIC 2.0 portals (pmgsytenders.gov.in, manipurtenders.gov.in): registers their projects and health checks, writes their pool
+# settings and queues one search per tender stage (gepnic2_setup.py --setup). The hub's pool runs the searches and tenders. Queue
+# items that exist are kept, so running it again is safe; a run on a later day fetches only the tenders that changed stage.
+on:
+  workflow_dispatch:
+    inputs:
+      portals:
+        description: "Comma-separated portals (empty = every GePNIC 2.0 portal)"
+        default: ""
+      statuses:
+        description: "Comma-separated tender stages (empty = all except To Be Opened)"
+        default: ""
+      since:
+        description: "First date of the searches, YYYY-MM-DD (empty = 2000-01-01, everything)"
+        default: ""
+      dry_run:
+        description: "Only print what would be queued"
+        type: boolean
+        default: false
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests "scrape-hub-client @ git+https://github.com/s1d-labs/runner@sdk-stable#subdirectory=sdk"
+      - name: Health checks
+        if: ${{ !inputs.dry_run }}
+        env:
+          SCRAPE_HUB_URL: https://scrape.s1d.me
+        run: |
+          python probe_settings.py > probes.json
+          python -c 'import json; from scrape_hub_client import set_probes; print(set_probes("gepnic", json.load(open("probes.json"))["targets"]))'
+      - name: Projects, pool entries, queue
+        env:
+          PORTALS: ${{ inputs.portals }}
+          STATUSES: ${{ inputs.statuses }}
+          SINCE: ${{ inputs.since }}
+          DRY: ${{ inputs.dry_run }}
+          SCRAPE_HUB_URL: https://scrape.s1d.me
+        run: |
+          args=(--setup --portals "$PORTALS" --statuses "$STATUSES")
+          [ -n "$SINCE" ] && args+=(--since "$SINCE")
+          [ "$DRY" = true ] && args+=(--dry-run)
+          python gepnic2_setup.py "${args[@]}"
