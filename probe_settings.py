@@ -9,6 +9,7 @@ Apply with the family owner's rights: POST /api/families/gepnic/probes with this
 import json
 
 reg = json.load(open("data/gepnic_portals.json"))["portals"]
-targets = [{"name": f"gepnic:{p['portal']}", "url": p["check_url"], "expect": "Server is up" if p.get("ui") == "gepnic2" else "<form"} for p in reg]
+targets = [{"name": f"gepnic:{p['portal']}", "url": p["check_url"], "expect": "Server is up" if p.get("ui") == "gepnic2" else "<form",
+            **({"proxy": "IN"} if p.get("ui") == "gepnic2" else {})} for p in reg]      # GePNIC 2.0 work runs through Indian proxies: so does its check
 targets.append({"name": "eprocure", "url": "https://eprocure.gov.in/eprocure/app?page=WebTenderStatusLists&service=page", "expect": "<form"})
 print(json.dumps({"targets": targets}, indent=1))
