@@ -134,7 +134,7 @@ def downloads(summary, stage_files):
 
     def add(name, code, kind, kb=None, holder=None):
         name, code = s(name), s(code)
-        if not name or not code or name == "--" or (name, code) in seen:
+        if not code or name in ("", "--", "None") or (name, code) in seen:         # "None": the page shows it when no file was uploaded
             return
         seen.add((name, code))
         kb = size_kb(kb)
@@ -173,8 +173,10 @@ def sections(other, basic):
             "corrigendum_history_link": bool(other.get("tenderCorrigendums")), "cover_count": whole(basic.get("noOfCovers"))}
 
 
-def classic_details(info, answer):
-    """{"fields", "outcomes", "bids", "sections", "documents"} from the tender-info-details and get-tender-summary-list answers."""
+def classic_details(info, answer, row=None):
+    """{"fields", "outcomes", "bids", "sections", "documents"} from the tender-info-details and get-tender-summary-list answers.
+    The stage comes from the search row: the details answer gives the last step before a cancellation ("Evaluated_Financial" for a
+    cancelled tender), the row gives the stage in the words of the classic list ("Cancelled")."""
     td, other = info.get("tenderDetails") or {}, info.get("tenderOtherInfo") or {}
     basic, fee, emd, work, dates, tia = (other.get(k) or {} for k in ("tenderBasicDetails", "tenderFeeDetails", "emdfeeDetails",
                                                                       "tenderWorkItemDetails", "tenderCriticalDates", "tenderInvitingAuthority"))
@@ -197,7 +199,7 @@ def classic_details(info, answer):
     kinds = {d["kind"] for d in docs}
     f = {
         "tender_id": tid, "org_id": "", "org_name": chain.split("||")[0].strip(), "org_chain": chain, "tender_ref_no": s(td.get("tenderRefNo")),
-        "tender_title": title, "stage": s(td.get("tenderStage")), "sno": "", "view_link": "",
+        "tender_title": title, "stage": list_row(row)["stage"] or s(td.get("tenderStage")), "sno": "", "view_link": "",
         "tender_type": s(basic.get("tenderType")), "form_of_contract": s(basic.get("formOfContract") or td.get("formOfContract")),
         "tender_category": s(basic.get("tenderCategory")), "no_of_covers": whole(basic.get("noOfCovers")), "payment_mode": s(basic.get("paymentMode")),
         "is_multi_currency_boq": s(basic.get("isAllowMultiCurrencyForBOQ")), "is_multi_currency_fee": s(basic.get("isAllowMultiCurrencyForFee")),

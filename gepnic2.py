@@ -322,7 +322,7 @@ def run_window(hub, api, item, seed, project):
 def record_data(portal, wid, row, info, summary, now):
     """The hub record of one tender. `details` and `list` hold the portal's own names and the classic ones side by side."""
     import gepnic2_map
-    details = {**trim(info), **gepnic2_map.classic_details(info, summary)}
+    details = {**trim(info), **gepnic2_map.classic_details(info, summary, row)}
     return {"portal": portal, "source": "nggepnic_home_service", "org_name": details["fields"]["org_name"], "work_item_id": wid,
             "list": gepnic2_map.list_row(row), "facts": facts(info, summary), "details": details, "summary": summary, "fetched_at": now}
 

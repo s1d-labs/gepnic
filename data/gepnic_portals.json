@@ -12,7 +12,8 @@
    "tomcat": "eprocgep1",
    "tenders_june2026": 879234,
    "organisations": 854,
-   "ng": true
+   "ng": true,
+   "ng_since_2026_10_20": 10133
   },
   {
    "portal": "etenders.gov.in",
@@ -25,7 +26,8 @@
    "tomcat": "geps1",
    "tenders_june2026": 288256,
    "organisations": 153,
-   "ng": true
+   "ng": true,
+   "ng_since_2026_10_20": 9383
   },
   {
    "portal": "arunachaltenders.gov.in",
@@ -51,7 +53,8 @@
    "tomcat": "geps1",
    "tenders_june2026": 78789,
    "organisations": 137,
-   "ng": true
+   "ng": true,
+   "ng_since_2026_10_20": 2110
   },
   {
    "portal": "eprocure.goa.gov.in",
@@ -64,7 +67,8 @@
    "tomcat": "geps1",
    "tenders_june2026": 28654,
    "organisations": 122,
-   "ng": true
+   "ng": true,
+   "ng_since_2026_10_20": 2773
   },
   {
    "portal": "eproc.rajasthan.gov.in",
@@ -77,7 +81,8 @@
    "tomcat": "geps1",
    "tenders_june2026": 980640,
    "organisations": 353,
-   "ng": true
+   "ng": true,
+   "ng_since_2026_10_20": 10565
   },
   {
    "portal": "eproc.punjab.gov.in",
@@ -90,7 +95,8 @@
    "tomcat": "geps1",
    "tenders_june2026": 335820,
    "organisations": 65,
-   "ng": true
+   "ng": true,
+   "ng_since_2026_10_20": 11488
   },
   {
    "portal": "etender.up.nic.in",
@@ -103,7 +109,8 @@
    "tomcat": "geps2",
    "tenders_june2026": 2102573,
    "organisations": 421,
-   "ng": true
+   "ng": true,
+   "ng_since_2026_10_20": 73399
   },
   {
    "portal": "etenders.hry.nic.in",
@@ -116,7 +123,8 @@
    "tomcat": "geps1",
    "tenders_june2026": 594933,
    "organisations": 6,
-   "ng": true
+   "ng": true,
+   "ng_since_2026_10_20": 16184
   },
   {
    "portal": "etenders.kerala.gov.in",
@@ -129,7 +137,8 @@
    "tomcat": "geps1",
    "tenders_june2026": 1372194,
    "organisations": 566,
-   "ng": true
+   "ng": true,
+   "ng_since_2026_10_20": 44839
   },
   {
    "portal": "hptenders.gov.in",
@@ -142,7 +151,8 @@
    "tomcat": "geps1",
    "tenders_june2026": 192755,
    "organisations": 118,
-   "ng": true
+   "ng": true,
+   "ng_since_2026_10_20": 9642
   },
   {
    "portal": "jharkhandtenders.gov.in",
@@ -155,7 +165,8 @@
    "tomcat": "geps1",
    "tenders_june2026": 148828,
    "organisations": 163,
-   "ng": true
+   "ng": true,
+   "ng_since_2026_10_20": 5638
   },
   {
    "portal": "jktenders.gov.in",
@@ -168,7 +179,8 @@
    "tomcat": "geps1",
    "tenders_june2026": 975916,
    "organisations": 102,
-   "ng": true
+   "ng": true,
+   "ng_since_2026_10_20": 18418
   },
   {
    "portal": "mahatenders.gov.in",
@@ -181,7 +193,8 @@
    "tomcat": "mhgeps2",
    "tenders_june2026": 2138373,
    "organisations": 407,
-   "ng": true
+   "ng": true,
+   "ng_since_2026_10_20": 42259
   },
   {
    "portal": "manipurtenders.gov.in",
@@ -206,7 +219,8 @@
    "tomcat": "geps1",
    "tenders_june2026": 1948,
    "organisations": 43,
-   "ng": true
+   "ng": true,
+   "ng_since_2026_10_20": 31
   },
   {
    "portal": "mizoramtenders.gov.in",
@@ -232,7 +246,8 @@
    "tomcat": "geps1",
    "tenders_june2026": 592146,
    "organisations": 297,
-   "ng": true
+   "ng": true,
+   "ng_since_2026_10_20": 22936
   },
   {
    "portal": "nagalandtenders.gov.in",
@@ -271,7 +286,8 @@
    "tomcat": "geps1",
    "tenders_june2026": 569709,
    "organisations": 160,
-   "ng": true
+   "ng": true,
+   "ng_since_2026_10_20": 16612
   },
   {
    "portal": "tntenders.gov.in",
@@ -284,7 +300,8 @@
    "tomcat": "geps1",
    "tenders_june2026": 782111,
    "organisations": 242,
-   "ng": true
+   "ng": true,
+   "ng_since_2026_10_20": 37181
   },
   {
    "portal": "tripuratenders.gov.in",
@@ -297,7 +314,8 @@
    "tomcat": "geps1",
    "tenders_june2026": 72264,
    "organisations": 164,
-   "ng": true
+   "ng": true,
+   "ng_since_2026_10_20": 2645
   },
   {
    "portal": "uktenders.gov.in",
@@ -310,7 +328,8 @@
    "tomcat": "geps1",
    "tenders_june2026": 108013,
    "organisations": 362,
-   "ng": true
+   "ng": true,
+   "ng_since_2026_10_20": 2864
   },
   {
    "portal": "wbtenders.gov.in",
@@ -323,7 +342,8 @@
    "tomcat": "wbgeps1",
    "tenders_june2026": 2420737,
    "organisations": 370,
-   "ng": true
+   "ng": true,
+   "ng_since_2026_10_20": 29049
   },
   {
    "portal": "govtprocurement.delhi.gov.in",
@@ -336,7 +356,8 @@
    "tomcat": "geps1",
    "tenders_june2026": 379611,
    "organisations": 243,
-   "ng": true
+   "ng": true,
+   "ng_since_2026_10_20": 3750
   },
   {
    "portal": "pudutenders.gov.in",
@@ -349,7 +370,8 @@
    "tomcat": "geps1",
    "tenders_june2026": 21740,
    "organisations": 73,
-   "ng": true
+   "ng": true,
+   "ng_since_2026_10_20": 484
   },
   {
    "portal": "tenders.ladakh.gov.in",
@@ -362,7 +384,8 @@
    "tomcat": "geps1",
    "tenders_june2026": 41792,
    "organisations": 33,
-   "ng": true
+   "ng": true,
+   "ng_since_2026_10_20": 307
   },
   {
    "portal": "etenders.chd.nic.in",
@@ -375,7 +398,8 @@
    "tomcat": "geps1",
    "tenders_june2026": 111088,
    "organisations": 15,
-   "ng": true
+   "ng": true,
+   "ng_since_2026_10_20": 1930
   },
   {
    "portal": "eprocure.andamannicobar.gov.in",
@@ -388,7 +412,8 @@
    "tomcat": "geps1",
    "tenders_june2026": 23006,
    "organisations": 49,
-   "ng": true
+   "ng": true,
+   "ng_since_2026_10_20": 1656
   },
   {
    "portal": "ddtenders.gov.in",
@@ -427,7 +452,8 @@
    "tomcat": "geps1",
    "tenders_june2026": 3518,
    "organisations": 11,
-   "ng": true
+   "ng": true,
+   "ng_since_2026_10_20": 62
   },
   {
    "portal": "coalindiatenders.nic.in",
@@ -440,7 +466,8 @@
    "tomcat": "geps1",
    "tenders_june2026": 357984,
    "organisations": 13,
-   "ng": true
+   "ng": true,
+   "ng_since_2026_10_20": 5983
   },
   {
    "portal": "cpcletenders.nic.in",
@@ -453,7 +480,8 @@
    "tomcat": "geps1",
    "tenders_june2026": 10431,
    "organisations": 4,
-   "ng": true
+   "ng": true,
+   "ng_since_2026_10_20": 36
   },
   {
    "portal": "eprocurebel.co.in",
@@ -466,7 +494,8 @@
    "tomcat": "geps1",
    "tenders_june2026": 3452,
    "organisations": 1,
-   "ng": true
+   "ng": true,
+   "ng_since_2026_10_20": 711
   },
   {
    "portal": "eprocurebhel.co.in",
@@ -479,7 +508,8 @@
    "tomcat": "geps1",
    "tenders_june2026": 61839,
    "organisations": 2,
-   "ng": true
+   "ng": true,
+   "ng_since_2026_10_20": 2158
   },
   {
    "portal": "eprocuregrse.co.in",
@@ -562,7 +592,8 @@
    "tomcat": "geps1",
    "tenders_june2026": 108823,
    "organisations": 10,
-   "ng": true
+   "ng": true,
+   "ng_since_2026_10_20": 1911
   },
   {
    "portal": "iocletenders.nic.in",
@@ -575,7 +606,8 @@
    "tomcat": "geps1",
    "tenders_june2026": 191231,
    "organisations": 2,
-   "ng": true
+   "ng": true,
+   "ng_since_2026_10_20": 1246
   },
   {
    "portal": "eprocure.gov.in/epublish",
@@ -601,7 +633,8 @@
    "tomcat": "modspeg1",
    "tenders_june2026": 737547,
    "organisations": 19,
-   "ng": true
+   "ng": true,
+   "ng_since_2026_10_20": 14045
   },
   {
    "portal": "pmgsytenders.gov.in",

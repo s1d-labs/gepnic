@@ -21,11 +21,15 @@ import time
 import gepnic2 as g
 
 # Measured on 2026-12-25 (docs/GEPNIC2-ALL-PORTALS.md)
-CAPTCHA_REQUESTS = 2.6         # image + search, with the images the model read wrong
+CAPTCHA_REQUESTS = 3.2         # image + search, with the images the portal refused: 264 captchas in 842 requests
 GAP_S = 2.0                    # settings.delay_ms: from the end of a request to the start of the next
-ANSWER_S = 0.5                 # the portal's answer time
+ANSWER_S = 0.17                # the portals' answer time through an Indian proxy
 TENDER_REQUESTS = 2
-RECORD_KB, RAW_KB = 7.0, 5.0   # one record in Postgres (compressed), one raw file in the bucket
+RECORD_KB, RAW_KB = 9.0, 3.5   # one record in Postgres (488 records measured), one raw file in the bucket (23 measured)
+DOC_REQUESTS = 4.1             # a captcha and the download, per file (75 files of 20 tenders)
+# files and MB per tender at each stage: 8,300 tenders of 2026 on 7 portals, as the classic crawl stored them
+DOCS = {"Technical Bid Opening": (0.6, 0.17), "Technical Evaluation": (1.8, 0.76), "Financial Bid Opening": (3.3, 0.95),
+        "Financial Evaluation": (4.0, 1.18), "AOC": (4.6, 2.03), "Retender": (2.2, 0.67), "Cancelled": (2.3, 1.15)}
 
 
 class Meter:
@@ -106,8 +110,12 @@ def estimate(a):
     print(f"| | **Total ({len(rows)})** | " + " | ".join(f"{sum(r[2].get(s, 0) for r in rows):,}" for s in g.STATUSES)
           + f" | {total:,} | {req:,.0f} | {hours(req):,.0f} |")
     biggest = max(hours(r[4]) for r in rows)
-    print(f"\n{span[0]} to {span[1]}: {total:,} tender-stage rows, {req:,.0f} requests. {a.workers} workers (one proxy each): "
+    print(f"\n{span[0]} to {span[1]}: {total:,} tenders, {req:,.0f} requests. {a.workers} workers (one proxy each): "
           f"{max(hours(req) / a.workers, biggest / a.per_portal):,.0f} hours. Postgres {total * RECORD_KB / 1e6:.1f} GB, bucket {total * RAW_KB / 1e6:.1f} GB.")
+    files = sum(DOCS[s][0] * sum(r[2].get(s, 0) for r in rows) for s in DOCS)
+    gb = sum(DOCS[s][1] * sum(r[2].get(s, 0) for r in rows) for s in DOCS) / 1000
+    print(f"With documents (off by default): {files:,.0f} files, {files * DOC_REQUESTS:,.0f} more requests, {hours(files * DOC_REQUESTS) / a.workers:,.0f} "
+          f"more hours with {a.workers} workers, {gb:,.0f} GB.")
     if a.write:
         path = os.path.join(g.HERE, "data", "gepnic_portals.json")
         doc = json.load(open(path))

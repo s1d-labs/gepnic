@@ -64,6 +64,14 @@ def test_a_record_keeps_the_portal_names_and_has_the_classic_ones():
     assert d["org_name"] == x["classic"]["org_name"]
 
 
+def test_the_stage_of_a_cancelled_tender_comes_from_the_search_row():
+    """2026_ZPHD_999915_9 (wbtenders): a Cancelled search listed it, its details answer said Evaluated_Financial."""
+    x = load(BOTH[0])
+    x["tender-info-details"]["tenderDetails"]["tenderStage"] = "Evaluated_Financial"
+    d = gepnic2.record_data("p", "wid", {**x["row"], "tenderStage": "Cancelled"}, x["tender-info-details"], x["get-tender-summary-list"], "now")
+    assert d["details"]["fields"]["stage"] == d["list"]["stage"] == "Cancelled"
+
+
 def test_ng_portals_get_their_own_project_and_the_others_keep_theirs():
     reg = gepnic2.registry()
     names = {n: gepnic2.project_of(gepnic2.portal_entry(n)) for n in ("uktenders.gov.in", "eprocure.gov.in", "pmgsytenders.gov.in", "manipurtenders.gov.in")}
