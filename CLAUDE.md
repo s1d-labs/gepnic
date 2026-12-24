@@ -36,7 +36,7 @@ home.s1d.me → Docs → Scraper guide. This file covers what is particular to G
   the automatic throttle on the crawl projects (`settings.adaptive`). Report `n_http`, `t_http_s`, `http_error`, `http_<code>`.
 - **eprocure.gov.in** (CPPP) is the legacy portal: planned from saved yearly counts (`plan.py` without PORTAL), its own project names.
   GePNIC 2.0 portals (`ui: gepnic2`) have no classic pages: `gepnic2.py` reads their JSON API (`/nggepnic_home_service`). One captcha
-  per search (same CNN), 50 rows per page, no captcha for tender details. The date filter is on the stage's date, not the publish date.
+  per five pages of a search (same CNN), 50 rows per page, no captcha for tender details. The date filter is on the stage's date, not the publish date.
   The portals answer 403 abroad, so their project uses the Indian proxies. pmgsytenders.gov.in serves all states; the 32
   pmgsytenders<state> hosts redirect to it. Open tenders ("To Be Opened Tenders") are left out, as for the classic portals.
 - **Files**: tender pages and documents go to the hub's buckets (`settings.storage` b2/r2 per project; the family keeps the legacy
