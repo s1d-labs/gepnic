@@ -270,8 +270,10 @@ def build(c):
         f["eta_s"] = eta(f["left"], f["rate_10m"])
     order = sorted(fams.values(), key=lambda f: (-f["rate_10m"], -f["records"]))
     db_bytes = c.execute("SELECT pg_database_size(current_database()) AS n").fetchone()["n"]
-    totals = {"records": sum(records.values()), "rate_10m": sum(rate10.values()),
-              "rate_5m": float(c.execute("SELECT coalesce(sum(records), 0) AS n FROM batches WHERE at > now() - interval '5 minutes'").fetchone()["n"]) / 5,
+    names = [p["name"] for p in projects]       # the hub's tables hold every family's projects
+    totals = {"records": sum(records.get(n, 0) for n in names), "rate_10m": sum(rate10.get(n, 0) for n in names),
+              "rate_5m": float(c.execute("SELECT coalesce(sum(records), 0) AS n FROM batches WHERE at > now() - interval '5 minutes' AND project = ANY(%s)",
+                                         (names,)).fetchone()["n"]) / 5,
               "runners": {}, "sources": len(out_sources), "sources_up": sum(1 for s in out_sources if s["probe"] and s["probe"]["ok"]),
               "sources_checked": sum(1 for s in out_sources if s["probe"])}
     for s in out_sources:

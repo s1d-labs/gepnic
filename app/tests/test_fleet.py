@@ -148,3 +148,17 @@ def test_scrapes_traffic_throttle_and_adjustments_are_gepnic_only(client, clean,
     t = login.get("/gepnic/api/throttle?hours=1").json()
     assert [s["project"] for s in t["sources"]] == ["gepnic-wbtenders"] and t["sources"][0]["caps"][-1][1] == 24
     assert "sources" in login.get("/gepnic/api/traffic").json() and login.get("/gepnic/api/traffic?minutes=60").json()["bucket"] == 1
+
+
+def test_saved_per_minute_counts_gepnic_only(client, clean, login, monkeypatch):
+    from gepnic_app import scrapes
+    monkeypatch.setitem(scrapes._cache, "data", None)
+    monkeypatch.setitem(scrapes._slow, "at", 0.0)
+    with db.conn() as c:
+        for i, (project, n) in enumerate((("gepnic-wbtenders", 50), ("eprocure-tenders", 20), ("mca-companies", 9000)), 1):
+            c.execute("INSERT INTO projects (name) VALUES (%s)", (project,))
+            c.execute("INSERT INTO runs (project, repository, gh_run_id, job_index, auth_kind, state) VALUES (%s, 'r/x', '1', 0, 'oidc', 'finished')", (project,))
+            c.execute("INSERT INTO batches (run_id, project, records) VALUES (%s, %s, %s)", (i, project, n))
+            c.execute("INSERT INTO record_counts (project, n) VALUES (%s, %s)", (project, n))
+        t = scrapes.build(c)["totals"]
+    assert (t["rate_5m"], t["rate_10m"], t["records"]) == (14.0, 7.0, 70)
