@@ -66,6 +66,9 @@ def claim_next(hub, deadline, sleep=time.sleep):
         items = hub.claim(1, steal=True, retry_failed=True)
         if items:
             return items
+        if hub.settings.get("paused"):       # a paused project hands out nothing: the queue is not empty
+            sleep(5)
+            continue
         q = hub.queue or {}
         if q.get("pending", 0) + q.get("claimed", 0) + q.get("retry", 0) == 0:
             return []

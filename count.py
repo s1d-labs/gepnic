@@ -93,6 +93,8 @@ def worker(hub, args, deadline, counter, seen, lock, index=0):
             time.sleep(delay / 1000)
         items = hub.claim(1, steal=True, retry_failed=True)   # failed counts come back after a few minutes (never while the portal is down)
         if not items:
+            if hub.settings.get("paused"):       # a paused project hands out nothing: the queue is not empty
+                continue
             # Other runners may still be counting windows that turn into new work, so wait while anything is in flight.
             if hub.queue.get("claimed", 0) == 0 and hub.queue.get("pending", 0) == 0 and hub.queue.get("retry", 0) == 0:
                 ALL_DONE.set()

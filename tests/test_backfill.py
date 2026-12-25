@@ -50,7 +50,7 @@ def test_claim_next_waits_then_stops_when_everything_is_done():
     class H:
         def __init__(self):
             self.n = 0
-            self.queue = {}
+            self.queue, self.settings = {}, {}
 
         def claim(self, limit=1, steal=False, retry_failed=False):
             self.n += 1
@@ -71,3 +71,17 @@ def test_a_big_org_year_goes_back_to_the_queue_so_other_runners_share_it():
     hub = FakeHub(todo)
     status, err, patched = backfill.process_item(hub, item(), fetch=lambda rid, key, url: (rid, {"x": 1}))
     assert status == "pending" and patched == backfill.TODO_LIMIT and "more left" in err         # not done: the hub still lists 50 without sections
+
+
+def test_claim_next_holds_while_the_project_is_paused():
+    class H:
+        queue, settings, n = {}, {"paused": True}, 0
+
+        def claim(self, limit=1, steal=False, retry_failed=False):
+            self.n += 1
+            if self.n == 1:
+                return []                                    # paused: the hub gives no items and no queue counts
+            self.settings = {"paused": False}
+            return [{"key": "k"}]
+    import time
+    assert backfill.claim_next(H(), time.time() + 600, sleep=lambda s: None) == [{"key": "k"}]

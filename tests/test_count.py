@@ -105,3 +105,9 @@ def test_a_hub_that_stops_answering_ends_the_run_as_failed(run_main):
     with pytest.raises(RuntimeError, match="502"):
         run_main(hub)
     assert hub.closed == "failed"
+
+
+def test_a_pause_at_the_claim_is_not_an_empty_queue(run_main):
+    hub = Hub(["paused", [item("w1")]])
+    run_main(hub)
+    assert [c[:2] for c in hub.completed] == [("w1", "done")] and hub.closed == "finished"

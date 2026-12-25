@@ -410,6 +410,8 @@ def main():
                 continue
             items = hub.claim(1, steal=True, retry_failed=True)
             if not items:
+                if hub.settings.get("paused"):       # a paused project hands out nothing: the queue is not empty
+                    continue
                 break
             item = items[0]
             try:
