@@ -1,0 +1,33 @@
+name: Tests
+
+# Runs both test suites: the crawler (tests/) and the app (app/tests/). They need no portal, no hub and no secret; the tests that use
+# a database start their own throwaway Postgres (pgserver).
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      # app/requirements.txt brings psycopg: without it and pgserver the SQL tests of the crawler suite are skipped, not failed
+      - run: >-
+          pip install -q -r requirements.txt -r app/requirements.txt pytest httpx pgserver
+          "scrape-hub-client @ git+https://github.com/s1d-labs/runner@sdk-stable#subdirectory=sdk"
+      - run: python -m pytest tests
+      - if: ${{ !cancelled() }}
+        run: python -m pytest tests
+        working-directory: app

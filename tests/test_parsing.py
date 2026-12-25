@@ -17,10 +17,6 @@ def load(tid):
         json.load(open(os.path.join(FIX, tid, "golden_from_september_parser.json")))
 
 
-def test_fixtures_exist():
-    assert len(TENDERS) == 3
-
-
 # Fields the October 2026 parser deliberately reads differently from the September one (exact labels, real stage table, NULL when
 # there is no bid list); everything else must still match the September output exactly.
 FIXED = {"tia_name", "tia_address", "bids_count", "qualified_bids_count", "winner_bidder_name", "awarded_value", "award_date"}

@@ -50,6 +50,7 @@ def test_complete_window_is_skipped_without_listing(monkeypatch):
     status, err, fetched = crawl.crawl_org(FakeHub(stored=99), item(100), args(), time.time() + 60, crawl.Gate(4))
     assert status == "done" and fetched == 99 and "already complete" in err        # 99 of 100 is above the 98% line
     # 90 of 100 is not complete: it is listed
+    monkeypatch.setattr(crawl.random, "uniform", lambda a, b: 0)     # no real 10-30 s rest after the empty answer
     monkeypatch.setattr(crawl, "list_pages", lambda *a, **k: iter([]))
     status, err, fetched = crawl.crawl_org(FakeHub(stored=90), item(100), args(), time.time() + 60, crawl.Gate(4))
     assert "already complete" not in err
