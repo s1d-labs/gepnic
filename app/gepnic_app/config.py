@@ -5,6 +5,7 @@ DB_POOL_MAX = int(os.environ.get("DB_POOL_MAX", "6"))
 HUB_APP_SECRET_FILE = os.environ.get("HUB_APP_SECRET_FILE", "/etc/gepnic-app/hub.secret")
 SIG_WINDOW_S = 60
 REPORTS_DIR = os.environ.get("GEPNIC_REPORTS_DIR", "/var/lib/gepnic-app/reports")   # hand-written journal + charts (not in git)
+DB_DISK_PATH = os.environ.get("DB_DISK_PATH", "/")      # a directory on the disk that holds the database
 
 # object storage: R2 holds the bundles (and the pages of older tenders), B2 the documents of newer ones
 R2_ENDPOINT = os.environ.get("R2_ENDPOINT", "")

@@ -56,6 +56,14 @@ def tick(c):
     rollup(c)
 
 
+def db_disk():
+    """statvfs of the disk the database is on (DB_DISK_PATH); of the system disk when that path cannot be read, so the pages still load."""
+    try:
+        return os.statvfs(config.DB_DISK_PATH)
+    except OSError:
+        return os.statvfs("/")
+
+
 def _series(c, what, hours):
     return [(r["t"], r["b"]) for r in c.execute("""SELECT extract(epoch FROM at)::bigint AS t, bytes AS b FROM sizes
                                                     WHERE what=%s AND at > now() - make_interval(hours => %s) ORDER BY at""", (what, hours)).fetchall()]
@@ -73,13 +81,12 @@ def _per_hour(series, hours=3):
 def report(c, left_by_family=None):
     """Everything the overview's storage section shows. left_by_family: {family: records still to save} for the projections."""
     db = _series(c, "db", 72)
-    disk_free = _series(c, "disk_free", 72)
     now = {r["what"]: r["bytes"] for r in c.execute("SELECT DISTINCT ON (what) what, bytes FROM sizes ORDER BY what, at DESC").fetchall()}
     parts = {r["k"]: r["v"] for r in c.execute("""
         SELECT relname AS k, pg_total_relation_size(c.oid) AS v FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace
         WHERE n.nspname = 'public' AND relkind = 'r' ORDER BY 2 DESC LIMIT 6""").fetchall()}
     db_rate = _per_hour(db)
-    st = os.statvfs("/")
+    st = db_disk()
     free = st.f_bavail * st.f_frsize
     rows = now.get("records_rows") or c.execute("SELECT reltuples::bigint AS n FROM pg_class WHERE relname='records'").fetchone()["n"]
     rec_bytes = (now.get("records_heap", 0) + now.get("records_toast", 0) + now.get("records_indexes", 0))
@@ -91,7 +98,7 @@ def report(c, left_by_family=None):
                     "per_record": per_record},
         "growth_per_hour": db_rate, "history": db[-288:],
         "projected_final": (c.execute("SELECT pg_database_size(current_database()) AS n").fetchone()["n"] + left * per_record) if per_record and left else None,
-        "disk_free": free, "disk_total": st.f_blocks * st.f_frsize, "disk_free_history": disk_free[-288:],
+        "disk_free": free, "disk_total": st.f_blocks * st.f_frsize,
         "hours_to_full": free / db_rate if db_rate and db_rate > 0 else None,
         "left_records": left}
 
