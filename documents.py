@@ -89,7 +89,7 @@ def extract_status_documents(status_html):
 
 
 def sniff(content):
-    """What the bytes really are: pdf, xlsx, docx, zip, xls/doc (OLE), html, image or unknown."""
+    """What the bytes really are: pdf, xlsx, docx, zip, rar, xls/doc (OLE), html, image or unknown."""
     head = content[:1024]
     if b"%PDF" in head:
         return "pdf"
@@ -105,17 +105,27 @@ def sniff(content):
         return "zip"
     if head[:4] == b"\xd0\xcf\x11\xe0":
         return "ole"
+    if head[:6] == b"Rar!\x1a\x07":
+        return "rar"
     if head[:3] == b"\xff\xd8\xff":
         return "jpeg"
     if head[:8] == b"\x89PNG\r\n\x1a\n":
         return "png"
+    if head[:4] in (b"II*\x00", b"MM\x00*"):
+        return "tiff"
     low = head.lower()
     if b"<html" in low or b"<!doctype" in low:
         return "html"
     return "unknown"
 
 
-EXT_FOR = {"pdf": ".pdf", "xlsx": ".xlsx", "docx": ".docx", "zip": ".zip", "ole": ".xls", "jpeg": ".jpg", "png": ".png"}
+def is_text(content):
+    """Plain text has no signature: some bytes, none of them NUL, and not a piece of HTML."""
+    return bool(content.strip()) and b"\x00" not in content and not content.lstrip().startswith(b"<")
+
+
+EXT_FOR = {"pdf": ".pdf", "xlsx": ".xlsx", "docx": ".docx", "zip": ".zip", "ole": ".xls", "jpeg": ".jpg", "png": ".png", "rar": ".rar", "tiff": ".tif",
+           "txt": ".txt", "csv": ".csv"}
 
 
 def verify_download(doc, content):
@@ -125,6 +135,9 @@ def verify_download(doc, content):
     size_ok compares with the size the page stated (1% or 2 KB tolerance); it is a warning, not a rejection.
     """
     ctype = sniff(content)
+    ext = doc["name"].lower().rsplit(".", 1)[-1]
+    if ctype == "unknown" and ext in ("txt", "csv") and is_text(content):
+        ctype = ext
     ok, reason = ctype not in ("html", "unknown"), ""
     if not ok:
         reason = f"downloaded {ctype} content, not a document"
@@ -155,7 +168,8 @@ import json  # noqa: E402
 
 MIME = {"pdf": "application/pdf", "xlsx": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
         "docx": "application/vnd.openxmlformats-officedocument.wordprocessingml.document", "zip": "application/zip",
-        "ole": "application/vnd.ms-excel", "jpeg": "image/jpeg", "png": "image/png"}
+        "ole": "application/vnd.ms-excel", "jpeg": "image/jpeg", "png": "image/png", "rar": "application/vnd.rar", "tiff": "image/tiff",
+        "txt": "text/plain", "csv": "text/csv"}
 MAX_DOC_BYTES = 200 * 1024 * 1024
 
 
