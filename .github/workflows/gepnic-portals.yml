@@ -146,9 +146,11 @@ jobs:
             echo "process $p: $STAGE on $portal ($((idx + 1)) of $n)"
             if [ "$STAGE" = count ]; then
               # counting is light: when this portal is done, help with the others (biggest first)
-              ( for q in $portal $(python assign.py --list --only "$ONLY" | grep -vx "$portal"); do
-                  PORTAL="$q" python count.py --job-index "$idx" --total-jobs "$n" --max-items "$MAX_ITEMS" --max-hours 5.3 || true
-                done ) > "count-$p.log" 2>&1 &
+              ( bad=0
+                for q in $portal $(python assign.py --list --only "$ONLY" | grep -vx "$portal"); do
+                  PORTAL="$q" python count.py --job-index "$idx" --total-jobs "$n" --max-items "$MAX_ITEMS" --max-hours 5.3 || bad=1
+                done
+                exit $bad ) > "count-$p.log" 2>&1 &
             else
               PORTAL="$portal" python crawl.py --job-index "$idx" --total-jobs "$n" --max-items "$MAX_ITEMS" --max-tenders "$MAX_TENDERS" \
                 --stagger 120 $DOCS > "crawl-$p.log" 2>&1 &
@@ -182,9 +184,14 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           STAGE: ${{ needs.allocate.outputs.stage }}
+          WORK: ${{ needs.work.result }}
         run: |
           left=$(python assign.py --hub --stage "$STAGE" --slots 1 --only "${{ inputs.portals }}" | python -c "import json,sys; print(len(json.load(sys.stdin)['left']))")
           if [ "$left" = 0 ]; then echo "every portal is done with $STAGE"; [ "$STAGE" = count ] && echo "counting finished: start the crawl with stage=crawl start_crawl=true when ready"; exit 0; fi
+          if [ "$WORK" = failure ]; then      # a run that fails within 15 minutes would fail again
+            longest=$(gh run view "$GITHUB_RUN_ID" --json jobs --jq '[.jobs[] | select(.name | startswith("Runner ")) | (.completedAt | fromdate) - (.startedAt | fromdate)] | max')
+            if [ "$longest" -lt 900 ]; then echo "::error::every runner ended within 15 minutes and some failed: not starting the next run"; exit 1; fi
+          fi
           echo "$left portals still have $STAGE work: starting another $STAGE run"
           gh workflow run gepnic-portals.yml -f stage="$STAGE" -f portals="${{ inputs.portals }}" -f total_jobs="${{ inputs.total_jobs }}" -f procs="${{ inputs.procs }}" \
             -f per_server="${{ inputs.per_server }}" -f documents="${{ inputs.documents }}" -f max_items=0 -f max_tenders=0 -f chain=true \
