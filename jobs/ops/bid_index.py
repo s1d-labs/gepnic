@@ -85,7 +85,7 @@ def meta(c, k, v=None):
 
 def projects(c):
     return [r[0] for r in c.execute("""SELECT name FROM projects WHERE name='eprocure-tenders' OR (name LIKE 'gepnic-%%' AND name NOT LIKE '%%-plan')
-                                       ORDER BY name""")]
+                                       ORDER BY name COLLATE "C" """)]      # the order build() compares in on --resume
 
 
 class Ids:

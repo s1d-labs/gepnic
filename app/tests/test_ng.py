@@ -3,6 +3,8 @@ import importlib.util
 import json
 import os
 
+import pytest
+
 from gepnic_app import bundles, db, fleet, scrapes
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -93,3 +95,19 @@ def test_bid_index_counts_a_tender_once_with_its_latest_bids(client, clean, monk
     assert rows() == want
     with db.conn() as c:
         assert dict(c.execute("SELECT tenders, wins FROM eprocure.bidder_stats").fetchone()) == {"tenders": 2, "wins": 1}
+
+
+def test_a_resumed_build_skips_only_the_finished_projects(client, clean):
+    """build --resume compares names in Python; a database in en_US sorts gepnic-etender-up after gepnic-etenders-kerala."""
+    spec = importlib.util.spec_from_file_location("bid_index", os.path.join(ROOT, "jobs", "ops", "bid_index.py"))
+    bi = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(bi)
+    names = ["gepnic-etenders-kerala", "gepnic-etender-up", "gepnic-eprocurebhel", "gepnic-eprocure-goa", "gepnic-etenders", "eprocure-tenders"]
+    with bi.psycopg.connect(os.environ["DATABASE_URL"]) as c:
+        if not c.execute("SELECT 1 FROM pg_collation WHERE collname = 'en_US.utf8'").fetchone():
+            pytest.skip("this machine has no en_US locale")
+        c.execute('CREATE TEMP TABLE projects (name text COLLATE "en_US.utf8") ON COMMIT DROP')          # hides the hub's table here
+        for n in names:
+            c.execute("INSERT INTO projects VALUES (%s)", (n,))
+        assert [r[0] for r in c.execute("SELECT name FROM projects ORDER BY name")] != sorted(names)
+        assert bi.projects(c) == sorted(names)

@@ -292,7 +292,10 @@ def run_window(hub, api, item, seed, project):
     """One search: split it, or read every page and queue its tenders. Returns the number of tenders queued (new)."""
     _, status, frm, to = item["key"].split("|")
     first = api.search(status, frm, to)
+    rows = list(first.get("tenderDetailsDto") or [])
     count = int(first.get("tendersCount") or 0)
+    if rows and not count:
+        raise RuntimeError(f"the portal listed {len(rows)} tenders without a total")
     if count > SPLIT_AT:
         halves = split_window(status, frm, to)
         if halves:
@@ -300,7 +303,6 @@ def run_window(hub, api, item, seed, project):
             hub.metric("windows_split")
             return 0
         hub.note(f"{status} {frm}: {count} tenders on one day; reading all of them")
-    rows = list(first.get("tenderDetailsDto") or [])
     offset = PAGE
     while offset < count and not stop:
         new_captcha = offset // PAGE % PAGES_PER_CAPTCHA == 0
@@ -309,6 +311,10 @@ def run_window(hub, api, item, seed, project):
     if stop:
         raise RuntimeError("stopped by signal")
     items = tender_items(rows, status, frm, to)
+    no_id = sum(1 for r in rows if not r.get("id") or not r.get("tenderId"))
+    if no_id:                                     # tender_items cannot queue these
+        hub.metric("rows_without_id", no_id)
+        hub.note(f"{status} {frm}..{to}: {no_id} of {len(rows)} rows have no tender id")
     added = seed(project, items)["added"] if items else 0
     hub.metric("window_tenders", len(rows))
     hub.metric("tenders_queued", added)
@@ -404,6 +410,8 @@ def main():
                 continue
             items = hub.claim(1, steal=True, retry_failed=True)
             if not items:
+                if hub.settings.get("paused"):       # a paused project hands out nothing: the queue is not empty
+                    continue
                 break
             item = items[0]
             try:

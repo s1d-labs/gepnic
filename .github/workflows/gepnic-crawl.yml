@@ -102,7 +102,16 @@ jobs:
         id: left
         run: |
           pip install -q "scrape-hub-client @ git+https://github.com/s1d-labs/runner@sdk-stable#subdirectory=sdk"
-          echo "n=$(python remaining.py "${{ inputs.project || 'eprocure-tenders' }}")" >> "$GITHUB_OUTPUT"
+          n=$(python remaining.py "${{ inputs.project || 'eprocure-tenders' }}")      # on its own line: an error then stops the chain
+          echo "n=$n" >> "$GITHUB_OUTPUT"
+      - name: Stop when the crawl failed at start-up
+        if: ${{ steps.left.outputs.n != '0' && needs.crawl.result == 'failure' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # a crawl that works runs for hours while windows wait; one that fails within 15 minutes would fail again
+          longest=$(gh run view "$GITHUB_RUN_ID" --json jobs --jq '[.jobs[] | select(.name | startswith("Slice ")) | (.completedAt | fromdate) - (.startedAt | fromdate)] | max')
+          if [ "$longest" -lt 900 ]; then echo "::error::every slice ended within 15 minutes and some failed: not starting the next run"; exit 1; fi
       - name: Start the next run
         if: ${{ steps.left.outputs.n != '0' }}
         env:

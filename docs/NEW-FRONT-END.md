@@ -89,6 +89,7 @@ A session starts with `GET home/getToken` (cookie `JSESSIONID`). Each list call 
 - The record keeps the classic shape: `list`, `seen_open`, and `details` with `fields` (the names of `parsing.parse_tender`) and `documents`.
 - The new parts of the record are `list.work_item_id` and `details.source = "nggepnic_home_service"`.
 - The task still stops a classic poll that gets a "session expired" page, so that an empty day is not stored as a success.
+- A poll that reads no active tender at all fails, on both front ends. The list did not load; the poll is tried again.
 - A tender item queued from the classic front end fails with a clear error, because it has no `work_item_id`. Clear these items from the queue.
 - The status crawl (`scrape_organization.py`) is not changed. It already fails a tender on a "session expired" page and retries it later.
 

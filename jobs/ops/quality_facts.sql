@@ -1,4 +1,5 @@
--- One narrow, typed row per stored tender of EVERY portal (eprocure-tenders and every gepnic-<portal> project), for the data-quality page
+-- One narrow, typed row per stored tender of EVERY portal (eprocure-tenders and every gepnic-<portal> project, not the -plan and -open
+-- projects: an open tender is stored again by the status crawl), for the data-quality page
 -- (jobs/build_quality.py). Only reads `records`; writes the `quality` schema and nothing else.
 --
 -- Each record's JSON is read (detoasted) once: jsonb_to_record() in FROM splits it into columns, so Postgres does not re-read the 4 KB
@@ -134,7 +135,7 @@ CROSS JOIN LATERAL jsonb_to_record(CASE WHEN jsonb_typeof(a.details) = 'object' 
           parse_error jsonb, sections_error jsonb)
 CROSS JOIN LATERAL (SELECT y.fields AS f, y.sections AS secs, a.list AS lst, a."window" AS win) v
 CROSS JOIN LATERAL (SELECT CASE WHEN jsonb_typeof(y.documents) = 'array' THEN y.documents ELSE '[]'::jsonb END AS docs) dl
-WHERE (r.project = 'eprocure-tenders' OR (r.project LIKE 'gepnic-%' AND r.project NOT LIKE '%-plan'))
+WHERE (r.project = 'eprocure-tenders' OR (r.project LIKE 'gepnic-%' AND r.project NOT LIKE '%-plan' AND r.project NOT LIKE '%-open'))
   AND (coalesce(current_setting('quality.projects', true), '') = '' OR r.project = ANY(string_to_array(current_setting('quality.projects', true), ',')));
 
 SELECT to_regclass('quality.facts') IS NULL OR coalesce(current_setting('quality.full', true), '') = 'on' AS full_build \gset
@@ -159,7 +160,7 @@ COMMIT;
 BEGIN;
 CREATE TEMP TABLE changed ON COMMIT DROP AS
   SELECT r.project, r.record_id FROM records r LEFT JOIN quality.facts f ON f.project = r.project AND f.tender_id = r.record_id
-  WHERE (r.project = 'eprocure-tenders' OR (r.project LIKE 'gepnic-%' AND r.project NOT LIKE '%-plan'))
+  WHERE (r.project = 'eprocure-tenders' OR (r.project LIKE 'gepnic-%' AND r.project NOT LIKE '%-plan' AND r.project NOT LIKE '%-open'))
     AND (f.tender_id IS NULL OR r.scraped_at > f.scraped_at);
 DELETE FROM quality.facts f USING changed c WHERE f.project = c.project AND f.tender_id = c.record_id;
 INSERT INTO quality.facts SELECT s.* FROM quality.facts_source s JOIN changed c ON c.project = s.project AND c.record_id = s.tender_id;

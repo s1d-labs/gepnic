@@ -148,3 +148,30 @@ def test_scrapes_traffic_throttle_and_adjustments_are_gepnic_only(client, clean,
     t = login.get("/gepnic/api/throttle?hours=1").json()
     assert [s["project"] for s in t["sources"]] == ["gepnic-wbtenders"] and t["sources"][0]["caps"][-1][1] == 24
     assert "sources" in login.get("/gepnic/api/traffic").json() and login.get("/gepnic/api/traffic?minutes=60").json()["bucket"] == 1
+
+
+def test_saved_per_minute_counts_gepnic_only(client, clean, login, monkeypatch):
+    from gepnic_app import scrapes
+    monkeypatch.setitem(scrapes._cache, "data", None)
+    monkeypatch.setitem(scrapes._slow, "at", 0.0)
+    with db.conn() as c:
+        for i, (project, n) in enumerate((("gepnic-wbtenders", 50), ("eprocure-tenders", 20), ("mca-companies", 9000)), 1):
+            c.execute("INSERT INTO projects (name) VALUES (%s)", (project,))
+            c.execute("INSERT INTO runs (project, repository, gh_run_id, job_index, auth_kind, state) VALUES (%s, 'r/x', '1', 0, 'oidc', 'finished')", (project,))
+            c.execute("INSERT INTO batches (run_id, project, records) VALUES (%s, %s, %s)", (i, project, n))
+            c.execute("INSERT INTO record_counts (project, n) VALUES (%s, %s)", (project, n))
+        t = scrapes.build(c)["totals"]
+    assert (t["rate_5m"], t["rate_10m"], t["records"]) == (14.0, 7.0, 70)
+
+
+def test_a_raise_of_the_cap_is_shown_as_one(client, clean, login):
+    from gepnic_app import scrapes
+    with db.conn() as c:
+        c.execute("""INSERT INTO projects (name, settings) VALUES ('gepnic-tntenders', '{"adaptive": {"max_windows": 24}}')""")
+        c.execute("""INSERT INTO adjustments (project, threads_from, threads_to, claimed_from, claimed_to, reason) VALUES
+                     ('gepnic-tntenders', 4, 4, 20, 20, '5 healthy minutes at the cap (0.9 s per request): item cap 20 -> 24')""")
+        scrapes._thist.clear()
+        s = scrapes.throttle_history(c, 2)["sources"][0]
+    scrapes._thist.clear()
+    assert [e[1] for e in s["events"]] == ["raise"] and s["caps"][-1][1] == 24 and s["steps"] == []
+    assert scrapes._kind("10 healthy minutes at the cap (0.9 s per request): window cap 20 -> 24") == "raise"      # as the hub wrote it before

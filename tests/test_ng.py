@@ -104,3 +104,25 @@ def test_tender_item_from_the_classic_front_end_fails_clearly():
     C = client({})
     with pytest.raises(RuntimeError, match="classic front end"):
         ot.run_tender(FakeHub(), C, {"key": "t-x", "payload": {"tender_id": "x", "view_link": "http://old"}})
+
+
+def test_an_organisation_list_without_its_total_is_not_complete():
+    C = client({"rightmenu/tenders-organisation-list": [(200, {"tenderOrganisationDTO": [{"orgName": "PWD", "orgCount": 4, "actualOrgId": "p"}] * ng.PAGE})]})
+    with pytest.raises(RuntimeError, match="without a total"):
+        C.organisations()
+
+
+def test_a_poll_that_reads_no_tenders_fails():
+    """An answer without organisations, or a list whose rows are not recognised, is not a day without tenders."""
+    seed = lambda p, items: {"added": len(items)}
+    for script in ({"rightmenu/tenders-organisation-list": [(200, {})]},
+                   {"rightmenu/tenders-organisation-list": [(200, {"tendersCount": 1, "tenderOrganisationDTO": [{"orgName": "PWD", "orgCount": 4, "actualOrgId": "p"}]})],
+                    "rightmenu/tender-list-by-organisation": [(200, [])]}):
+        with pytest.raises(RuntimeError, match="no active tenders"):
+            ot.run_poll(FakeHub(), client(script), {"key": "poll-2026-12-10"}, seed, "p")
+
+    class Classic:
+        def get(self, url):
+            return type("R", (), {"content": b"<html>maintenance</html>", "text": "<html>maintenance</html>"})()
+    with pytest.raises(RuntimeError, match="no active tenders at 0 organisations"):
+        ot.run_poll(FakeHub(), Classic(), {"key": "poll-2026-12-10"}, seed, "p")

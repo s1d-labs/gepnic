@@ -111,6 +111,8 @@ class Ng:
             rows = d.get("tenderOrganisationDTO") or []
             out += [{"org": o.get("orgName", ""), "count": int(o.get("orgCount") or 0), "org_id": o["actualOrgId"]} for o in rows]
             offset += len(rows)
+            if rows and not d.get("tendersCount"):
+                raise RuntimeError(f"the portal listed {len(rows)} organisations without a total")
             if not rows or offset >= int(d.get("tendersCount") or 0):
                 return out
 

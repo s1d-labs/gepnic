@@ -105,3 +105,12 @@ def test_stage_ticks_and_date_flags():
     flags = parsing.date_flags("2019_X_1_1", {"published_date": "10-Jan-2026 10:00 AM", "bid_submission_end_date": "29-Feb-2019", "bid_opening_date": "30-Feb-2019"})
     assert "year_far:published_date" in flags and "impossible_date:bid_opening_date" in flags
     assert parsing.date_flags("2024_X_1_1", {"published_date": "10-Mar-2024", "bid_submission_end_date": "01-Mar-2024"}) == ["closes_before_publish"]
+
+
+def test_an_award_in_another_currency_has_no_rupee_sum():
+    award = lambda cur, value: parsing.parse_tender("2025_X_1_1", "1", "x", {}, "", "", bid_page([], [("Acme GmbH", value)]).replace(
+        "<td>INR</td>", f"<td>{cur}</td>").replace("INR\u00a02,700,000", ""), [])[0]
+    f = award("USD", "50,000.00")
+    assert f["winners"] == ["Acme GmbH"] and f["awarded_value_sum"] is None and f["awarded_value"] == ""      # was 0 rupees
+    assert award("INR", "see the file")["awarded_value_sum"] is None
+    assert award("INR", "50,000.00")["awarded_value_sum"] == 50000.0 and award("INR", "0.00")["awarded_value_sum"] == 0

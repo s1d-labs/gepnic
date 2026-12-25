@@ -89,6 +89,8 @@ def main():
     ap.add_argument("--from", dest="date_from", default="01/01/2000")
     ap.add_argument("--to", dest="date_to", default="31/12/2030")
     a = ap.parse_args()
+    u = urllib.parse.urlsplit(a.base)
+    so.portal.APP, so.portal.ORIGIN = a.base, f"{u.scheme}://{u.netloc}"      # the next-page links are built from these
     if a.cmd == "form":
         s = requests.Session()
         html = s.get(f"{a.base}?page=WebTenderStatusLists&service=page", headers={"User-Agent": so.USER_AGENT}, timeout=30).text
