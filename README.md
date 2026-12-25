@@ -97,4 +97,11 @@ The first repo to use a project name owns it; other repos get a 403 for it.
 
 ## Develop
 
-`pip install -r requirements.txt pytest && pytest` (no network in the tests).
+Two test suites, run one after the other (a plain `pytest` in the root collects both and stops on two files of the same name). The
+tests use no network, and the workflow `Tests` runs both on every pull request and on pushes to main.
+
+```
+pip install -r requirements.txt -r app/requirements.txt pytest httpx pgserver "scrape-hub-client @ git+https://github.com/s1d-labs/runner@sdk-stable#subdirectory=sdk"
+python -m pytest tests
+cd app && python -m pytest tests
+```

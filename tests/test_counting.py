@@ -13,9 +13,6 @@ def page(body):
 
 def test_total_records_from_the_footer():
     assert counting.parse_total(page('<table id="tabList"><tr><td class="list_footer">Total records: 3,592</td></tr></table>')) == 3592
-
-
-def test_total_records_footer_plain_number():
     assert counting.parse_total(page('<table id="tabList"></table><td class="list_footer">Total records: 41</td>')) == 41
 
 
