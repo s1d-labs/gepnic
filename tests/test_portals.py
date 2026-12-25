@@ -94,3 +94,22 @@ def test_tender_bundle_ranges_point_at_each_file():
         assert tar[off:off + size] == data                      # what a Range request for that slice returns
         assert documents.bundle_member(tar, name) == data      # and the tar is a normal tar
     assert len(tar) < sum(len(d) for _, d in files) + 512 * 12
+
+
+def test_plan_of_the_hub_stops_on_an_error_and_takes_an_empty_queue_as_done(as_portal, monkeypatch):
+    """A portal whose queue could not be read must not look like a finished one: the workflow would end its chain."""
+    import assign
+    import scrape_hub_client
+    ps = assign.portals("wbtenders.gov.in,sikkimtender.gov.in")
+    monkeypatch.setenv("PORTAL", "eprocure.gov.in")
+    monkeypatch.setattr(scrape_hub_client, "list_queue", lambda project, status: [
+        {"key": "a", "attempts": 1, "payload": {"expected": 7}}] if (project, status) == ("gepnic-wbtenders", "pending") else [])
+    assert assign.hub_plan(ps, "crawl", 1, 8)["left"] == {"wbtenders.gov.in": 7}
+
+    def refuse(project, status):
+        if project == "gepnic-sikkimtender":
+            raise scrape_hub_client.HubRejected("hub rejected: 403", 403)
+        return []
+    monkeypatch.setattr(scrape_hub_client, "list_queue", refuse)
+    with pytest.raises(scrape_hub_client.HubRejected):
+        assign.hub_plan(ps, "crawl", 1, 8)

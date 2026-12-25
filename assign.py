@@ -67,11 +67,9 @@ def hub_remaining(ps, stage):
         os.environ["PORTAL"] = p["portal"]
         importlib.reload(portal)
         project = portal.PLAN if stage == "count" else portal.TENDERS
-        try:
-            items = list_queue(project, "pending") + list_queue(project, "claimed") + \
-                [i for i in list_queue(project, "failed") if i.get("attempts", 0) < 40]
-        except Exception:      # project not created yet (not seeded): nothing to do there
-            items = []
+        # an error stops the plan: a project that is not seeded yet answers with an empty queue, so an error never means "no work"
+        items = list_queue(project, "pending") + list_queue(project, "claimed") + \
+            [i for i in list_queue(project, "failed") if i.get("attempts", 0) < 40]
         out[p["portal"]] = len(items) if stage == "count" else sum(int(i["payload"].get("expected") or 0) or 1 for i in items)
     return out
 
