@@ -49,7 +49,12 @@ def handle(hub, item, retries):
     """Count one window. Returns (status, error, count)."""
     p = item["payload"]
     org_id, name, frm, to, chunk_max = p["org_id"], p["org_name"], p["from_date"], p["to_date"], p.get("chunk_max", 1200)
-    if not label_matches(org_id, name):
+    try:
+        ok = label_matches(org_id, name)
+    except Exception as e:
+        hub.block()
+        return "failed", f"could not read the portal's organisation list ({type(e).__name__})", 0
+    if not ok:
         hub.block()
         return "failed", f"portal id {org_id} now points elsewhere; reseed needed", 0
     try:
@@ -74,7 +79,7 @@ def should_idle(hub, index):
     return bool(s.get("paused")) or index >= int(s.get("threads", 4))
 
 
-ALL_DONE = threading.Event()   # set when a worker finds the queue empty, so workers sitting out (above the threads setting) stop too
+ALL_DONE = threading.Event()   # set when a worker finds the queue empty or stops on an error, so workers sitting out (above the threads setting) stop too
 
 
 def worker(hub, args, deadline, counter, seen, lock, index=0):
@@ -100,11 +105,23 @@ def worker(hub, args, deadline, counter, seen, lock, index=0):
             continue
         idle_since = None
         item = items[0]
-        status, error, n = handle(hub, item, args.retries)
+        try:
+            status, error, n = handle(hub, item, args.retries)
+        except Exception as e:                # e.g. the hub refused the new queue items: the window is counted again later
+            status, error, n = "failed", f"{type(e).__name__}: {str(e)[:150]}", 0
         sync_metrics(hub, seen, lock)
         hub.complete([item["key"]], status, error=error, fetched=n)
         with lock:
             counter[0] += 1
+
+
+def run(errors, *args):
+    """A worker thread. An error that ends it (the hub does not answer) ends the run, as in crawl.py: main() raises it."""
+    try:
+        worker(*args)
+    except Exception as e:
+        errors.append(e)
+        ALL_DONE.set()
 
 
 def main():
@@ -120,11 +137,13 @@ def main():
     deadline = time.time() + args.max_hours * 3600
     hub = HubClient(PLAN, args.job_index, args.total_jobs, note="counting windows")
     hub.settings["threads"] = 4   # until the hub's setting arrives
-    counter, seen, lock = [0], {}, threading.Lock()
+    counter, seen, lock, errors = [0], {}, threading.Lock(), []
     try:
-        ts = [threading.Thread(target=worker, args=(hub, args, deadline, counter, seen, lock, i), daemon=True) for i in range(args.workers)]
+        ts = [threading.Thread(target=run, args=(errors, hub, args, deadline, counter, seen, lock, i), daemon=True) for i in range(args.workers)]
         [t.start() for t in ts]
         [t.join() for t in ts]
+        if errors:
+            raise errors[0]
         hub.close("finished", f"{counter[0]} windows counted")
     except BaseException as e:
         hub.close("failed", f"{type(e).__name__}: {e}"[:200])
