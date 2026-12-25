@@ -405,7 +405,7 @@ def _kind(reason):
         return "down"
     if r.startswith("choked at"):
         return "choke"
-    if r.startswith("10 healthy minutes"):
+    if re.match(r"\d+ healthy minutes", r):
         return "raise"
     if "restored to" in r:
         return "restore"

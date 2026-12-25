@@ -162,3 +162,16 @@ def test_saved_per_minute_counts_gepnic_only(client, clean, login, monkeypatch):
             c.execute("INSERT INTO record_counts (project, n) VALUES (%s, %s)", (project, n))
         t = scrapes.build(c)["totals"]
     assert (t["rate_5m"], t["rate_10m"], t["records"]) == (14.0, 7.0, 70)
+
+
+def test_a_raise_of_the_cap_is_shown_as_one(client, clean, login):
+    from gepnic_app import scrapes
+    with db.conn() as c:
+        c.execute("""INSERT INTO projects (name, settings) VALUES ('gepnic-tntenders', '{"adaptive": {"max_windows": 24}}')""")
+        c.execute("""INSERT INTO adjustments (project, threads_from, threads_to, claimed_from, claimed_to, reason) VALUES
+                     ('gepnic-tntenders', 4, 4, 20, 20, '5 healthy minutes at the cap (0.9 s per request): item cap 20 -> 24')""")
+        scrapes._thist.clear()
+        s = scrapes.throttle_history(c, 2)["sources"][0]
+    scrapes._thist.clear()
+    assert [e[1] for e in s["events"]] == ["raise"] and s["caps"][-1][1] == 24 and s["steps"] == []
+    assert scrapes._kind("10 healthy minutes at the cap (0.9 s per request): window cap 20 -> 24") == "raise"      # as the hub wrote it before
