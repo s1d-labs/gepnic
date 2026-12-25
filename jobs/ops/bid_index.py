@@ -102,6 +102,8 @@ class Ids:
         self.new_bidders = []
 
     def project(self, w, p):
+        """The pid of a project; an ng project has the pid of its portal's classic project."""
+        p = next((c for ng, code, c in fleet.ng_links() if ng == p and code is None), p)
         if p not in self.pid:
             self.pid[p] = max(self.pid.values(), default=0) + 1
             w.execute("INSERT INTO eprocure.bid_projects VALUES (%s,%s)", (self.pid[p], p))
@@ -129,14 +131,16 @@ class Ids:
 
 READ = """SELECT record_id, d->'bids', d->'fields'->'winners', d->'fields'->>'winner_bidder_name', d->'fields'->>'l1_bidder_name',
                  d->'outcomes'->'awarded_list'
-          FROM (SELECT record_id, data->'details' AS d FROM records WHERE project=%s AND record_id BETWEEN %s AND %s
-                AND NOT EXISTS (SELECT 1 FROM records n WHERE n.project = {ng} AND n.record_id = records.record_id)) x"""
+          FROM (SELECT record_id, data->'details' AS d FROM records WHERE project=%s AND record_id BETWEEN %s AND %s) x"""
+# READ, Ids.project, projects, rows_for and write are also used by the nightly job on advance-5 (~/setup/advance-5/bid_index_refresh.py)
 
 
 def read_sql(project, by_list=False):
     """READ for one project, without the tenders that its ng project holds too (the ng project itself has none)."""
     ng = fleet.ng_project(project)
-    q = READ.replace("{ng}", "'" + ng + "'" if ng else "NULL")
+    q = READ
+    if ng:
+        q = q.replace(") x", f" AND NOT EXISTS (SELECT 1 FROM records n WHERE n.project = '{ng}' AND n.record_id = records.record_id)) x")
     return q.replace("record_id BETWEEN %s AND %s", "record_id = ANY(%s)") if by_list else q
 
 

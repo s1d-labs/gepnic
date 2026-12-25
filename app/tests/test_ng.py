@@ -81,5 +81,15 @@ def test_bid_index_counts_a_tender_once_with_its_latest_bids(client, clean, monk
     assert rows() == want
     bi.build()                                                          # a full build gives the same as the refresh
     assert rows() == want
+
+    # the nightly job on advance-5 has its own loop over READ and Ids.project: the same result
+    c, w = bi.connect(), bi.connect()
+    ids = bi.Ids(c)
+    pid, project = ids.project(w, "gepnic-uktenders-ng"), "gepnic-uktenders-ng"
+    w.execute("DELETE FROM eprocure.bid_index WHERE pid=%s AND tender_id = ANY(%s)", (pid, [TID]))
+    got = [r for x in c.execute(bi.READ.replace("record_id BETWEEN %s AND %s", "record_id = ANY(%s)"), (project, [TID])) for r in bi.rows_for(w, ids, pid, *x)]
+    bi.write(w, ids, got)
+    c.close(), w.close()
+    assert rows() == want
     with db.conn() as c:
         assert dict(c.execute("SELECT tenders, wins FROM eprocure.bidder_stats").fetchone()) == {"tenders": 2, "wins": 1}
