@@ -5,6 +5,7 @@ of work on that source (count, crawl). Projects say where they belong in setting
 that the name decides:
   gepnic-<slug>        -> family gepnic,  source <slug>, stage crawl
   gepnic-<slug>-plan   -> family gepnic,  source <slug>, stage count
+  gepnic-<slug>-ng     -> family gepnic,  source <slug>, stage ng     (the portal's new front end; gepnic-eprocure-ng: family eprocure)
   <family>-<rest>      -> family <family>, source <family>, stage <rest>   (eprocure-tenders, eprocure-plan, ...)
   <name>               -> family <name>,   source <name>,  stage main
 Only GePNIC's own projects are shown here (GEPNIC_FAMILIES).
@@ -55,10 +56,12 @@ _slow = {"at": 0.0, "records": {}, "missing_docs": {}}
 def place(name, settings):
     """(family, source, stage) of a project."""
     s = settings or {}
-    if s.get("family"):
+    if s.get("family") and (s.get("source") or not name.startswith("gepnic-")):     # the setup of gepnic2.py cannot name a source
         return s["family"], s.get("source") or s["family"], s.get("stage") or "main"
     if name.startswith("gepnic-"):
         rest = name[len("gepnic-"):]
+        if rest.endswith("-ng"):
+            return ("eprocure", "eprocure", "ng") if rest == "eprocure-ng" else ("gepnic", rest[:-len("-ng")], "ng")
         return ("gepnic", rest[:-len("-plan")], "count") if rest.endswith("-plan") else ("gepnic", rest, "crawl")
     if "-" in name:
         fam, rest = name.split("-", 1)

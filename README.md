@@ -8,6 +8,7 @@ requests and hosts, and knows nothing about tenders.
   [s1d-labs/runner](https://github.com/s1d-labs/runner) checks this repo out at `main` for every pooled run.
 - `pool_task.py`: the pool's entry point (checks the portal, then starts `crawl.py` or `count.py`, or `gepnic2.py` for a GePNIC 2.0 portal).
 - `gepnic2.py`, `gepnic2_setup.py`: GePNIC 2.0 portals (PMGSY, Manipur) through their JSON API: tenders, bids, financial ranks and awards.
+  Also the portals of the classic crawl, from their new front end (`gepnic2_map.py`, `gepnic2_count.py`, `docs/GEPNIC2-ALL-PORTALS.md`).
 - `pool_settings.py`: each project's pool settings (task, target, env, probe) for the hub.
 - `probe_settings.py`: the health checks the hub runs for GePNIC (`POST /api/families/gepnic/probes`).
 - `app/`: the GePNIC app (`gepnic_app`, FastAPI): the pages under `/gepnic/` (overview, portals, data and quality, tender lookup,

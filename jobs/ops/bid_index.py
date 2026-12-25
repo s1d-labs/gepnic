@@ -10,6 +10,9 @@ Tables (schema eprocure, owned by postgres, readable by scrape_hub):
   bid_projects, bid_statuses   small lookups for pid and status_id
   bid_index_meta               build cursor and the refresh watermark
 
+A portal's tenders from its new front end (project gepnic-<slug>-ng, gepnic2.py) go under the pid of its classic project, and replace
+the rows of the classic record of the same tender: one tender is counted once, with its latest bids.
+
 Gentle on the database: reads `records` in primary-key batches (ids by index, then the batch's rows), one short transaction per batch,
 pausing between batches; the rows of a batch and the cursor are committed together, so an interrupted build resumes exactly.
 Refresh re-reads only tenders whose scraped_at moved past the watermark (index records_scraped_at, created by `init`).
@@ -21,11 +24,15 @@ Run as postgres from /opt/gepnic (the hub venv has psycopg):
   sudo -u postgres .venv/bin/python jobs/ops/bid_index.py search emudhra [--json]
 """
 import json
+import os
 import re
 import sys
 import time
 
 import psycopg
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "app"))
+from gepnic_app import fleet  # noqa: E402
 
 BATCH, PAUSE = 2000, 0.25
 DSN = "dbname=scrape_hub"
@@ -95,6 +102,8 @@ class Ids:
         self.new_bidders = []
 
     def project(self, w, p):
+        """The pid of a project; an ng project has the pid of its portal's classic project."""
+        p = next((c for ng, code, c in fleet.ng_links() if ng == p and code is None), p)
         if p not in self.pid:
             self.pid[p] = max(self.pid.values(), default=0) + 1
             w.execute("INSERT INTO eprocure.bid_projects VALUES (%s,%s)", (self.pid[p], p))
@@ -123,6 +132,16 @@ class Ids:
 READ = """SELECT record_id, d->'bids', d->'fields'->'winners', d->'fields'->>'winner_bidder_name', d->'fields'->>'l1_bidder_name',
                  d->'outcomes'->'awarded_list'
           FROM (SELECT record_id, data->'details' AS d FROM records WHERE project=%s AND record_id BETWEEN %s AND %s) x"""
+# READ, Ids.project, projects, rows_for and write are also used by the nightly job on advance-5 (~/setup/advance-5/bid_index_refresh.py)
+
+
+def read_sql(project, by_list=False):
+    """READ for one project, without the tenders that its ng project holds too (the ng project itself has none)."""
+    ng = fleet.ng_project(project)
+    q = READ
+    if ng:
+        q = q.replace(") x", f" AND NOT EXISTS (SELECT 1 FROM records n WHERE n.project = '{ng}' AND n.record_id = records.record_id)) x")
+    return q.replace("record_id BETWEEN %s AND %s", "record_id = ANY(%s)") if by_list else q
 
 
 def rows_for(w, ids, pid, rid, bids, winners, winner, l1, awarded):
@@ -175,10 +194,9 @@ def write(w, ids, rows, cursor_kv=None):
 
 
 def index_tenders(c, w, ids, project, lo, hi):
-    pid = ids.project(w, project)
     rows = []
-    for rid, bids, winners, winner, l1, awarded in c.execute(READ, (project, lo, hi)):
-        rows += rows_for(w, ids, pid, rid, bids, winners, winner, l1, awarded)
+    for rid, bids, winners, winner, l1, awarded in c.execute(read_sql(project), (project, lo, hi)):
+        rows += rows_for(w, ids, ids.project(w, fleet.home_project(project, rid)), rid, bids, winners, winner, l1, awarded)
     return rows
 
 
@@ -278,10 +296,12 @@ def refresh():
             by_p.setdefault(p, []).append(r)
         with w.transaction():
             for p, rids in by_p.items():
-                pid = ids.project(w, p)
-                w.execute("DELETE FROM eprocure.bid_index WHERE pid=%s AND tender_id = ANY(%s)", (pid, rids))
-                for rid, bids, winners, winner, l1, awarded in c.execute(READ.replace("record_id BETWEEN %s AND %s", "record_id = ANY(%s)"), (p, rids)):
-                    rows += rows_for(w, ids, pid, rid, bids, winners, winner, l1, awarded)
+                kept = c.execute(read_sql(p, by_list=True), (p, rids)).fetchall()       # a classic record that ng replaced is left out
+                pids = {r[0]: ids.project(w, fleet.home_project(p, r[0])) for r in kept}
+                for pid in set(pids.values()):
+                    w.execute("DELETE FROM eprocure.bid_index WHERE pid=%s AND tender_id = ANY(%s)", (pid, [r for r, x in pids.items() if x == pid]))
+                for rid, bids, winners, winner, l1, awarded in kept:
+                    rows += rows_for(w, ids, pids[rid], rid, bids, winners, winner, l1, awarded)
             write(w, ids, rows)
         time.sleep(PAUSE)
     finish(w)
@@ -295,7 +315,10 @@ SEARCH = """SELECT p.project, i.tender_id, i.bidder_name, s.status, i.flags, i.a
                    coalesce(r.data->'details'->'fields'->>'stage', r.data->'list'->>'stage'),
                    r.data->'details'->'fields'->'winners', r.data->'details'->'fields'->>'bids_count'
             FROM eprocure.bid_index i JOIN eprocure.bid_projects p USING (pid) LEFT JOIN eprocure.bid_statuses s USING (status_id)
-            JOIN records r ON r.project = p.project AND r.record_id = i.tender_id
+            JOIN LATERAL (SELECT data FROM records WHERE record_id = i.tender_id
+                          AND project IN (p.project, (SELECT ng FROM unnest(%s::text[], %s::text[], %s::text[]) AS m(ng, code, classic)
+                                                      WHERE classic = p.project LIMIT 1))
+                          ORDER BY project LIKE '%%-ng' DESC LIMIT 1) r ON true
             WHERE i.bidder_id = ANY(%s) ORDER BY i.tender_id"""
 
 
@@ -305,7 +328,7 @@ def search(text, as_json=False):
     who = c.execute("""SELECT b.bidder_id, b.name, st.tenders, st.wins FROM eprocure.bidders b LEFT JOIN eprocure.bidder_stats st USING (bidder_id)
                        WHERE b.key LIKE %s ORDER BY st.tenders DESC NULLS LAST""", (f"%{k}%",)).fetchall()
     out = [dict(zip(("project", "tender_id", "bidder_name", "status", "flags", "awarded_value", "organisation", "title", "tender_value",
-                     "published", "stage", "winners", "bids"), r)) for r in c.execute(SEARCH, ([w[0] for w in who],))] if who else []
+                     "published", "stage", "winners", "bids"), r)) for r in c.execute(SEARCH, (*map(list, zip(*fleet.ng_links())), [w[0] for w in who]))] if who else []
     if as_json:
         print(json.dumps({"bidders": [dict(zip(("bidder_id", "name", "tenders", "wins"), w)) for w in who], "bids": out}, default=str))
         return

@@ -167,7 +167,9 @@ def tender_page(request: Request):
 @app.get("/gepnic/api/tender", dependencies=[Depends(hubauth.need_user)])
 def tender_lookup(q: str = "", project: str = ""):
     """Find a stored tender by the start of its id (e.g. 2025_DRDO_875304) and return what the hub holds about it: the parsed
-    fields, the document lists parsed from the details page, and the status of every document file that was downloaded."""
+    fields, the document lists parsed from the details page, and the status of every document file that was downloaded.
+    A portal's records from the new front end are in their own project (fleet.ng_project): both are searched, the later record gives the
+    fields, and the documents of both are listed."""
     q = q.strip()[:80]
     if len(q) < 4:
         return JSONResponse({"matches": [], "tender": None})
@@ -176,18 +178,23 @@ def tender_lookup(q: str = "", project: str = ""):
             row = c.execute("SELECT name FROM projects WHERE name LIKE %s ORDER BY created_at LIMIT 1", ("%tenders",)).fetchone()
             project = row["name"] if row else ""
         like = q.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_") + "%"
-        ids = [r["record_id"] for r in c.execute("SELECT record_id FROM records WHERE project=%s AND record_id LIKE %s ORDER BY record_id LIMIT 20", (project, like)).fetchall()]
+        places = [p for p in (project, fleet.ng_project(project)) if p]
+        ids = sorted({r["record_id"] for p in places for r in c.execute(
+            "SELECT record_id FROM records WHERE project=%s AND record_id LIKE %s ORDER BY record_id LIMIT 20", (p, like)).fetchall()})[:20]
         tender = None
         if ids:
             rid = q if q in ids else ids[0]
-            row = c.execute("SELECT record_id, data, scraped_at FROM records WHERE project=%s AND record_id=%s", (project, rid)).fetchone()
+            rows = c.execute("""SELECT project, record_id, data, scraped_at FROM records WHERE project = ANY(%s) AND record_id=%s
+                                ORDER BY project LIKE '%%-ng' DESC, scraped_at DESC""", (places, rid)).fetchall()
+            row = rows[0]
             d = row["data"] or {}
+            docs = [x for r in rows for x in ((r["data"] or {}).get("details") or {}).get("documents") or []]
             det = d.get("details") or {}
             f = det.get("fields") or {}
             keep = ("tender_title", "tender_ref_no", "tender_type", "tender_category", "published_date", "bid_opening_date", "tender_value", "emd_amount", "stage", "location")
-            tender = {"record_id": row["record_id"], "org_name": d.get("org_name"), "scraped_at": row["scraped_at"], "pages_key": det.get("pages_key"),
+            tender = {"record_id": row["record_id"], "stored_in": [r["project"] for r in rows], "org_name": d.get("org_name"), "scraped_at": row["scraped_at"], "pages_key": det.get("pages_key"),
                       "fields": {k: f.get(k) for k in keep if f.get(k) not in (None, "")}, "sections": det.get("sections"),
-                      "documents": [{k: x.get(k) for k in ("name", "kind", "status", "bytes", "content_type", "reason", "key")} for x in (det.get("documents") or [])]}
+                      "documents": [{k: x.get(k) for k in ("name", "kind", "status", "bytes", "content_type", "reason", "key")} for x in docs]}
     return JSONResponse(json.loads(json.dumps({"project": project, "matches": ids, "tender": tender}, default=_iso)))
 
 IST_NIGHT = "extract(hour FROM (at AT TIME ZONE 'Asia/Kolkata')) < 7"     # 00:00-07:00 in India: the portals' quiet hours

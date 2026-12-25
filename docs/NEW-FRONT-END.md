@@ -94,8 +94,9 @@ A session starts with `GET home/getToken` (cookie `JSESSIONID`). Each list call 
 
 ## Not done
 
-- **Documents:** the record lists the NIT and work-item documents with `status: "not_fetched"`. The download call of the new front end is not known.
-- **Tender status and results of tenders (AOC):** these lists also need a captcha. Their calls are not known, so the status crawl cannot read the new front end yet.
+- **Documents:** an open tender's record lists the NIT and work-item documents with `status: "not_fetched"`. `gepnic2.py` downloads the
+  files of a closed tender's summary (docs/GEPNIC2-ALL-PORTALS.md); `open_tenders.py` does not use that call.
+- **Tender status and results of tenders (AOC):** done in `gepnic2.py` (December 2026).
 - **MIS reports** at `gepnicreports.gov.in/eprocreports/<state>/`: the site did not answer on 2026-12-10.
 - **Portals not in the registry:** 33 PMGSY tender portals (`pmgsytenders*.gov.in`, `*.nic.in`) run the same new front end. `pmgsytenders.gov.in` answered `home/getToken` with HTTP 200. No family collects their tender pages. Their awards are already in the hub from PMGSY OMMAS (`contractor-registration-pmgsy-agreements`).
 - **Other portals:** only uktenders was tested live. The 6 portals with HTTP 403 stay stopped (the lab rule).

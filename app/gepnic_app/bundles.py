@@ -28,7 +28,7 @@ import zipfile
 from collections import deque
 from concurrent.futures import ThreadPoolExecutor
 
-from . import config
+from . import config, fleet
 
 SLUG_RE = re.compile(r"^[a-z0-9][a-z0-9-]{1,62}$")
 TENDER_RE = re.compile(r"(?:\b([a-z0-9][a-z0-9-]{2,63}):)?\b(\d{4}_[A-Za-z0-9&.-]+_\d+_\d+)\b")
@@ -104,7 +104,7 @@ def resolve(c, entries, with_data=False):
     found, missing = [], []
     for e in entries:
         proj, _, tid = e.rpartition(":")
-        hits = [r for r in by_id.get(tid, []) if not proj or r["project"] == proj]
+        hits = [r for r in by_id.get(tid, []) if not proj or r["project"] in (proj, fleet.ng_project(proj))]      # classic and new front end
         if not hits:
             missing.append(e)
         for r in sorted(hits, key=lambda r: r["project"]):
@@ -192,6 +192,9 @@ def tender_files(storage, store: str, data: dict, include: dict):
                 for name in ("status", "details", "summary"):
                     if pages.get(name):
                         files.append((f"pages/{name}.html", pages[name].encode("utf-8"), "portal page"))
+                for name in ("tender-info-details", "get-tender-summary-list"):         # new front end: the portal's two JSON answers
+                    if pages.get(name):
+                        files.append((f"pages/{name}.json", json.dumps(pages[name], ensure_ascii=False, indent=1).encode("utf-8"), "portal answer"))
         except (KeyError, tarfile.TarError, OSError, ValueError) as e:
             notes.append(f"portal pages: could not be read ({type(e).__name__})")
     if include.get("documents"):

@@ -1,0 +1,46 @@
+name: gepnic2 refresh
+
+# Keeps the GePNIC 2.0 projects up to date: queues one search per portal and tender stage over the last DAYS days. The portals filter on
+# the date of the stage, so every tender that reached a new stage in that time is fetched again, and no other. The windows of two runs
+# overlap; a tender that is stored at the same stage stays "done" in the queue, so an overlap costs only list pages.
+# NOT SCHEDULED: the owner switches it on after the first full run, by removing the comment signs of the first two lines below.
+on:
+  # schedule:
+  #   - cron: "17 21 * * 6"        # Sunday 02:47 in India
+  #     # a scheduled run uses the defaults in the step below
+  workflow_dispatch:
+    inputs:
+      portals:
+        description: "ng = the portals of the classic crawl; or comma-separated portals; empty = PMGSY and Manipur"
+        default: "ng"
+      days:
+        description: "Days back from today"
+        default: "10"
+      dry_run:
+        description: "Only print what would be queued"
+        type: boolean
+        default: true
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests "scrape-hub-client @ git+https://github.com/s1d-labs/runner@sdk-stable#subdirectory=sdk"
+      - env:
+          PORTALS: ${{ github.event_name == 'schedule' && 'ng' || inputs.portals }}
+          DAYS: ${{ inputs.days || '10' }}
+          DRY: ${{ inputs.dry_run }}
+          SCRAPE_HUB_URL: https://scrape.s1d.me
+        run: |
+          args=(--portals "$PORTALS" --days "$DAYS")
+          [ "$DRY" = true ] && args+=(--dry-run)
+          python gepnic2_setup.py "${args[@]}"

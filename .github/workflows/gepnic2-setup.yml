@@ -1,19 +1,26 @@
 name: gepnic2 setup
 
-# GePNIC 2.0 portals (pmgsytenders.gov.in, manipurtenders.gov.in): registers their projects and health checks, writes their pool
+# GePNIC 2.0 portals (pmgsytenders.gov.in, manipurtenders.gov.in; with portals = "ng" the portals of the classic crawl, read from their
+# new front end into gepnic-<slug>-ng: docs/GEPNIC2-ALL-PORTALS.md): registers their projects and health checks, writes their pool
 # settings and queues one search per tender stage (gepnic2_setup.py --setup). The hub's pool runs the searches and tenders. Queue
 # items that exist are kept, so running it again is safe; a run on a later day fetches only the tenders that changed stage.
 on:
   workflow_dispatch:
     inputs:
       portals:
-        description: "Comma-separated portals (empty = every GePNIC 2.0 portal)"
+        description: "Comma-separated portals; ng = the portals of the classic crawl, smallest first; empty = PMGSY and Manipur"
+        default: ""
+      first:
+        description: "With ng: number of the first portal in the order"
+        default: "1"
+      last:
+        description: "With ng: number of the last portal (empty = the end)"
         default: ""
       statuses:
         description: "Comma-separated tender stages (empty = all except To Be Opened)"
         default: ""
       since:
-        description: "First date of the searches, YYYY-MM-DD (empty = 2000-01-01, everything)"
+        description: "First date of the searches, YYYY-MM-DD (empty = 2026-10-20 for ng portals, 2000-01-01 for PMGSY and Manipur)"
         default: ""
       dry_run:
         description: "Only print what would be queued"
@@ -46,10 +53,14 @@ jobs:
           PORTALS: ${{ inputs.portals }}
           STATUSES: ${{ inputs.statuses }}
           SINCE: ${{ inputs.since }}
+          FIRST: ${{ inputs.first }}
+          LAST: ${{ inputs.last }}
           DRY: ${{ inputs.dry_run }}
           SCRAPE_HUB_URL: https://scrape.s1d.me
         run: |
           args=(--setup --portals "$PORTALS" --statuses "$STATUSES")
           [ -n "$SINCE" ] && args+=(--since "$SINCE")
+          [ -n "$FIRST" ] && args+=(--from "$FIRST")
+          [ -n "$LAST" ] && args+=(--to "$LAST")
           [ "$DRY" = true ] && args+=(--dry-run)
           python gepnic2_setup.py "${args[@]}"

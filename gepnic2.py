@@ -1,9 +1,15 @@
 #!/usr/bin/env python3
-"""GePNIC 2.0 portals (ui "gepnic2" in data/gepnic_portals.json): tenders from the JSON API of the new interface.
+"""Tenders from the JSON API of the new GePNIC interface (GePNIC 2.0).
 
-GePNIC 2.0 portals (pmgsytenders.gov.in, manipurtenders.gov.in) have no classic /nicgep/app pages, so crawl.py cannot read them. The
-new interface is a single-page app over a JSON API (/nggepnic_home_service). One hub project per portal, gepnic-<slug>, with two kinds
-of queue item:
+Two groups of portals in data/gepnic_portals.json:
+  ui "gepnic2"  pmgsytenders.gov.in, manipurtenders.gov.in: no classic /nicgep/app pages ever read. Hub project gepnic-<slug>.
+  "ng": true    the portals that the classic crawl read until 2026-10-25 and that moved to the new front end by December 2026. Hub
+                project gepnic-<slug>-ng, never the classic project: both use the tender id as record id and the hub replaces a record
+                with the same id, so writing here into gepnic-<slug> would delete the classic record (documents list, pages). project_of
+                is the only place that names the project, and main() refuses any other. docs/GEPNIC2-ALL-PORTALS.md.
+A portal with "ng_skip" is left out and the text says why; "ng_same_as" names the portal that serves the same tenders.
+
+The new interface is a single-page app over a JSON API (/nggepnic_home_service). Two kinds of queue item:
 
   w|<status>|<from>|<to>   one Tender Status search (one tender stage, dates from..to; the portal filters on the stage's date, not
                            the publish date: an AOC search for January 2025 returns a tender published in October 2024 and awarded
@@ -15,7 +21,9 @@ of queue item:
                            authority) and /home/get-tender-summary-list (stages, bids, financial evaluation with ranks and quoted
                            values, AOC). One record per tender, record id = the portal's tender id (e.g. 2026_WBSRD_149621_1). The raw
                            JSON goes to the bucket (gepnic2/<year>/<tender id>__<time>.json.gz). The stage is part of the key, so a
-                           tender that moves to a later stage is fetched again by the next plan and its record is replaced.
+                           tender that moves to a later stage is fetched again by the next plan and its record is replaced; the
+                           raw answers of the earlier stage stay in the bucket (details.pages_history holds their keys).
+                           `details` holds the portal's answer and the classic names beside it (gepnic2_map.py).
 
 Facts from the probe of 2026-12-16 (pmgsytenders.gov.in, through an Indian proxy; the portal answers 403 to foreign addresses):
   - No login. getToken opens the session (cookie). Page size 50 at most ("Your search criteria is not valid" above it).
@@ -25,7 +33,10 @@ Facts from the probe of 2026-12-16 (pmgsytenders.gov.in, through an Indian proxy
   - Counts per stage on 2026-12-16: To Be Opened 50,121; Technical Bid Opening 12,023; Technical Evaluation 43,932; Financial Bid
     Opening 58,184; Financial Evaluation 11,612; AOC 27,807; Retender 5,694; Cancelled 17,707; Concluded 0.
 
-    PORTAL=pmgsytenders.gov.in python gepnic2.py [--max-items N]          # pool task (pool_task.py crawl)
+Documents (env GEPNIC2_DOCS=1 in the project's pool entry; off by default): the files that the summary answer gives a code for
+(evaluation summaries, comparative chart, AOC, corrigendum). Each file costs one captcha and two requests: Api.download.
+
+    PORTAL=pmgsytenders.gov.in python gepnic2.py [--max-items N]          # pool task (pool_task.py crawl, or ng for an "ng" portal)
     PORTAL=pmgsytenders.gov.in python gepnic2.py --local [STATUS FROM TO]  # one search page and its first tender, no hub
 """
 import argparse
@@ -58,6 +69,7 @@ SEARCH_FIELDS = ["tenderId", "tenderRefNo", "keyword", "formOfContractValue", "t
                  "branchValue", "blockValue", "fromDate", "toDate"]
 # Parts of the detail answer that are the same for every tender (payment banks, fee table headers): not kept in the record.
 BOILERPLATE = ("onlineBankers", "offlinePayments", "feeHeaderDetails", "docDownBlock", "showAlertMsg")
+DOCS = os.environ.get("GEPNIC2_DOCS") == "1"
 stop = False
 
 
@@ -77,9 +89,21 @@ def registry():
 
 def portal_entry(name):
     p = registry().get(name)
-    if p is None or p.get("ui") != "gepnic2":
-        raise SystemExit(f"gepnic2: {name!r} is not a GePNIC 2.0 portal in data/gepnic_portals.json")
+    if p is None or not (p.get("ui") == "gepnic2" or p.get("ng")):
+        why = (p or {}).get("ng_skip") or (f"same tenders as {p['ng_same_as']}" if (p or {}).get("ng_same_as") else "")
+        raise SystemExit(f"gepnic2: {name!r} is not collected from the new front end" + (f": {why}" if why else ""))
     return p
+
+
+def project_of(entry):
+    """The hub project of a portal's GePNIC 2.0 tenders. An "ng" portal has classic records in gepnic-<slug> (eprocure-tenders for
+    eprocure.gov.in) under the same record ids, so it gets its own project."""
+    return f"gepnic-{slug(entry['portal'])}" + ("" if entry.get("ui") == "gepnic2" else "-ng")
+
+
+def ng_portals():
+    """The "ng" portals, fewest tenders first: a problem shows on a small portal, and most portals finish early."""
+    return sorted((p for p in registry().values() if p.get("ng")), key=lambda p: (p.get("ng_since_2026_10_20") or 0, p["portal"]))
 
 
 # ---- answers -> data (pure, tested on saved answers in tests/fixtures/gepnic2)
@@ -138,7 +162,7 @@ def facts(info, summary):
     fin = s.get("finEvalBidsList") or []
     aoc = s.get("aocDetails") or {}
     aoc_bids = s.get("aocBidsList") or []
-    l1 = next((b for b in fin if (b.get("bidRank") or "").upper() == "L1"), None)
+    l1 = next((b for b in fin if (b.get("bidRank") or "").strip().upper() in ("L1", "1")), None)      # some portals send "1"
     return {
         "tender_id": td.get("tenderId"), "reference_no": td.get("tenderRefNo"), "title": td.get("tenderTitle"),
         "work_description": work.get("workDescription"), "org_chain": td.get("orgChain"), "stage": td.get("tenderStage"),
@@ -218,22 +242,41 @@ class Api:
         body.update(tenderStatusValue=status, fromDate=frm, toDate=to, isCountRequest=first, limit=PAGE, offset=offset)
         if not first:
             return self.post("/rightmenu/tender-status-list", body)
-        sys.path.append(os.path.join(HERE, "captcha"))
+        r = self.solved("/rightmenu/tender-status-list", body)
+        if r.status_code != 200:
+            raise RuntimeError(f"tender-status-list: HTTP {r.status_code} {r.text[:150]}")
+        return r.json()
+
+    def solved(self, path, body, ok=(200,)):
+        """POST a body that needs a captcha: a new image after each refused answer."""
+        if os.path.join(HERE, "captcha") not in sys.path:
+            sys.path.append(os.path.join(HERE, "captcha"))
         import captcha_solver
         for _ in range(CAPTCHA_TRIES):
             sol = captcha_solver.solve_captcha(self.call("GET", "/captcha/generate").content)
             if not sol:
                 self.metric("captcha_unread")
                 continue
-            r = self.call("POST", "/rightmenu/tender-status-list", {**body, "captcha": sol[0]})
+            r = self.call("POST", path, {**body, "captcha": sol[0]}, ok)
             if r.status_code == 400 and "CAPTCHA" in r.text.upper():
                 self.metric("captcha_bad")
                 continue
-            if r.status_code != 200:
-                raise RuntimeError(f"tender-status-list: HTTP {r.status_code} {r.text[:150]}")
-            self.metric("captcha_ok")
-            return r.json()
+            if r.status_code == 200:
+                self.metric("captcha_ok")
+            return r
         raise RuntimeError(f"captcha not solved in {CAPTCHA_TRIES} tries")
+
+    def download(self, wid, doc):
+        """(bytes, "") of one file of a tender's summary, or (None, why) when the portal refuses it. The page's own route: the captcha
+        dialog posts to /download/document/validate, then the browser opens /download/document in the same session."""
+        r = self.solved("/download/document/validate", {"downloadId": doc.get("download_id") or wid, "docCode": doc["doc_code"], "fileName": doc["name"], "packetType": ""},
+                        ok=(200, 500))
+        if r.status_code != 200:
+            return None, f"HTTP {r.status_code} {r.text[:150]}"
+        r = self.call("GET", "/download/document", ok=(200, 404, 500))
+        if r.status_code != 200 or not r.content:
+            return None, f"HTTP {r.status_code}, {len(r.content)} bytes"
+        return r.content, ""
 
     def tender(self, wid):
         info = self.post("/home/tender-info-details", {"workItemId": wid})
@@ -269,31 +312,69 @@ def run_window(hub, api, item, seed, project):
     added = seed(project, items)["added"] if items else 0
     hub.metric("window_tenders", len(rows))
     hub.metric("tenders_queued", added)
+    if len(rows) < count * 0.98 - 5:              # tenders move between stages while the pages are read; more than that is a broken list
+        raise RuntimeError(f"the portal listed {len(rows)} of {count}")
     if len(rows) < count:
         hub.note(f"{status} {frm}..{to}: the portal listed {len(rows)} of {count}")
     return added
 
 
-def run_tender(hub, api, item, store=True):
+def record_data(portal, wid, row, info, summary, now):
+    """The hub record of one tender. `details` and `list` hold the portal's own names and the classic ones side by side."""
+    import gepnic2_map
+    details = {**trim(info), **gepnic2_map.classic_details(info, summary, row)}
+    return {"portal": portal, "source": "nggepnic_home_service", "org_name": details["fields"]["org_name"], "work_item_id": wid,
+            "list": gepnic2_map.list_row(row), "facts": facts(info, summary), "details": details, "summary": summary, "fetched_at": now}
+
+
+def run_tender(hub, api, item, store=True, docs=None):
     _, wid, _stage = item["key"].split("|", 2)
     row = item.get("payload") or {}
     info, summary = api.tender(wid)
-    f = facts(info, summary)
+    now = time.strftime("%Y%m%dT%H%M%SZ", time.gmtime())
+    data = record_data(getattr(hub, "portal", None), wid, row, info, summary, now)
+    f = data["facts"]
     tid = f["tender_id"] or row.get("tenderId")
     if not tid:
         raise RuntimeError("the answer has no tender id")
-    now =time.strftime("%Y%m%dT%H%M%SZ", time.gmtime())
-    data = {"portal": hub.portal if hasattr(hub, "portal") else None, "work_item_id": wid, "list": row, "facts": f,
-            "details": trim(info), "summary": summary, "fetched_at": now}
+    stem = f"gepnic2/{tid[:4]}/{tid}__{now}"
+    if DOCS if docs is None else docs:
+        fetch_documents(hub, api, wid, data["details"]["documents"], stem, store)
     if store:
         raw = gzip.compress(json.dumps({"tender-info-details": info, "get-tender-summary-list": summary}).encode())
-        year = (tid or "0000_")[:4]
-        data["raw_key"] = hub.upload_many([(f"gepnic2/{year}/{tid}__{now}.json.gz", raw, "application/gzip")])[0]["key"]
+        # the hub keeps the pages_key of the record it replaces in details.pages_history
+        data["raw_key"] = data["details"]["pages_key"] = hub.upload_many([(f"{stem}.json.gz", raw, "application/gzip")])[0]["key"]
     hub.record(tid, data)
     hub.metric("n_tenders")
     if f["contract_value"] is not None:
         hub.metric("n_awards")
     return data
+
+
+def fetch_documents(hub, api, wid, entries, stem, store=True):
+    """Download the tender's files with a code and set each entry's status: stored, refused (the portal has no file) or failed."""
+    import documents
+    for n, e in enumerate(entries, 1):
+        if stop:
+            raise RuntimeError("stopped by signal")
+        try:
+            body, why = api.download(wid, e)
+        except requests.RequestException as x:
+            body, why = None, f"{type(x).__name__}"
+            e["status"] = "failed"
+        if body is None:
+            e.update(status="failed" if e["status"] == "failed" else "refused", reason=why[:200])
+            hub.metric("doc_" + e["status"])
+            continue
+        v = documents.verify_download(e, body)
+        if not v["ok"]:
+            e.update(status="refused", reason=v["reason"])
+            hub.metric("doc_refused")
+            continue
+        e.update(status="stored", content_type=v["content_type"], bytes=v["bytes"], sha256=v["sha256"], size_ok=v["size_ok"])
+        if store:
+            e["key"] = hub.upload_many([(f"{stem}/{n:02d}_{documents.safe_part(v['filename'])}", body, "application/octet-stream")])[0]["key"]
+        hub.metric("doc_stored")
 
 
 def main():
@@ -305,7 +386,9 @@ def main():
     a = ap.parse_args()
     name = os.environ.get("PORTAL", "")
     entry = portal_entry(name)
-    project = os.environ.get("SCRAPE_POOL_PROJECT") or f"gepnic-{slug(name)}"
+    project = project_of(entry)
+    if os.environ.get("SCRAPE_POOL_PROJECT") not in (None, "", project):       # never write into the classic project of the portal
+        raise SystemExit(f"gepnic2: {name} is stored in {project}, not in {os.environ['SCRAPE_POOL_PROJECT']}")
     from scrape_hub_client import HubClient, seed_queue
     deadline = time.time() + a.max_hours * 3600 - 300
     hub = HubClient(project, a.job_index, a.total_jobs, note=f"gepnic2 {name}")
