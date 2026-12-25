@@ -299,6 +299,12 @@ _DATE = re.compile(r"(\d{1,2})-([A-Za-z]{3})-(\d{4})")
 _MONTHS = {m.lower(): i for i, m in enumerate(calendar.month_abbr) if m}
 
 
+def inr_sum(awarded):
+    """The sum of the Awarded Bids List's rupee values, None when it has none (another currency, or no readable value)."""
+    values = [a["value"] for a in awarded if a["value"] is not None and (a["currency"] or "INR").upper() == "INR"]
+    return round(sum(values), 2) if values else None
+
+
 def date_flags(tender_id, fields):
     """Sanity flags on the portal's dates, which are kept exactly as written (never repaired): 'year_far:<field>' when the year is more
     than one year after the tender id's year (or before it), 'impossible_date:<field>' (e.g. 30-Feb), 'closes_before_publish'."""
@@ -354,7 +360,7 @@ def parse_tender(tender_id, org_id, org_name, dj, status_html, details_html, sum
     aoc_total_raw = aoc.get("Total Contract Value") or aoc.get("Contract Value") or ""
     cur = re.match(r"\s*([A-Za-z]{3})\b", aoc_total_raw.replace("\u00a0", " "))
     winners = [w["bidder"] for w in awd if w["bidder"]] or ([aoc[k] for k in ("Contractor Name", "Selected Bidder", "Contractor") if aoc.get(k)][:1])
-    awarded_sum = round(sum(w["value"] for w in awd if w["value"] is not None and (w["currency"] or "INR").upper() in ("INR", "")), 2) if awd else None
+    awarded_sum = inr_sum(awd)
     priced = [b for b in fin if b["value"] is not None]
     l1 = [b for b in fin if b["rank_num"] == 1 and b["rank_kind"] in ("L", "H", "R", "rate_low", "rate_up")]
     inferred = False

@@ -190,7 +190,7 @@ def classic_details(info, answer, row=None):
     aoc = summary.get("aocDetails") or {}
     total = contract_value(aoc)
     winners = [a["bidder"] for a in awd]
-    awarded_sum = round(sum(a["value"] for a in awd if a["value"] is not None and (a["currency"] or "INR").upper() == "INR"), 2) if awd else None
+    awarded_sum = parsing.inr_sum(awd)
     priced = [b for b in fin if b["value"] is not None]
     l1 = [b for b in fin if b["rank_num"] == 1 and b["rank_kind"] in ("L", "H", "R", "rate_low", "rate_up")]
     inferred = not l1 and len(priced) == 1
