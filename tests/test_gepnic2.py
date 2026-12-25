@@ -126,3 +126,38 @@ def test_a_long_search_solves_a_new_captcha_every_five_pages():
     assert n == total and len({i["key"] for i in queued}) == total
     assert [o for o, first in calls if first] == [0, 250, 500]
     assert [o for o, _ in calls] == list(range(0, total, gepnic2.PAGE))
+
+
+class Notes:
+    def __init__(self):
+        self.metrics, self.notes = {}, []
+
+    def metric(self, name, n=1):
+        self.metrics[name] = self.metrics.get(name, 0) + n
+
+    def note(self, text):
+        self.notes.append(text)
+
+
+def window(answer):
+    hub, queued = Notes(), []
+    api = type("Api", (), {"search": lambda self, *a, **kw: answer})()
+    n = gepnic2.run_window(hub, api, {"key": "w|AOC|2026-01-01|2026-01-31"}, lambda p, items: queued.extend(items) or {"added": len(items)}, "p")
+    return n, hub, queued
+
+
+def test_a_list_without_its_total_is_not_a_finished_window():
+    rows = [{"id": f"w{i}", "tenderId": f"T{i}"} for i in range(50)]
+    for answer in ({"tenderDetailsDto": rows}, {"tendersCount": None, "tenderDetailsDto": rows}):
+        try:
+            window(answer)
+        except RuntimeError as e:
+            assert "without a total" in str(e)
+        else:
+            raise AssertionError("only the first page was read, and the window was done")
+    assert window({"tendersCount": 0, "tenderDetailsDto": None})[0] == 0          # an empty window is done
+
+
+def test_rows_without_a_tender_id_are_reported():
+    n, hub, queued = window({"tendersCount": 3, "tenderDetailsDto": [{"id": "w1", "tenderId": "T1"}, {"id": "w2"}, {"tenderId": "T3"}]})
+    assert n == 1 and hub.metrics["rows_without_id"] == 2 and "2 of 3 rows" in hub.notes[0]
