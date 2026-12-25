@@ -89,7 +89,7 @@ def extract_status_documents(status_html):
 
 
 def sniff(content):
-    """What the bytes really are: pdf, xlsx, docx, zip, rar, xls/doc (OLE), html, image or unknown."""
+    """What the bytes really are: pdf, xlsx, docx, zip, rar, xls/doc (OLE), rtf, html, image or unknown."""
     head = content[:1024]
     if b"%PDF" in head:
         return "pdf"
@@ -107,6 +107,8 @@ def sniff(content):
         return "ole"
     if head[:6] == b"Rar!\x1a\x07":
         return "rar"
+    if head[:5] == b"{\\rtf":                               # Word also saves this under a .doc name
+        return "rtf"
     if head[:3] == b"\xff\xd8\xff":
         return "jpeg"
     if head[:8] == b"\x89PNG\r\n\x1a\n":
@@ -120,12 +122,15 @@ def sniff(content):
 
 
 def is_text(content):
-    """Plain text has no signature: some bytes, none of them NUL, and not a piece of HTML."""
+    """Plain text has no signature: some bytes, none of them NUL (Notepad's "Unicode" text has them, after its byte order mark), and not a
+    piece of HTML."""
+    if content[:2] in (b"\xff\xfe", b"\xfe\xff"):
+        content = content.decode("utf-16", "ignore").encode()
     return bool(content.strip()) and b"\x00" not in content and not content.lstrip().startswith(b"<")
 
 
-EXT_FOR = {"pdf": ".pdf", "xlsx": ".xlsx", "docx": ".docx", "zip": ".zip", "ole": ".xls", "jpeg": ".jpg", "png": ".png", "rar": ".rar", "tiff": ".tif",
-           "txt": ".txt", "csv": ".csv"}
+EXT_FOR = {"pdf": ".pdf", "xlsx": ".xlsx", "docx": ".docx", "zip": ".zip", "ole": ".xls", "jpeg": ".jpg", "png": ".png", "rar": ".rar",
+           "rtf": ".rtf", "tiff": ".tif", "txt": ".txt", "csv": ".csv"}
 
 
 def verify_download(doc, content):
@@ -168,8 +173,8 @@ import json  # noqa: E402
 
 MIME = {"pdf": "application/pdf", "xlsx": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
         "docx": "application/vnd.openxmlformats-officedocument.wordprocessingml.document", "zip": "application/zip",
-        "ole": "application/vnd.ms-excel", "jpeg": "image/jpeg", "png": "image/png", "rar": "application/vnd.rar", "tiff": "image/tiff",
-        "txt": "text/plain", "csv": "text/csv"}
+        "ole": "application/vnd.ms-excel", "jpeg": "image/jpeg", "png": "image/png", "rar": "application/vnd.rar", "rtf": "application/rtf",
+        "tiff": "image/tiff", "txt": "text/plain", "csv": "text/csv"}
 MAX_DOC_BYTES = 200 * 1024 * 1024
 
 

@@ -190,12 +190,14 @@ def test_details_link_is_the_exact_view_more_details_link_even_when_extra_links_
 def test_every_kind_of_file_that_a_link_may_name_is_kept():
     for name, body, kind in (("BoQ_Financial_Bids.rar", b"Rar!\x1a\x07\x00" + b"x" * 50, "rar"), ("b.rar", b"Rar!\x1a\x07\x01\x00" + b"x" * 50, "rar"),
                              ("scan.tif", b"II*\x00" + b"x" * 50, "tiff"), ("scan.tiff", b"MM\x00*" + b"x" * 50, "tiff"),
-                             ("notice.txt", "Corrigendum: \u0928\u093f\u0935\u093f\u0926\u093e".encode(), "txt"), ("rates.CSV", b"sno,rate\r\n1,20\r\n", "csv")):
+                             ("notice.txt", "Corrigendum: \u0928\u093f\u0935\u093f\u0926\u093e".encode(), "txt"),
+                             ("notice.txt", "Corrigendum".encode("utf-16"), "txt"), ("tender.doc", b"{\\rtf1\\ansi NIT}", "rtf"), ("rates.CSV", b"sno,rate\r\n1,20\r\n", "csv")):
         v = documents.verify_download({"name": name, "declared_bytes": None}, body)
         assert v["ok"] and v["content_type"] == kind and v["filename"].startswith(name.rsplit(".", 1)[0] + "."), name
 
 
 def test_a_text_name_does_not_let_an_error_page_or_binary_data_through():
-    for body in (b"", b"  \n", b"<html><body>Document Digital Signature</body></html>", b"<div>session expired</div>", b"\x00\x01\x02"):
+    for body in (b"", b"  \n", b"<html><body>Document Digital Signature</body></html>", b"<div>session expired</div>", b"\x00\x01\x02",
+                 "<html>error</html>".encode("utf-16"), b"\xff\xfe"):
         assert not documents.verify_download({"name": "notice.txt", "declared_bytes": None}, body)["ok"]
     assert not documents.verify_download({"name": "notice.doc", "declared_bytes": None}, b"plain text")["ok"]
