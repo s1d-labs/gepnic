@@ -144,8 +144,9 @@ function alerts(d){
  if(db&&db.projected_final!=null){const pf=db.disk_free-(db.projected_final-db.bytes);
   if(pf<0)out.push(["bad",`<b>The database will not fit on the disk</b> (projected ${bytes(db.projected_final)}, ${bytes(db.disk_free)} free). Scale the disk.`]);
   else if(pf<30e9)out.push(["warn",`<b>Disk will be tight:</b> about ${bytes(pf)} free when the crawl ends.`])}
- if(H.disk_free<30e9)out.push(["bad",`<b>Only ${bytes(H.disk_free)} left</b> on the database's disk.`]);
- else if(H.root_free<30e9)out.push(["bad",`<b>Only ${bytes(H.root_free)} left</b> on the hub machine's system disk.`]);
+ if(!H.db_disk_ok)out.push(["warn","<b>The database's disk cannot be read</b> (setting DB_DISK_PATH): the disk figures here are the system disk's."]);
+ else if(H.disk_free<30e9)out.push(["bad",`<b>Only ${bytes(H.disk_free)} left</b> on the database's disk.`]);
+ if(H.root_free!=null&&H.root_free<30e9)out.push(["bad",`<b>Only ${bytes(H.root_free)} left</b> on the hub machine's system disk.`]);
  if(H.mem_avail&&H.mem_avail<1.5e9)out.push(["bad",`<b>Memory is low:</b> ${bytes(H.mem_avail)} free and no swap.`]);
  if(H.load1>H.cpus*2.5)out.push(["warn",`<b>Hub machine is busy:</b> load ${H.load1.toFixed(1)} on ${H.cpus} cores.`]);
  if(t){if(t.pages&&t.dropped/t.pages>0.05)out.push(["warn",`<b>${pct(t.dropped/t.pages)} of requests dropped</b> by the sites (${fmt(Math.round(t.dropped))}/min).`]);

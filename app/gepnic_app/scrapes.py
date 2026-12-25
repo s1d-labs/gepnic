@@ -70,8 +70,9 @@ def place(name, settings):
 
 
 def host():
-    """The hub machine itself: the crawl's real limits are its disks (the database's and the system's), CPU and memory."""
-    st, root = storage.db_disk(), os.statvfs("/")
+    """The hub machine itself: the crawl's real limits are its disks, CPU and memory. disk_*: the database's disk; root_free: the system
+    disk, None when the database is on it; db_disk_ok: False when DB_DISK_PATH cannot be read and disk_* are the system disk's."""
+    (st, ok), root = storage.db_disk(), os.statvfs("/")
     mem = {}
     try:
         for line in open("/proc/meminfo"):
@@ -80,8 +81,8 @@ def host():
     except OSError:
         pass
     return {"disk_free": st.f_bavail * st.f_frsize, "disk_total": st.f_blocks * st.f_frsize,
-            "root_free": root.f_bavail * root.f_frsize, "load1": os.getloadavg()[0], "cpus": os.cpu_count(),
-            "mem_avail": mem.get("MemAvailable"), "mem_total": mem.get("MemTotal")}
+            "root_free": None if ok and st.f_fsid == root.f_fsid else root.f_bavail * root.f_frsize, "db_disk_ok": ok,
+            "load1": os.getloadavg()[0], "cpus": os.cpu_count(), "mem_avail": mem.get("MemAvailable"), "mem_total": mem.get("MemTotal")}
 
 
 MISSING_DOCS = """coalesce(data->'details'->'documents', '[]'::jsonb) @> '[{"status": "not_stored"}]'::jsonb"""

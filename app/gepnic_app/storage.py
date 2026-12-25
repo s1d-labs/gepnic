@@ -57,11 +57,12 @@ def tick(c):
 
 
 def db_disk():
-    """statvfs of the disk the database is on (DB_DISK_PATH); of the system disk when that path cannot be read, so the pages still load."""
+    """(statvfs of the disk the database is on, True). When DB_DISK_PATH cannot be read: (statvfs of the system disk, False), so the
+    pages still load and the overview can say that the figures are not the database disk's."""
     try:
-        return os.statvfs(config.DB_DISK_PATH)
+        return os.statvfs(config.DB_DISK_PATH), True
     except OSError:
-        return os.statvfs("/")
+        return os.statvfs("/"), False
 
 
 def _series(c, what, hours):
@@ -86,7 +87,7 @@ def report(c, left_by_family=None):
         SELECT relname AS k, pg_total_relation_size(c.oid) AS v FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace
         WHERE n.nspname = 'public' AND relkind = 'r' ORDER BY 2 DESC LIMIT 6""").fetchall()}
     db_rate = _per_hour(db)
-    st = db_disk()
+    st, _ = db_disk()
     free = st.f_bavail * st.f_frsize
     rows = now.get("records_rows") or c.execute("SELECT reltuples::bigint AS n FROM pg_class WHERE relname='records'").fetchone()["n"]
     rec_bytes = (now.get("records_heap", 0) + now.get("records_toast", 0) + now.get("records_indexes", 0))

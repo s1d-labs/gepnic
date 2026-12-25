@@ -16,16 +16,20 @@ def disks(monkeypatch):
         if path not in DISKS:
             raise FileNotFoundError(path)
         total, free = DISKS[path]
-        return SimpleNamespace(f_frsize=1000, f_blocks=total // 1000, f_bavail=free // 1000)
+        return SimpleNamespace(f_fsid=hash(path), f_frsize=1000, f_blocks=total // 1000, f_bavail=free // 1000)
     monkeypatch.setattr(os, "statvfs", statvfs)
 
 
-@pytest.mark.parametrize("path, shown", [("/dbdisk", "/dbdisk"), ("/", "/"), ("/not-mounted", "/")])
-def test_overview_and_storage_show_the_database_disk(clean, disks, monkeypatch, path, shown):
+@pytest.mark.parametrize("path, shown, root_free, ok", [
+    ("/dbdisk", "/dbdisk", 90 * GB, True),
+    ("/", "/", None, True),                         # one disk: one warning is enough
+    ("/not-there", "/", 90 * GB, False),            # the page loads and says that these are the system disk's figures
+])
+def test_overview_and_storage_show_the_database_disk(clean, disks, monkeypatch, path, shown, root_free, ok):
     monkeypatch.setattr(config, "DB_DISK_PATH", path)
     total, free = DISKS[shown]
     h = scrapes.host()
-    assert (h["disk_total"], h["disk_free"], h["root_free"]) == (total, free, DISKS["/"][1])
+    assert (h["disk_total"], h["disk_free"], h["root_free"], h["db_disk_ok"]) == (total, free, root_free, ok)
     with db.conn() as c:
         d = storage.report(c)["database"]
     assert (d["disk_total"], d["disk_free"]) == (total, free)
