@@ -212,6 +212,8 @@ def run_poll(hub, P, item, seed, project):
             if is_road(r):
                 road += 1
                 items[r["tender_id"]] = {"key": f"t-{r['tender_id']}", "payload": {**r, "org": o["org"], "seen": item["key"][5:]}}
+    if not active:      # the portal lists only organisations with active tenders, so this is an error page or a new layout
+        raise RuntimeError(f"no active tenders at {n_orgs} organisations: the lists did not load")
     added = seed(project, list(items.values()))["added"] if items else 0
     hub.metric("open_active", active)
     hub.metric("open_road", road)
