@@ -459,6 +459,8 @@ def fetch_tender_details(view_link, tender_id, org_id='684', output_dir=None, fr
     _must_not_be_expired(res1, view_link)
     html_page1 = res1.text
     soup1 = BeautifulSoup(html_page1, 'html.parser')
+    if not soup1.find('td', class_='section_head'):      # every tender's details page has its sections (Basic Details, ...)
+        raise RuntimeError("the tender details page has no sections: an error page or a new layout")
 
     # 4. Access Page 2 (Tender Summary Reports)
     res2 = safe_request(session, 'GET', link_page2)
